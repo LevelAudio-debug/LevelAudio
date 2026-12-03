@@ -434,7 +434,7 @@
       elemento.classList.add("seleccionado");
 
       document.getElementById("paqueteElegido").innerHTML =
-        `Paquete seleccionado: <strong>${nombre}</strong> — \[ {precio.toLocaleString("es-MX")} MXN`;
+        `Paquete seleccionado: <strong>${nombre}</strong> — $${precio.toLocaleString("es-MX")} MXN`;
     }
 
     document.getElementById("formulario").addEventListener("submit", function(e) {
@@ -458,7 +458,7 @@
 *NUEVA COTIZACIÓN - LEVEL AUDIO*
 
 *Paquete:* ${paqueteSeleccionado}
-*Precio:* \]{precioSeleccionado.toLocaleString("es-MX")} MXN
+*Precio:* $${precioSeleccionado.toLocaleString("es-MX")} MXN
 
 *Organizador:* ${nombre}
 *Teléfono:* ${telefono}
@@ -475,7 +475,7 @@ ${detalles || "Sin detalles adicionales"}
       // Número de WhatsApp (el que sale en tus flyers)
       const numeroWhatsApp = "523317800904";
 
-      const enlace = `https://wa.me/\( {numeroWhatsApp}?text= \){encodeURIComponent(mensaje)}`;
+      const enlace = `https://wa.me/${numeroWhatsApp}?text=${encodeURIComponent(mensaje)}`;
       window.open(enlace, "_blank");
     });
   </script>
