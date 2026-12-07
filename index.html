@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Level Audio | Cotiza tu evento</title>
+<link rel="icon" type="image/jpeg" href="IMG-20260921-WA0002.jpg">
+<link rel="apple-touch-icon" href="IMG-20260921-WA0002.jpg">
 <meta name="description" content="Cotiza tu evento con Level Audio: DJ, audio, iluminación y pantallas en Guadalajara.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Level Audio | Cotiza tu evento">
@@ -15,7 +17,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-:root{--oro:#c9a96a;--bg:#0a0a0a;--txt:#ededed;--gris:#8a8a8a;--linea:#262626;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root{--oro:#c9a96a;--bg:#0a0a0a;--txt:#ededed;--gris:#a8a8a8;--linea:#262626;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{background:var(--bg);color:var(--txt);font-family:'Inter',system-ui,sans-serif;font-weight:300;line-height:1.7;-webkit-font-smoothing:antialiased}
 .inicio{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:40px 20px}
@@ -63,7 +65,15 @@ input:focus,select:focus,textarea:focus{border-color:var(--oro)}
 select option{background:#111}
 textarea{min-height:80px;resize:vertical}
 .enviar{width:100%;margin-top:56px}
-.aviso{text-align:center;color:#5c5c5c;font-size:12px;margin-top:18px}
+.aviso{text-align:center;color:#8a8a8a;font-size:12px;margin-top:18px}
+.resenas-sec{display:none;margin-bottom:140px}
+.resenas{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:32px;margin-bottom:48px}
+.resena{border:1px solid var(--linea);border-radius:20px;padding:32px 28px;text-align:center}
+.rtxt{font-size:15px;color:#d0d0d0;margin-bottom:20px}
+.rnom{font-size:13px;font-weight:400}
+.rev{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--oro);margin-top:4px}
+.resenas-btn{text-align:center}
+.resenas-btn .btn{display:inline-block;text-decoration:none}
 .popular{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--oro);margin:-4px 0 12px}
 .faq{max-width:680px;margin:0 auto 100px}
 .faq details{border-bottom:1px solid var(--linea);padding:20px 0}
@@ -116,7 +126,7 @@ footer{border-top:1px solid var(--linea);padding:56px 16px;text-align:center}
       <div class="info"><h3>Pro</h3><div class="popular">Más popular</div><div class="precio">$7,000</div>
         <ul class="incluye"><li>DJ 5 horas</li><li>Audio Cerwin Vega profesional</li><li>2 pantallas 55"</li><li>4 Beam + 4 Wash + 8 Par-LED</li><li>4 disparos de pirotecnia fría</li><li>Souvenirs + cámara de humo</li></ul></div>
     </div>
-    <div class="paquete" id="paq-premium">
+    <div class="paquete" id="paq-premium" onclick="tarjetaPremium(event)">
       <div class="foto"><img src="paquete-premium.jpg" alt="" onerror="this.remove()"></div>
       <div class="info"><h3>Premium</h3><div class="precio">Desde $12,500</div>
         <ul class="incluye"><li>DJ en vivo + 5 horas</li><li>Sistema Cerwin Vega completo</li><li>2 pantallas 55" + 8 Beam 7R</li><li>Wash, estrobos y 10 Par-LED</li><li>8 disparos de pirotecnia fría</li><li>Souvenirs + cámara de humo</li></ul>
@@ -125,6 +135,13 @@ footer{border-top:1px solid var(--linea);padding:56px 16px;text-align:center}
           <button type="button" class="pista" id="pista-cristal" onclick="elegirPremium('Cristal LED',14000,'pista-cristal',event)">Pista cristal LED 5x5 <span>$14,000</span></button>
         </div></div>
     </div>
+  </div>
+
+  <div class="resenas-sec" id="resenas-sec">
+    <div class="titulo"><h2>Lo que dicen nuestros clientes</h2></div>
+    <div class="resenas" id="resenas"></div>
+    <p class="aviso" id="resenas-vacio" style="display:none;margin:0 0 32px">Aún no hay reseñas. ¡Sé el primero en dejar la tuya!</p>
+    <div class="resenas-btn"><a class="btn" id="resenas-btn" href="#" target="_blank" rel="noopener">Dejar reseña</a></div>
   </div>
 
   <div class="titulo"><h2>Solicita tu cotización</h2><p>Completa el formulario y te respondemos rápido</p></div>
@@ -166,6 +183,7 @@ let paq="",precio=0,pista="";
 const $=id=>document.getElementById(id);
 const fmt=n=>"$"+n.toLocaleString("es-MX");
 $("fecha").min=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
+function tarjetaPremium(e){if(paq!=='Premium')elegirPremium('Madera',12500,'pista-madera',e)}
 function irForm(){$("elegido").scrollIntoView({behavior:"smooth",block:"center"})}
 function limpiar(){document.querySelectorAll(".paquete").forEach(p=>p.classList.remove("sel"));document.querySelectorAll(".pista").forEach(b=>b.classList.remove("activa"))}
 function mostrar(){$("inicio").style.display="none";$("cotizacion").style.display="block";window.scrollTo(0,0)}
@@ -179,6 +197,31 @@ $("formulario").addEventListener("submit",function(e){
   const m="*NUEVA COTIZACIÓN - LEVEL AUDIO*\n\n*Paquete:* "+paq+"\n"+(pista?"*Pista:* "+pista+"\n":"")+"*Precio:* "+fmt(precio)+" MXN\n\n*Organizador:* "+v("nombre")+"\n*Teléfono:* "+v("telefono")+"\n*Tipo de evento:* "+v("tipo")+"\n*Personas:* "+v("personas")+"\n*Lugar:* "+v("lugar")+"\n*Fecha:* "+v("fecha")+"\n*Hora:* "+v("hora")+"\n\n*Detalles adicionales:*\n"+(v("detalles")||"Sin detalles adicionales");
   window.open("https://wa.me/523317800904?text="+encodeURIComponent(m),"_blank");
 });
+
+/* ===== RESEÑAS ===== */
+const FORM_URL='https://docs.google.com/forms/d/e/1FAIpQLSeU3eBvKYObdRqoj1Cq1Q63niNKAaLeZfBSMMqQH-7WIx8Pug/viewform';
+const SHEET_CSV='https://docs.google.com/spreadsheets/d/e/2PACX-1vSKBVycoTMh8Q56YIijIzwxnRseX-fduw5NKdmO2LNkyK4pp_EFTt3dFBJqlkFIvCpxkty0g1ACrs8d/pub?output=csv';
+function csv(t){const r=[];let f='',row=[],q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}else if(c==='"')q=true;else if(c===','){row.push(f);f=''}else if(c==='\n'){row.push(f);r.push(row);row=[];f=''}else if(c!=='\r')f+=c}if(f||row.length){row.push(f);r.push(row)}return r}
+async function cargarResenas(){
+  if(!FORM_URL&&!SHEET_CSV)return;
+  $('resenas-sec').style.display='block';
+  if(FORM_URL)$('resenas-btn').href=FORM_URL;else $('resenas-btn').style.display='none';
+  if(!SHEET_CSV)return;
+  try{
+    const t=await (await fetch(SHEET_CSV)).text();
+    const filas=csv(t).slice(1).filter(r=>r.length>=5&&/^s[ií]$/i.test(r[4].trim()));
+    const box=$('resenas');
+    filas.reverse().slice(0,6).forEach(r=>{
+      const d=document.createElement('div');d.className='resena';
+      const p=document.createElement('p');p.className='rtxt';p.textContent='“'+r[3].trim()+'”';
+      const n=document.createElement('div');n.className='rnom';n.textContent=r[1].trim();
+      const e=document.createElement('div');e.className='rev';e.textContent=r[2].trim();
+      d.append(p,n,e);box.append(d);
+    });
+    if(!filas.length)$('resenas-vacio').style.display='block';
+  }catch(err){}
+}
+cargarResenas();
 </script>
 </body>
-    </html>
+</html>
