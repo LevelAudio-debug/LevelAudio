@@ -9,11 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
       --dorado: #c9a227;
@@ -32,7 +28,7 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* ========== INICIO ========== */
+    /* ========== HERO ========== */
     .inicio {
       min-height: 100vh;
       display: flex;
@@ -43,36 +39,31 @@
       background: radial-gradient(circle at center, #16120a 0%, #080808 75%);
     }
 
-    .inicio-contenido {
-      max-width: 520px;
-      width: 100%;
-    }
+    .inicio-contenido { max-width: 520px; width: 100%; }
 
     .logo-inicio {
-      width: 260px;
-      max-width: 80%;
-      margin-bottom: 28px;
+      width: 240px;
+      max-width: 75%;
+      margin-bottom: 26px;
       filter: drop-shadow(0 0 28px rgba(201, 162, 39, 0.25));
     }
 
     .frase-inicio {
-      font-size: 15px;
-      letter-spacing: 3px;
+      font-size: 14px;
+      letter-spacing: 3.5px;
       text-transform: uppercase;
       color: var(--dorado-claro);
       margin-bottom: 36px;
       font-weight: 500;
-      opacity: 0.95;
     }
 
     .btn-principal {
       display: inline-block;
-      padding: 16px 42px;
+      padding: 15px 40px;
       background: var(--dorado);
       color: #111;
       font-size: 15px;
       font-weight: 600;
-      letter-spacing: 0.5px;
       border: none;
       border-radius: 8px;
       cursor: pointer;
@@ -85,49 +76,41 @@
       box-shadow: 0 8px 24px rgba(201, 162, 39, 0.3);
     }
 
-    /* ========== COTIZACIÓN ========== */
+    /* ========== CONTENIDO ========== */
     #cotizacion {
       display: none;
-      min-height: 100vh;
-      padding: 50px 16px 70px;
+      padding: 60px 16px 40px;
       background: var(--negro);
     }
 
     .contenedor {
-      max-width: 1120px;
+      max-width: 1100px;
       margin: 0 auto;
     }
 
     .volver {
       display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      margin-bottom: 36px;
+      margin-bottom: 40px;
       color: var(--dorado);
       font-size: 14px;
       font-weight: 500;
       cursor: pointer;
-      transition: color 0.2s;
     }
 
-    .volver:hover {
-      color: var(--dorado-claro);
-    }
+    .volver:hover { color: var(--dorado-claro); }
 
-    .encabezado {
+    .seccion-titulo {
       text-align: center;
-      margin-bottom: 48px;
+      margin-bottom: 40px;
     }
 
-    .encabezado h2 {
-      font-size: clamp(26px, 4.5vw, 36px);
+    .seccion-titulo h2 {
+      font-size: clamp(26px, 4vw, 34px);
       font-weight: 600;
-      color: #fff;
-      margin-bottom: 10px;
-      letter-spacing: -0.5px;
+      margin-bottom: 8px;
     }
 
-    .encabezado p {
+    .seccion-titulo p {
       color: var(--gris);
       font-size: 15px;
     }
@@ -136,9 +119,8 @@
     .paquetes {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 24px;
-      margin-bottom: 56px;
-      align-items: start;
+      gap: 22px;
+      margin-bottom: 70px;
     }
 
     .paquete {
@@ -158,7 +140,7 @@
 
     .paquete.seleccionado {
       border-color: var(--dorado);
-      box-shadow: 0 0 0 1px var(--dorado), 0 12px 32px rgba(201, 162, 39, 0.15);
+      box-shadow: 0 0 0 1px var(--dorado);
     }
 
     .paquete.seleccionado::after {
@@ -178,29 +160,27 @@
 
     .paquete img {
       width: 100%;
-      height: auto;
+      height: 200px;
+      object-fit: cover;
       display: block;
-      background: #000;
+      background: #111;
     }
 
-    .paquete-info {
-      padding: 22px 20px 24px;
-    }
+    .paquete-info { padding: 22px 18px 24px; }
 
     .paquete-info h3 {
       font-size: 20px;
       font-weight: 600;
       color: var(--dorado);
-      margin-bottom: 6px;
       text-align: center;
+      margin-bottom: 6px;
     }
 
     .paquete-info .precio {
       font-size: 26px;
       font-weight: 700;
-      color: #fff;
       text-align: center;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .incluye-titulo {
@@ -208,8 +188,8 @@
       font-weight: 600;
       letter-spacing: 1.5px;
       color: var(--dorado-claro);
-      margin-bottom: 12px;
       text-align: center;
+      margin-bottom: 12px;
     }
 
     .incluye {
@@ -219,34 +199,28 @@
     }
 
     .incluye li {
-      padding: 7px 0 7px 18px;
+      padding: 6px 0 6px 16px;
       border-bottom: 1px solid #222;
       position: relative;
     }
 
-    .incluye li:last-child {
-      border-bottom: none;
-    }
+    .incluye li:last-child { border-bottom: none; }
 
     .incluye li::before {
       content: "•";
       color: var(--dorado);
       position: absolute;
       left: 0;
-      top: 7px;
-      font-size: 14px;
     }
 
     .incluye small {
       display: block;
       color: #777;
       font-size: 12px;
-      margin-top: 2px;
     }
 
-    /* Opciones de pista */
     .opciones-pista {
-      margin-top: 20px;
+      margin-top: 18px;
       padding-top: 16px;
       border-top: 1px solid #2a2a2a;
     }
@@ -263,16 +237,15 @@
     .btn-pista {
       display: block;
       width: 100%;
-      margin-bottom: 10px;
-      padding: 13px 14px;
+      margin-bottom: 9px;
+      padding: 12px 14px;
       background: #0f0f0f;
       color: #e0e0e0;
       border: 1px solid #333;
       border-radius: 8px;
       font-size: 13.5px;
-      font-weight: 500;
       cursor: pointer;
-      transition: all 0.2s;
+      transition: 0.2s;
       text-align: left;
     }
 
@@ -281,14 +254,55 @@
       float: right;
     }
 
-    .btn-pista:hover {
-      border-color: var(--dorado);
-    }
+    .btn-pista:hover { border-color: var(--dorado); }
 
     .btn-pista.activa {
       background: rgba(201, 162, 39, 0.12);
       border-color: var(--dorado);
-      color: #fff;
+    }
+
+    /* ========== CÓMO FUNCIONA ========== */
+    .como-funciona {
+      margin-bottom: 70px;
+    }
+
+    .pasos {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+    }
+
+    .paso {
+      background: var(--card);
+      border: 1px solid var(--borde);
+      border-radius: 12px;
+      padding: 28px 22px;
+      text-align: center;
+    }
+
+    .paso-numero {
+      width: 36px;
+      height: 36px;
+      background: var(--dorado);
+      color: #111;
+      font-weight: 700;
+      font-size: 16px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 16px;
+    }
+
+    .paso h4 {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .paso p {
+      font-size: 14px;
+      color: var(--gris);
     }
 
     /* ========== FORMULARIO ========== */
@@ -297,6 +311,7 @@
       border: 1px solid var(--borde);
       border-radius: 16px;
       padding: clamp(24px, 4vw, 40px);
+      margin-bottom: 50px;
     }
 
     .paquete-elegido {
@@ -304,7 +319,7 @@
       border: 1px solid rgba(201, 162, 39, 0.3);
       color: var(--dorado-claro);
       text-align: center;
-      padding: 14px 16px;
+      padding: 14px;
       border-radius: 10px;
       margin-bottom: 28px;
       font-size: 15px;
@@ -317,9 +332,7 @@
       gap: 18px;
     }
 
-    .campo-completo {
-      grid-column: 1 / -1;
-    }
+    .campo-completo { grid-column: 1 / -1; }
 
     label {
       display: block;
@@ -339,17 +352,13 @@
       font-size: 14.5px;
       font-family: inherit;
       outline: none;
-      transition: border-color 0.2s;
     }
 
     input:focus, textarea:focus, select:focus {
       border-color: var(--dorado);
     }
 
-    textarea {
-      min-height: 100px;
-      resize: vertical;
-    }
+    textarea { min-height: 100px; resize: vertical; }
 
     button[type="submit"] {
       width: 100%;
@@ -362,13 +371,12 @@
       border: none;
       border-radius: 8px;
       cursor: pointer;
-      transition: all 0.25s;
       font-family: inherit;
+      transition: 0.25s;
     }
 
     button[type="submit"]:hover {
       background: var(--dorado-claro);
-      transform: translateY(-1px);
     }
 
     .aviso {
@@ -378,49 +386,73 @@
       margin-top: 14px;
     }
 
+    /* ========== FOOTER ========== */
     footer {
+      border-top: 1px solid #1f1f1f;
+      padding: 40px 16px;
       text-align: center;
-      padding: 40px 16px 20px;
-      color: #555;
-      font-size: 13px;
+    }
+
+    .footer-logo {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--dorado);
+      margin-bottom: 12px;
+      letter-spacing: 1px;
+    }
+
+    .footer-info {
+      color: #777;
+      font-size: 14px;
+      margin-bottom: 8px;
+    }
+
+    .footer-redes {
+      margin-top: 18px;
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      font-size: 14px;
+    }
+
+    .footer-redes a {
+      color: #888;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-redes a:hover {
+      color: var(--dorado);
     }
 
     @media (max-width: 700px) {
-      .grid {
-        grid-template-columns: 1fr;
-      }
-      .campo-completo {
-        grid-column: auto;
-      }
-      .paquete-info {
-        padding: 18px 16px 20px;
-      }
+      .grid { grid-template-columns: 1fr; }
+      .campo-completo { grid-column: auto; }
+      .paquete img { height: 180px; }
     }
   </style>
 </head>
 <body>
 
-  <!-- PANTALLA DE INICIO -->
+  <!-- HERO -->
   <section class="inicio" id="inicio">
     <div class="inicio-contenido">
       <img class="logo-inicio" src="IMG-20260921-WA0002.jpg" alt="Level Audio">
-      
       <p class="frase-inicio">La música también hace historia</p>
-
-      <button class="btn-principal" onclick="mostrarCotizacion()">
-        Cotizar mi evento
-      </button>
+      <button class="btn-principal" onclick="mostrarCotizacion()">Cotizar mi evento</button>
     </div>
   </section>
 
-  <!-- SECCIÓN DE COTIZACIÓN -->
+  <!-- CONTENIDO PRINCIPAL -->
   <section id="cotizacion">
     <div class="contenedor">
-      <div class="volver" onclick="volverInicio()">← Volver</div>
 
-      <div class="encabezado">
-        <h2>Elige tu paquete</h2>
-        <p>Selecciona la opción ideal para tu evento</p>
+      <div class="volver" onclick="volverInicio()">← Volver al inicio</div>
+
+      <!-- PAQUETES -->
+      <div class="seccion-titulo">
+        <h2>Nuestros paquetes</h2>
+        <p>Elige el que mejor se adapte a tu evento</p>
       </div>
 
       <div class="paquetes">
@@ -434,14 +466,10 @@
             <div class="incluye-titulo">INCLUYE</div>
             <ul class="incluye">
               <li>DJ 5 horas</li>
-              <li>Cabina DJ estilo lambrín <small>Café o negra</small></li>
-              <li>2 subwoofers 15" profesionales</li>
-              <li>2 bocinas 12" profesionales</li>
-              <li>2 estructuras metálicas</li>
-              <li>4 Beam 7R</li>
-              <li>6 luces Par-LED</li>
-              <li>Cámara de humo</li>
-              <li>2 micrófonos inalámbricos</li>
+              <li>Cabina DJ estilo lambrín</li>
+              <li>2 subwoofers 15" + 2 bocinas 12"</li>
+              <li>4 Beam 7R + 6 Par-LED</li>
+              <li>Cámara de humo + 2 micrófonos</li>
               <li>Encuesta musical previa</li>
             </ul>
           </div>
@@ -456,18 +484,11 @@
             <div class="incluye-titulo">INCLUYE</div>
             <ul class="incluye">
               <li>DJ 5 horas</li>
-              <li>Cabina DJ estilo lambrín <small>Café o negra</small></li>
-              <li>2 bocinas Cerwin Vega CVE 15"</li>
-              <li>2 subwoofers Cerwin Vega CVE 18"</li>
-              <li>2 estructuras metálicas</li>
-              <li>4 Beam 7R</li>
-              <li>4 Wash robóticas</li>
-              <li>8 luces Par-LED</li>
-              <li>2 pantallas de 55"</li>
+              <li>Audio Cerwin Vega profesional</li>
+              <li>2 pantallas 55"</li>
+              <li>4 Beam + 4 Wash + 8 Par-LED</li>
               <li>4 disparos de pirotecnia fría</li>
-              <li>Souvenirs para animación</li>
-              <li>Cámara de humo</li>
-              <li>2 micrófonos inalámbricos</li>
+              <li>Souvenirs + cámara de humo</li>
             </ul>
           </div>
         </div>
@@ -480,16 +501,12 @@
             <div class="precio">Desde $12,500</div>
             <div class="incluye-titulo">INCLUYE</div>
             <ul class="incluye">
-              <li>5 horas de servicio + DJ en vivo</li>
-              <li>Cabina DJ estilo lambrín</li>
-              <li>Sistema Cerwin Vega profesional</li>
-              <li>4 estructuras metálicas</li>
-              <li>8 Beam 7R + 4 Wash robóticas</li>
-              <li>4 estrobos + 10 Par-LED</li>
-              <li>2 pantallas de 55"</li>
+              <li>DJ en vivo + 5 horas</li>
+              <li>Sistema Cerwin Vega completo</li>
+              <li>2 pantallas 55" + 8 Beam 7R</li>
+              <li>Wash, estrobos y 10 Par-LED</li>
               <li>8 disparos de pirotecnia fría</li>
               <li>Souvenirs + cámara de humo</li>
-              <li>2 micrófonos inalámbricos</li>
             </ul>
 
             <div class="opciones-pista">
@@ -505,10 +522,40 @@
             </div>
           </div>
         </div>
+      </div>
 
+      <!-- CÓMO FUNCIONA -->
+      <div class="como-funciona">
+        <div class="seccion-titulo">
+          <h2>¿Cómo funciona?</h2>
+          <p>Así de fácil es cotizar con nosotros</p>
+        </div>
+
+        <div class="pasos">
+          <div class="paso">
+            <div class="paso-numero">1</div>
+            <h4>Elige tu paquete</h4>
+            <p>Selecciona Básico, Pro o Premium según lo que necesites.</p>
+          </div>
+          <div class="paso">
+            <div class="paso-numero">2</div>
+            <h4>Llena el formulario</h4>
+            <p>Danos los datos de tu evento en menos de 1 minuto.</p>
+          </div>
+          <div class="paso">
+            <div class="paso-numero">3</div>
+            <h4>Te contactamos</h4>
+            <p>Te respondemos por WhatsApp para confirmar todo.</p>
+          </div>
+        </div>
       </div>
 
       <!-- FORMULARIO -->
+      <div class="seccion-titulo">
+        <h2>Solicita tu cotización</h2>
+        <p>Completa el formulario y te respondemos rápido</p>
+      </div>
+
       <div class="card-formulario">
         <div class="paquete-elegido" id="paqueteElegido">
           Selecciona un paquete para continuar
@@ -564,9 +611,19 @@
           <p class="aviso">Se abrirá WhatsApp con tu solicitud lista</p>
         </form>
       </div>
+
     </div>
 
-    <footer>© 2026 Level Audio — Guadalajara, Jalisco</footer>
+    <!-- FOOTER -->
+    <footer>
+      <div class="footer-logo">LEVEL AUDIO</div>
+      <div class="footer-info">Guadalajara, Jalisco</div>
+      <div class="footer-info">WhatsApp: 33 1780 0904</div>
+      <div class="footer-redes">
+        <a href="https://www.tiktok.com/@levelaudio" target="_blank">TikTok</a>
+        <a href="https://www.instagram.com/level_audio_/" target="_blank">Instagram</a>
+      </div>
+    </footer>
   </section>
 
   <script>
@@ -595,18 +652,18 @@
       window.scrollTo(0, 0);
     }
 
-    function seleccionarPaquete(nombre, precio, idElemento) {
+    function seleccionarPaquete(nombre, precio, id) {
       paqueteSeleccionado = nombre;
       precioSeleccionado = precio;
       pistaSeleccionada = "";
       limpiarSeleccion();
-      document.getElementById(idElemento).classList.add("seleccionado");
+      document.getElementById(id).classList.add("seleccionado");
       document.getElementById("paqueteElegido").innerHTML =
         "Paquete seleccionado: <strong>" + nombre + "</strong> — " + formatoPrecio(precio) + " MXN";
     }
 
-    function seleccionarPremium(pista, precio, idBoton, evento) {
-      evento.stopPropagation();
+    function seleccionarPremium(pista, precio, idBoton, e) {
+      e.stopPropagation();
       paqueteSeleccionado = "Premium";
       precioSeleccionado = precio;
       pistaSeleccionada = pista;
@@ -650,9 +707,8 @@
         "*Detalles adicionales:*\n" +
         (detalles || "Sin detalles adicionales");
 
-      const numeroWhatsApp = "523317800904";
-      window.open("https://wa.me/" + numeroWhatsApp + "?text=" + encodeURIComponent(mensaje), "_blank");
+      window.open("https://wa.me/523317800904?text=" + encodeURIComponent(mensaje), "_blank");
     });
   </script>
 </body>
-  </html>
+</html>
