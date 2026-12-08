@@ -69,6 +69,7 @@ textarea{min-height:80px;resize:vertical}
 .resenas-sec{display:none;margin-bottom:140px}
 .resenas{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:32px;margin-bottom:48px}
 .resena{border:1px solid var(--linea);border-radius:20px;padding:32px 28px;text-align:center}
+.rest{color:var(--oro);letter-spacing:4px;font-size:16px;margin-bottom:14px}
 .rtxt{font-size:15px;color:#d0d0d0;margin-bottom:20px}
 .rnom{font-size:13px;font-weight:400}
 .rev{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--oro);margin-top:4px}
@@ -209,14 +210,16 @@ async function cargarResenas(){
   if(!SHEET_CSV)return;
   try{
     const t=await (await fetch(SHEET_CSV)).text();
-    const filas=csv(t).slice(1).filter(r=>r.length>=5&&/^s[ií]$/i.test(r[4].trim()));
+    const filas=csv(t).slice(1).filter(r=>r.length>=6&&/^s[ií]$/i.test(r[5].trim()));
     const box=$('resenas');
     filas.reverse().slice(0,6).forEach(r=>{
       const d=document.createElement('div');d.className='resena';
+      const k=Math.max(0,Math.min(5,parseInt(r[4])||0));
+      const s=document.createElement('div');s.className='rest';s.textContent='★'.repeat(k)+'☆'.repeat(5-k);if(!k)s.style.display='none';
       const p=document.createElement('p');p.className='rtxt';p.textContent='“'+r[3].trim()+'”';
       const n=document.createElement('div');n.className='rnom';n.textContent=r[1].trim();
       const e=document.createElement('div');e.className='rev';e.textContent=r[2].trim();
-      d.append(p,n,e);box.append(d);
+      d.append(s,p,n,e);box.append(d);
     });
     if(!filas.length)$('resenas-vacio').style.display='block';
   }catch(err){}
