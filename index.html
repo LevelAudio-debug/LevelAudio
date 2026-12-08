@@ -67,9 +67,9 @@ textarea{min-height:80px;resize:vertical}
 .enviar{width:100%;margin-top:56px}
 .aviso{text-align:center;color:#8a8a8a;font-size:12px;margin-top:18px}
 .resenas-sec{display:none;margin-bottom:120px}
-.resenas{position:relative;height:300px;perspective:1100px;overflow:hidden;margin-bottom:32px;touch-action:pan-y;user-select:none;-webkit-user-select:none}
-.anillo{position:absolute;left:50%;top:10px;width:280px;height:270px;margin-left:-140px;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.4,.1,.2,1)}
-.resena{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#0f0f0f;border:1px solid var(--linea);border-radius:20px;padding:28px 24px;text-align:center;display:flex;flex-direction:column;justify-content:center;opacity:.35;transition:opacity .7s,border-color .7s}
+.resenas{position:relative;height:300px;perspective:900px;overflow:hidden;margin-bottom:32px;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.anillo{position:absolute;left:50%;top:10px;width:250px;height:270px;margin-left:-125px;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.4,.1,.2,1)}
+.resena{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#0f0f0f;border:1px solid var(--linea);border-radius:20px;padding:28px 24px;text-align:center;display:flex;flex-direction:column;justify-content:center;opacity:.5;transition:opacity .7s,border-color .7s}
 .resena.activa{opacity:1;border-color:var(--oro)}
 .rest{color:var(--oro);letter-spacing:4px;font-size:16px;margin-bottom:14px}
 .rtxt{font-size:14px;color:#d0d0d0;margin-bottom:18px;display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}
@@ -209,9 +209,9 @@ function csv(t){const r=[];let f='',row=[],q=false;for(let i=0;i<t.length;i++){c
 function cilindro(anillo){
   const box=anillo.parentNode;
   const base=[...anillo.children];
-  if(base.length>1){let i=0;while(anillo.children.length<5){anillo.append(base[i%base.length].cloneNode(true));i++}}
+  if(base.length>1){let i=0;while(anillo.children.length<8){anillo.append(base[i%base.length].cloneNode(true));i++}}
   const cards=[...anillo.children];
-  const n=cards.length,th=360/n,r=n>1?140/Math.tan(Math.PI/n):0;
+  const n=cards.length,th=360/n,r=n>1?125/Math.tan(Math.PI/n):0;
   cards.forEach((c,i)=>{c.style.transform='rotateY('+(i*th)+'deg) translateZ('+r+'px)'});
   let idx=0,pausa=false,tm,x0=null;
   const ir=()=>{anillo.style.transform='translateZ('+(-r)+'px) rotateY('+(-idx*th)+'deg)';cards.forEach((c,i)=>c.classList.toggle('activa',((i-idx)%n+n)%n===0))};
@@ -250,4 +250,4 @@ async function cargarResenas(){
 cargarResenas();
 </script>
 </body>
-  </html>
+                                                                   </html>
