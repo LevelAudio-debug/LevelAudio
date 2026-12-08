@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -65,7 +66,6 @@ margin-bottom:34px;
 box-shadow:0 0 0 1px var(--linea)
 }
 
-/* LEVEL AUDIO MODIFICADO */
 .marca{
 font-family:'Inter',sans-serif;
 font-size:13px;
@@ -164,20 +164,40 @@ margin-bottom:8px
 
 .paso p{color:var(--gris);font-size:14px}
 
+/* ===== CARRUSEL DE PAQUETES ===== */
+
 .paquetes{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(290px,1fr));
-gap:32px;
-margin-bottom:140px
+display:flex;
+gap:20px;
+width:100%;
+max-width:680px;
+margin:0 auto 18px;
+overflow-x:auto;
+overflow-y:hidden;
+scroll-snap-type:x mandatory;
+scroll-behavior:smooth;
+-webkit-overflow-scrolling:touch;
+scrollbar-width:none;
+overscroll-behavior-x:contain;
+touch-action:pan-x pan-y;
+cursor:grab
 }
 
+.paquetes::-webkit-scrollbar{display:none}
+
+.paquetes:active{cursor:grabbing}
+
 .paquete{
+flex:0 0 100%;
+min-width:0;
 border:1px solid var(--linea);
 border-radius:20px;
 overflow:hidden;
 cursor:pointer;
 transition:border-color .4s;
-position:relative
+position:relative;
+scroll-snap-align:center;
+scroll-snap-stop:always
 }
 
 .paquete:hover{border-color:#4a4a4a}
@@ -191,7 +211,41 @@ right:16px;
 font-size:10px;
 letter-spacing:2px;
 text-transform:uppercase;
-color:var(--oro)
+color:var(--oro);
+z-index:2
+}
+
+/* PUNTITOS DEL CARRUSEL */
+
+.paquetes-dots{
+display:flex;
+justify-content:center;
+align-items:center;
+gap:10px;
+margin:0 auto 120px;
+min-height:18px
+}
+
+.paquetes-dots button{
+width:7px;
+height:7px;
+padding:0;
+border:0;
+border-radius:50%;
+background:#555;
+cursor:pointer;
+transition:all .3s ease
+}
+
+.paquetes-dots button.activo{
+width:22px;
+border-radius:10px;
+background:var(--oro)
+}
+
+.paquetes-dots button:focus-visible{
+outline:1px solid var(--oro);
+outline-offset:4px
 }
 
 .foto{height:190px;background:#111;overflow:hidden}
@@ -480,7 +534,7 @@ transition:.3s
 .grid{grid-template-columns:1fr}
 .full{grid-column:auto}
 .pasos{margin-bottom:90px}
-.paquetes{margin-bottom:90px}
+.paquetes-dots{margin-bottom:90px}
 }
 </style>
 </head>
@@ -566,7 +620,9 @@ onerror="this.remove()">
 <p>Elige el que mejor se adapte a tu evento</p>
 </div>
 
-<div class="paquetes">
+<!-- CARRUSEL: AGREGA NUEVOS PAQUETES DENTRO DE ESTE CONTENEDOR -->
+
+<div class="paquetes" id="paquetes">
 
 <div class="paquete" id="paq-basico" onclick="elegir('Básico',5000,'paq-basico')">
 <div class="foto"><img src="paquete-basico.jpg" alt="" onerror="this.remove()"></div>
@@ -622,7 +678,11 @@ onerror="this.remove()">
 </div>
 </div>
 </div>
+
 </div>
+
+<!-- LOS PUNTITOS SE GENERAN AUTOMÁTICAMENTE -->
+<div class="paquetes-dots" id="paquetes-dots" aria-label="Seleccionar paquete"></div>
 
 <div class="titulo">
 <h2>Solicita tu cotización</h2>
@@ -758,6 +818,8 @@ const fmt=n=>"$"+n.toLocaleString("es-MX");
 
 $("fecha").min=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
 
+/* ===== SELECCIÓN DE PAQUETES ===== */
+
 function tarjetaPremium(e){
 if(paq!=='Premium')elegirPremium('Madera',12500,'pista-madera',e)
 }
@@ -804,6 +866,174 @@ $(id).classList.add("activa");
 $("elegido").innerHTML="Premium, pista "+pi.toLowerCase()+" · "+fmt(p)+" MXN";
 irForm()
 }
+
+/* ===== CARRUSEL AUTOMÁTICO DE PAQUETES ===== */
+
+(function iniciarCarrusel(){
+
+const track=$("paquetes");
+const dotsBox=$("paquetes-dots");
+
+if(!track||!dotsBox)return;
+
+let tarjetas=[];
+let puntos=[];
+let indice=0;
+let temporizador=null;
+let reanudar=null;
+let desplazando=false;
+
+const INTERVALO=12000;
+const ESPERA_REANUDAR=7000;
+
+function obtenerIndiceVisible(){
+
+if(!tarjetas.length)return 0;
+
+const centro=track.getBoundingClientRect().left+track.clientWidth/2;
+
+let cercano=0;
+let distanciaMinima=Infinity;
+
+tarjetas.forEach((tarjeta,i)=>{
+const rect=tarjeta.getBoundingClientRect();
+const centroTarjeta=rect.left+rect.width/2;
+const distancia=Math.abs(centro-centroTarjeta);
+
+if(distancia<distanciaMinima){
+distanciaMinima=distancia;
+cercano=i;
+}
+});
+
+return cercano;
+}
+
+function actualizarPuntos(){
+
+indice=obtenerIndiceVisible();
+
+puntos.forEach((p,i)=>{
+p.classList.toggle("activo",i===indice);
+p.setAttribute("aria-current",i===indice?"true":"false");
+});
+}
+
+function irA(i){
+
+if(!tarjetas.length)return;
+
+indice=(i+tarjetas.length)%tarjetas.length;
+
+const tarjeta=tarjetas[indice];
+
+track.scrollTo({
+left:tarjeta.offsetLeft-track.offsetLeft,
+behavior:"smooth"
+});
+
+actualizarPuntos();
+}
+
+function construirPuntos(){
+
+tarjetas=[...track.querySelectorAll(":scope > .paquete")];
+
+dotsBox.innerHTML="";
+puntos=[];
+
+tarjetas.forEach((tarjeta,i)=>{
+
+const punto=document.createElement("button");
+
+punto.type="button";
+punto.setAttribute("aria-label","Mostrar paquete "+(i+1));
+punto.setAttribute("aria-current","false");
+
+punto.addEventListener("click",()=>{
+pausarYReanudar();
+irA(i);
+});
+
+dotsBox.appendChild(punto);
+puntos.push(punto);
+
+});
+
+actualizarPuntos();
+}
+
+function avanzar(){
+
+if(tarjetas.length<2)return;
+
+irA(indice+1);
+}
+
+function iniciar(){
+
+clearInterval(temporizador);
+
+if(tarjetas.length<2)return;
+
+temporizador=setInterval(avanzar,INTERVALO);
+}
+
+function pausarYReanudar(){
+
+clearInterval(temporizador);
+clearTimeout(reanudar);
+
+reanudar=setTimeout(()=>{
+iniciar();
+},ESPERA_REANUDAR);
+
+}
+
+track.addEventListener("scroll",()=>{
+if(desplazando)return;
+
+desplazando=true;
+
+requestAnimationFrame(()=>{
+actualizarPuntos();
+desplazando=false;
+});
+},{passive:true});
+
+track.addEventListener("pointerdown",pausarYReanudar,{passive:true});
+track.addEventListener("touchstart",pausarYReanudar,{passive:true});
+track.addEventListener("wheel",pausarYReanudar,{passive:true});
+
+document.addEventListener("visibilitychange",()=>{
+if(document.hidden){
+clearInterval(temporizador);
+}else{
+iniciar();
+}
+});
+
+/* Permite agregar tarjetas nuevas y crear sus puntitos automáticamente. */
+
+const observador=new MutationObserver(()=>{
+const cantidad=track.querySelectorAll(":scope > .paquete").length;
+
+if(cantidad!==tarjetas.length){
+const anterior=indice;
+construirPuntos();
+irA(Math.min(anterior,tarjetas.length-1));
+iniciar();
+}
+});
+
+observador.observe(track,{childList:true});
+
+construirPuntos();
+iniciar();
+
+})();
+
+/* ===== FORMULARIO DE COTIZACIÓN ===== */
 
 $("formulario").addEventListener("submit",function(e){
 
