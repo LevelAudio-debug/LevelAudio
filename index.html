@@ -210,15 +210,18 @@ async function cargarResenas(){
   if(!SHEET_CSV)return;
   try{
     const t=await (await fetch(SHEET_CSV)).text();
-    const filas=csv(t).slice(1).filter(r=>r.length>=6&&/^s[ií]$/i.test(r[5].trim()));
+    const todo=csv(t);const h=todo[0].map(x=>x.trim().toLowerCase());const ix=n=>h.findIndex(x=>x.startsWith(n));
+    const iN=ix('nombre'),iT=ix('tipo'),iR=ix('rese'),iC=ix('calific'),iA=ix('aprobad');
+    const g=(r,i)=>i<0?'':(r[i]||'').trim();
+    const filas=iA<0?[]:todo.slice(1).filter(r=>/^s[ií]$/i.test(g(r,iA)));
     const box=$('resenas');
     filas.reverse().slice(0,6).forEach(r=>{
       const d=document.createElement('div');d.className='resena';
-      const k=Math.max(0,Math.min(5,parseInt(r[4])||0));
+      const cal=g(r,iC);const k=Math.max(0,Math.min(5,(cal.match(/⭐/g)||[]).length||parseInt(cal)||0));
       const s=document.createElement('div');s.className='rest';s.textContent='★'.repeat(k)+'☆'.repeat(5-k);if(!k)s.style.display='none';
-      const p=document.createElement('p');p.className='rtxt';p.textContent='“'+r[3].trim()+'”';
-      const n=document.createElement('div');n.className='rnom';n.textContent=r[1].trim();
-      const e=document.createElement('div');e.className='rev';e.textContent=r[2].trim();
+      const p=document.createElement('p');p.className='rtxt';p.textContent='“'+g(r,iR)+'”';
+      const n=document.createElement('div');n.className='rnom';n.textContent=g(r,iN);
+      const e=document.createElement('div');e.className='rev';e.textContent=g(r,iT);
       d.append(s,p,n,e);box.append(d);
     });
     if(!filas.length)$('resenas-vacio').style.display='block';
