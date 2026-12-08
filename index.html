@@ -66,9 +66,10 @@ select option{background:#111}
 textarea{min-height:80px;resize:vertical}
 .enviar{width:100%;margin-top:56px}
 .aviso{text-align:center;color:#8a8a8a;font-size:12px;margin-top:18px}
-.resenas-sec{display:none;margin-bottom:140px}
-.resenas{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:32px;margin-bottom:48px}
-.resena{border:1px solid var(--linea);border-radius:20px;padding:32px 28px;text-align:center}
+.resenas-sec{display:none;margin-bottom:120px}
+.resenas{display:flex;gap:32px;overflow-x:auto;scroll-snap-type:x mandatory;justify-content:safe center;padding:4px 2px;margin-bottom:40px;scrollbar-width:none}
+.resenas::-webkit-scrollbar{display:none}
+.resena{flex:0 0 min(300px,80%);scroll-snap-align:center;border:1px solid var(--linea);border-radius:20px;padding:32px 28px;text-align:center}
 .rest{color:var(--oro);letter-spacing:4px;font-size:16px;margin-bottom:14px}
 .rtxt{font-size:15px;color:#d0d0d0;margin-bottom:20px}
 .rnom{font-size:13px;font-weight:400}
@@ -89,6 +90,7 @@ textarea{min-height:80px;resize:vertical}
 footer{border-top:1px solid var(--linea);padding:56px 16px;text-align:center}
 .fl{font-size:12px;letter-spacing:6px;color:var(--oro);margin-bottom:16px}
 .fi{color:var(--gris);font-size:13px}
+.fi a{color:var(--oro);text-decoration:none}
 .redes{margin-top:24px;display:flex;justify-content:center;gap:16px}
 .redes a{width:46px;height:46px;border:1px solid var(--linea);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--gris);transition:.3s}
 .redes svg{width:20px;height:20px;fill:currentColor}
@@ -107,6 +109,12 @@ footer{border-top:1px solid var(--linea);padding:56px 16px;text-align:center}
 <section id="cotizacion">
 <div class="contenedor">
   <div class="volver" onclick="volver()">← Volver</div>
+
+  <div class="resenas-sec" id="resenas-sec">
+    <div class="titulo"><h2>Lo que dicen nuestros clientes</h2></div>
+    <div class="resenas" id="resenas"></div>
+    <div class="resenas-btn"><a class="btn" id="resenas-btn" href="#" target="_blank" rel="noopener">Dejar reseña</a></div>
+  </div>
 
   <div class="titulo"><h2>¿Cómo funciona?</h2><p>Así de fácil es cotizar con nosotros</p></div>
   <div class="pasos">
@@ -138,13 +146,6 @@ footer{border-top:1px solid var(--linea);padding:56px 16px;text-align:center}
     </div>
   </div>
 
-  <div class="resenas-sec" id="resenas-sec">
-    <div class="titulo"><h2>Lo que dicen nuestros clientes</h2></div>
-    <div class="resenas" id="resenas"></div>
-    <p class="aviso" id="resenas-vacio" style="display:none;margin:0 0 32px">Aún no hay reseñas. ¡Sé el primero en dejar la tuya!</p>
-    <div class="resenas-btn"><a class="btn" id="resenas-btn" href="#" target="_blank" rel="noopener">Dejar reseña</a></div>
-  </div>
-
   <div class="titulo"><h2>Solicita tu cotización</h2><p>Completa el formulario y te respondemos rápido</p></div>
   <div class="form">
     <div class="elegido" id="elegido">Selecciona un paquete para continuar</div>
@@ -174,6 +175,7 @@ footer{border-top:1px solid var(--linea);padding:56px 16px;text-align:center}
   <div class="fl">LEVEL AUDIO</div>
   <div class="fi">Guadalajara, Jalisco</div>
   <div class="fi">WhatsApp: 33 1780 0904</div>
+  <div class="fi" style="display:none"><a id="resenas-footer" href="#" target="_blank" rel="noopener">Dejar una reseña</a></div>
   <div class="redes"><a href="https://www.tiktok.com/@levelaudio" target="_blank" aria-label="TikTok"><svg viewBox="0 0 24 24"><path d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.7a5.8 5.8 0 1 0 5 5.7V9a7.4 7.4 0 0 0 4.3 1.4V7.3a4.300 4.300 0 0 1-3.300-1.500z"/></svg></a><a href="https://www.instagram.com/level_audio_/" target="_blank" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M7.800 2h8.400A5.800 5.800 0 0 1 22 7.800v8.400a5.800 5.800 0 0 1-5.800 5.800H7.800A5.800 5.800 0 0 1 2 16.200V7.800A5.800 5.800 0 0 1 7.800 2zm0 1.800A4 4 0 0 0 3.800 7.800v8.400a4 4 0 0 0 4 4h8.400a4 4 0 0 0 4-4V7.800a4 4 0 0 0-4-4H7.800zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 1.800a3.200 3.200 0 1 0 0 6.400 3.200 3.200 0 0 0 0-6.400zM17.300 5.500a1.200 1.200 0 1 1 0 2.400 1.200 1.200 0 0 1 0-2.400z"/></svg></a><a href="https://wa.me/523317800904" target="_blank" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.600 15.100L2 22l5-1.300A10 10 0 1 0 12 2zm0 1.800a8.200 8.200 0 1 1-4.300 15.200l-.3-.2-3 .8.8-2.900-.2-.3A8.200 8.200 0 0 1 12 3.800zm-3.200 4.100c-.2 0-.4.100-.6.300-.6.600-.9 1.300-.9 2 0 .9.400 1.800 1 2.600 1.200 1.700 2.800 3 4.600 3.600.8.300 1.600.3 2.200-.1.500-.3.900-.9 1-1.400 0-.1 0-.3-.2-.3l-1.600-.8c-.2-.1-.4 0-.5.100l-.6.700c-.1.200-.3.200-.5.100-1.200-.5-2.200-1.400-2.800-2.500-.1-.2-.1-.3 0-.5l.5-.6c.1-.2.100-.3 0-.5l-.7-1.600c-.1-.2-.3-.3-.4-.3z"/></svg></a></div>
 </footer>
 </section>
@@ -203,10 +205,22 @@ $("formulario").addEventListener("submit",function(e){
 const FORM_URL='https://docs.google.com/forms/d/e/1FAIpQLSeU3eBvKYObdRqoj1Cq1Q63niNKAaLeZfBSMMqQH-7WIx8Pug/viewform';
 const SHEET_CSV='https://docs.google.com/spreadsheets/d/e/2PACX-1vSKBVycoTMh8Q56YIijIzwxnRseX-fduw5NKdmO2LNkyK4pp_EFTt3dFBJqlkFIvCpxkty0g1ACrs8d/pub?output=csv';
 function csv(t){const r=[];let f='',row=[],q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}else if(c==='"')q=true;else if(c===','){row.push(f);f=''}else if(c==='\n'){row.push(f);r.push(row);row=[];f=''}else if(c!=='\r')f+=c}if(f||row.length){row.push(f);r.push(row)}return r}
+function autoplay(){
+  const box=$('resenas');let pausa=false,t;
+  const parar=()=>{pausa=true;clearTimeout(t)};
+  const seguir=()=>{clearTimeout(t);t=setTimeout(()=>{pausa=false},6000)};
+  box.addEventListener('pointerdown',parar);box.addEventListener('touchstart',parar,{passive:true});
+  box.addEventListener('pointerup',seguir);box.addEventListener('touchend',seguir);
+  box.addEventListener('mouseenter',parar);box.addEventListener('mouseleave',seguir);
+  setInterval(()=>{
+    if(pausa||box.scrollWidth<=box.clientWidth+4)return;
+    const w=box.firstElementChild.offsetWidth+32;
+    if(box.scrollLeft+box.clientWidth>=box.scrollWidth-4)box.scrollTo({left:0,behavior:'smooth'});
+    else box.scrollBy({left:w,behavior:'smooth'});
+  },4000);
+}
 async function cargarResenas(){
-  if(!FORM_URL&&!SHEET_CSV)return;
-  $('resenas-sec').style.display='block';
-  if(FORM_URL)$('resenas-btn').href=FORM_URL;else $('resenas-btn').style.display='none';
+  if(FORM_URL){$('resenas-btn').href=FORM_URL;$('resenas-footer').href=FORM_URL;$('resenas-footer').parentNode.style.display='block'}
   if(!SHEET_CSV)return;
   try{
     const t=await (await fetch(SHEET_CSV)).text();
@@ -224,7 +238,7 @@ async function cargarResenas(){
       const e=document.createElement('div');e.className='rev';e.textContent=g(r,iT);
       d.append(s,p,n,e);box.append(d);
     });
-    if(!filas.length)$('resenas-vacio').style.display='block';
+    if(filas.length){$('resenas-sec').style.display='block';autoplay()}
   }catch(err){}
 }
 cargarResenas();
