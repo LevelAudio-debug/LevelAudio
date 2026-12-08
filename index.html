@@ -67,11 +67,12 @@ textarea{min-height:80px;resize:vertical}
 .enviar{width:100%;margin-top:56px}
 .aviso{text-align:center;color:#8a8a8a;font-size:12px;margin-top:18px}
 .resenas-sec{display:none;margin-bottom:120px}
-.resenas{display:flex;gap:32px;overflow-x:auto;scroll-snap-type:x mandatory;justify-content:safe center;padding:4px 2px;margin-bottom:40px;scrollbar-width:none}
-.resenas::-webkit-scrollbar{display:none}
-.resena{flex:0 0 min(300px,80%);scroll-snap-align:center;border:1px solid var(--linea);border-radius:20px;padding:32px 28px;text-align:center}
+.resenas{position:relative;height:300px;perspective:1100px;overflow:hidden;margin-bottom:32px;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.anillo{position:absolute;left:50%;top:10px;width:280px;height:270px;margin-left:-140px;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.4,.1,.2,1)}
+.resena{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#0f0f0f;border:1px solid var(--linea);border-radius:20px;padding:28px 24px;text-align:center;display:flex;flex-direction:column;justify-content:center;opacity:.35;transition:opacity .7s,border-color .7s}
+.resena.activa{opacity:1;border-color:var(--oro)}
 .rest{color:var(--oro);letter-spacing:4px;font-size:16px;margin-bottom:14px}
-.rtxt{font-size:15px;color:#d0d0d0;margin-bottom:20px}
+.rtxt{font-size:14px;color:#d0d0d0;margin-bottom:18px;display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}
 .rnom{font-size:13px;font-weight:400}
 .rev{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--oro);margin-top:4px}
 .resenas-btn{text-align:center}
@@ -205,19 +206,24 @@ $("formulario").addEventListener("submit",function(e){
 const FORM_URL='https://docs.google.com/forms/d/e/1FAIpQLSeU3eBvKYObdRqoj1Cq1Q63niNKAaLeZfBSMMqQH-7WIx8Pug/viewform';
 const SHEET_CSV='https://docs.google.com/spreadsheets/d/e/2PACX-1vSKBVycoTMh8Q56YIijIzwxnRseX-fduw5NKdmO2LNkyK4pp_EFTt3dFBJqlkFIvCpxkty0g1ACrs8d/pub?output=csv';
 function csv(t){const r=[];let f='',row=[],q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}else if(c==='"')q=true;else if(c===','){row.push(f);f=''}else if(c==='\n'){row.push(f);r.push(row);row=[];f=''}else if(c!=='\r')f+=c}if(f||row.length){row.push(f);r.push(row)}return r}
-function autoplay(){
-  const box=$('resenas');let pausa=false,t;
-  const parar=()=>{pausa=true;clearTimeout(t)};
-  const seguir=()=>{clearTimeout(t);t=setTimeout(()=>{pausa=false},6000)};
-  box.addEventListener('pointerdown',parar);box.addEventListener('touchstart',parar,{passive:true});
-  box.addEventListener('pointerup',seguir);box.addEventListener('touchend',seguir);
+function cilindro(anillo){
+  const box=anillo.parentNode;
+  const base=[...anillo.children];
+  if(base.length>1){let i=0;while(anillo.children.length<5){anillo.append(base[i%base.length].cloneNode(true));i++}}
+  const cards=[...anillo.children];
+  const n=cards.length,th=360/n,r=n>1?140/Math.tan(Math.PI/n):0;
+  cards.forEach((c,i)=>{c.style.transform='rotateY('+(i*th)+'deg) translateZ('+r+'px)'});
+  let idx=0,pausa=false,tm,x0=null;
+  const ir=()=>{anillo.style.transform='translateZ('+(-r)+'px) rotateY('+(-idx*th)+'deg)';cards.forEach((c,i)=>c.classList.toggle('activa',((i-idx)%n+n)%n===0))};
+  ir();
+  if(n<2)return;
+  const parar=()=>{pausa=true;clearTimeout(tm)};
+  const seguir=()=>{clearTimeout(tm);tm=setTimeout(()=>{pausa=false},2000)};
+  box.addEventListener('pointerdown',e=>{x0=e.clientX;parar()});
+  box.addEventListener('pointerup',e=>{if(x0!==null){const dx=e.clientX-x0;if(Math.abs(dx)>40){idx+=dx<0?1:-1;ir()}}x0=null;seguir()});
+  box.addEventListener('pointercancel',()=>{x0=null;seguir()});
   box.addEventListener('mouseenter',parar);box.addEventListener('mouseleave',seguir);
-  setInterval(()=>{
-    if(pausa||box.scrollWidth<=box.clientWidth+4)return;
-    const w=box.firstElementChild.offsetWidth+32;
-    if(box.scrollLeft+box.clientWidth>=box.scrollWidth-4)box.scrollTo({left:0,behavior:'smooth'});
-    else box.scrollBy({left:w,behavior:'smooth'});
-  },4000);
+  setInterval(()=>{if(!pausa){idx++;ir()}},2000);
 }
 async function cargarResenas(){
   if(FORM_URL){$('resenas-btn').href=FORM_URL;$('resenas-footer').href=FORM_URL;$('resenas-footer').parentNode.style.display='block'}
@@ -228,20 +234,20 @@ async function cargarResenas(){
     const iN=ix('nombre'),iT=ix('tipo'),iR=ix('rese'),iC=ix('calific'),iA=ix('aprobad');
     const g=(r,i)=>i<0?'':(r[i]||'').trim();
     const filas=iA<0?[]:todo.slice(1).filter(r=>/^s[ií]$/i.test(g(r,iA)));
-    const box=$('resenas');
-    filas.reverse().slice(0,6).forEach(r=>{
+    const box=$('resenas');const anillo=document.createElement('div');anillo.className='anillo';box.append(anillo);
+    filas.reverse().slice(0,8).forEach(r=>{
       const d=document.createElement('div');d.className='resena';
       const cal=g(r,iC);const k=Math.max(0,Math.min(5,(cal.match(/⭐/g)||[]).length||parseInt(cal)||0));
       const s=document.createElement('div');s.className='rest';s.textContent='★'.repeat(k)+'☆'.repeat(5-k);if(!k)s.style.display='none';
       const p=document.createElement('p');p.className='rtxt';p.textContent='“'+g(r,iR)+'”';
       const n=document.createElement('div');n.className='rnom';n.textContent=g(r,iN);
       const e=document.createElement('div');e.className='rev';e.textContent=g(r,iT);
-      d.append(s,p,n,e);box.append(d);
+      d.append(s,p,n,e);anillo.append(d);
     });
-    if(filas.length){$('resenas-sec').style.display='block';autoplay()}
+    if(filas.length){$('resenas-sec').style.display='block';cilindro(anillo)}
   }catch(err){}
 }
 cargarResenas();
 </script>
 </body>
-</html>
+  </html>
