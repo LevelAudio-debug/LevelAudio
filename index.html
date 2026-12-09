@@ -7,6 +7,18 @@
 <link rel="icon" type="image/jpeg" href="IMG-20260921-WA0002.jpg">
 <link rel="apple-touch-icon" href="IMG-20260921-WA0002.jpg">
 <meta name="description" content="Cotiza tu evento con Level Audio: DJ, audio, iluminación y pantallas en Guadalajara.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Level Audio | Cotiza tu evento">
+<meta property="og:description" content="Elige tu paquete y cotiza por WhatsApp. La música también hace historia.">
+<meta property="og:image" content="https://levelaudio-debug.github.io/LevelAudio/og-image.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://levelaudio-debug.github.io/LevelAudio/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Level Audio | Cotiza tu evento">
+<meta name="twitter:description" content="Elige tu paquete y cotiza por WhatsApp. La música también hace historia.">
+<meta name="twitter:image" content="https://levelaudio-debug.github.io/LevelAudio/og-image.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
@@ -31,11 +43,33 @@ body{background:var(--bg);color:var(--txt);font-family:'Inter',system-ui,sans-se
 .titulo h2{font-size:clamp(24px,4vw,32px);font-weight:300;letter-spacing:3px;text-transform:uppercase;margin-bottom:10px}
 .titulo p{color:var(--gris);font-size:14px}
 .pasos{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:48px;text-align:center;margin-bottom:140px}
-.inicio .titulo{margin-top:90px;margin-bottom:48px}
-.inicio .pasos{width:100%;max-width:1040px;margin-bottom:20px}
+.inicio .titulo{margin-top:52px;margin-bottom:22px}
+.inicio .titulo h2{font-size:clamp(16px,3vw,20px);letter-spacing:3px}
+.inicio .titulo p{font-size:13px}
+.inicio .pasos{width:100%;max-width:680px;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:48px}
+.inicio .num{font-size:11px;letter-spacing:3px;margin-bottom:6px}
+.inicio .paso h4{font-size:13px;margin-bottom:4px;line-height:1.35}
+.inicio .paso p{font-size:12px;line-height:1.45}
+.inicio .resenas-sec{width:100%;max-width:680px;margin:0 auto 20px}
+.inicio .resenas-sec .titulo{margin-top:0;margin-bottom:18px}
+.paquete:focus-visible{outline:1px solid var(--oro);outline-offset:2px}
 .num{font-size:13px;letter-spacing:4px;color:var(--oro);margin-bottom:14px}
 .paso h4{font-weight:400;font-size:15px;margin-bottom:8px}
 .paso p{color:var(--gris);font-size:14px}
+
+/* Reseñas (Google Forms / Sheets) */
+.resenas-sec{display:none;margin-bottom:120px}
+.resenas{position:relative;height:300px;perspective:900px;overflow:hidden;margin-bottom:32px;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.anillo{will-change:transform;position:absolute;left:50%;top:10px;width:250px;height:270px;margin-left:-125px;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.4,.1,.2,1)}
+.resena{position:absolute;top:0;left:0;width:250px;height:270px;background:#0a0a0a;border:0;border-radius:0;padding:28px 24px;text-align:center;display:flex;flex-direction:column;justify-content:center}
+.rebanada{position:absolute;top:0;height:270px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.rest{color:var(--oro);letter-spacing:4px;font-size:16px;margin-bottom:14px}
+.rtxt{font-size:14px;color:#ededed;margin-bottom:18px;display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}
+.rnom{font-size:13px;font-weight:400}
+.rev{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--oro);margin-top:4px}
+.resenas-btn{text-align:center}
+.resenas-btn .btn{display:inline-block;text-decoration:none}
+.popular{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--oro);margin:-4px 0 12px}
 
 /* Carruseles */
 .cwrap{position:relative;width:100%;max-width:680px;margin:0 auto 18px}
@@ -66,6 +100,14 @@ body{background:var(--bg);color:var(--txt);font-family:'Inter',system-ui,sans-se
 .pista{display:flex;justify-content:space-between;width:100%;background:none;border-radius:12px;border:1px solid var(--linea);color:#cfcfcf;padding:12px 16px;margin-bottom:10px;font:300 13.5px 'Inter',sans-serif;cursor:pointer;transition:.3s}
 .pista span{color:var(--oro)}
 .pista:hover,.pista.activa{border-color:var(--oro)}
+.quitar-hint{display:none;margin-top:18px;color:var(--gris);font-size:11.5px;letter-spacing:1px}
+.paquete.sel .quitar-hint{display:block}
+.aviso-pista{display:none;margin:-4px 0 14px;color:var(--oro);font-size:12.5px;line-height:1.5}
+.paquete.pend{border-color:var(--oro)}
+.paquete.pend::after{content:"Elige tu pista";position:absolute;top:16px;right:16px;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--oro);z-index:2}
+.paquete.pend .aviso-pista{display:block}
+.paquete.pend .pista{border-color:var(--oro);animation:pulso 1.4s ease-in-out infinite}
+@keyframes pulso{0%,100%{box-shadow:0 0 0 0 rgba(212,175,55,0)}50%{box-shadow:0 0 0 3px rgba(212,175,55,.25)}}
 
 /* Servicios extra (tarjetas del carrusel) */
 .extra-card .precio{font-size:20px;margin-bottom:16px}
@@ -126,6 +168,11 @@ textarea{min-height:80px;resize:vertical}
 .extra-btn:hover,.extra-btn.activa{border-color:var(--oro)}
 .extra-btn.activa small{color:var(--oro)}
 .enviar{width:100%;margin-top:56px}
+.falta{border-radius:12px;padding:10px 12px;margin:-10px -12px;background:rgba(255,107,97,.08);box-shadow:0 0 0 1px #ff6b61;animation:sacude .4s ease}
+.falta label{color:#ff6b61}
+.falta input,.falta select{border-bottom-color:#ff6b61}
+.falta-msg{display:block;margin-top:6px;color:#ff6b61;font-size:12px;letter-spacing:.5px}
+@keyframes sacude{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
 .aviso{text-align:center;color:#8a8a8a;font-size:12px;margin-top:18px}
 .faq{max-width:680px;margin:0 auto 100px}
 .faq details{border-bottom:1px solid var(--linea);padding:20px 0}
@@ -140,6 +187,7 @@ textarea{min-height:80px;resize:vertical}
 footer{border-top:1px solid var(--linea);padding:56px 16px;text-align:center}
 .fl{font-size:12px;letter-spacing:6px;color:var(--oro);margin-bottom:16px}
 .fi{color:var(--gris);font-size:13px}
+.fi a{color:var(--oro);text-decoration:none}
 .redes{margin-top:24px;display:flex;justify-content:center;gap:16px}
 .redes a{width:46px;height:46px;border:1px solid var(--linea);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--gris);transition:.3s}
 .redes svg{width:20px;height:20px;fill:currentColor}
@@ -176,9 +224,16 @@ footer{border-top:1px solid var(--linea);padding:56px 16px;text-align:center}
     <p>Así de fácil es cotizar con nosotros</p>
   </div>
   <div class="pasos">
-    <div class="paso"><div class="num">01</div><h4>Elige tu paquete</h4><p>Básico, Pro o Premium, según lo que necesites.</p></div>
-    <div class="paso"><div class="num">02</div><h4>Llena el formulario</h4><p>Los datos de tu evento en menos de un minuto.</p></div>
-    <div class="paso"><div class="num">03</div><h4>Te contactamos</h4><p>Te respondemos por WhatsApp para confirmar todo.</p></div>
+    <div class="paso"><div class="num">01</div><h4>Elige tu paquete</h4><p>Básico, Pro o Premium.</p></div>
+    <div class="paso"><div class="num">02</div><h4>Llena el formulario</h4><p>En menos de un minuto.</p></div>
+    <div class="paso"><div class="num">03</div><h4>Te contactamos</h4><p>Te respondemos por WhatsApp.</p></div>
+  </div>
+
+  <!-- RESEÑAS (Google Forms / Sheets) -->
+  <div class="resenas-sec" id="resenas-sec">
+    <div class="titulo"><h2>Lo que dicen nuestros clientes</h2><p id="resenas-cont"></p></div>
+    <div class="resenas" id="resenas"></div>
+    <div class="resenas-btn"><a class="btn" id="resenas-btn" href="#" target="_blank" rel="noopener">Dejar reseña</a></div>
   </div>
 </section>
 
@@ -188,6 +243,7 @@ footer{border-top:1px solid var(--linea);padding:56px 16px;text-align:center}
     <div class="volver" id="btnVolver">← Volver</div>
 
     <div id="vistaCatalogo">
+
     <div class="titulo">
       <h2>Nuestros paquetes</h2>
       <p>Elige el que mejor se adapte a tu evento</p>
@@ -208,6 +264,7 @@ footer{border-top:1px solid var(--linea);padding:56px 16px;text-align:center}
             <li>Cámara de humo + 2 micrófonos</li>
             <li>Encuesta musical previa</li>
           </ul>
+          <div class="quitar-hint">Toca de nuevo la tarjeta para quitar</div>
         </div>
       </div>
 
@@ -216,6 +273,7 @@ footer{border-top:1px solid var(--linea);padding:56px 16px;text-align:center}
         <div class="foto"><img src="paquete-pro.jpg" alt="" onerror="this.remove()"></div>
         <div class="info">
           <h3>Pro</h3>
+          <div class="popular">Más popular</div>
           <div class="precio">$7,000</div>
           <ul class="incluye">
             <li>DJ 5 horas</li>
@@ -225,6 +283,7 @@ footer{border-top:1px solid var(--linea);padding:56px 16px;text-align:center}
             <li>4 disparos de pirotecnia fría</li>
             <li>Souvenirs + cámara de humo</li>
           </ul>
+          <div class="quitar-hint">Toca de nuevo la tarjeta para quitar</div>
         </div>
       </div>
 
@@ -244,9 +303,11 @@ footer{border-top:1px solid var(--linea);padding:56px 16px;text-align:center}
           </ul>
           <div class="pistas">
             <p>Elige tu pista</p>
+            <div class="aviso-pista">Falta un paso: toca una pista para continuar con Premium.</div>
             <button type="button" class="pista" data-pista="Madera" data-precio="12500">Pista madera 5x5 <span>$12,500</span></button>
             <button type="button" class="pista" data-pista="Cristal LED" data-precio="14000">Pista cristal LED 5x5 <span>$14,000</span></button>
           </div>
+          <div class="quitar-hint">Toca tu pista de nuevo para quitar</div>
         </div>
       </div>
     </div>
@@ -265,7 +326,7 @@ footer{border-top:1px solid var(--linea);padding:56px 16px;text-align:center}
 
     </div>
 
-      <div class="rec-box" id="recomendados"></div>
+    <div class="rec-box" id="recomendados"></div>
 
     <div class="titulo"><h2>Preguntas frecuentes</h2></div>
     <div class="faq">
@@ -294,7 +355,7 @@ footer{border-top:1px solid var(--linea);padding:56px 16px;text-align:center}
       </div>
       <div class="form">
         <div class="form-res" id="formRes"></div>
-      <form id="formulario">
+      <form id="formulario" novalidate>
         <div class="grid">
           <div>
             <label for="nombre">Nombre del organizador *</label>
@@ -346,7 +407,7 @@ footer{border-top:1px solid var(--linea);padding:56px 16px;text-align:center}
             <textarea id="detalles" placeholder="Cuéntanos más sobre tu evento…"></textarea>
           </div>
         </div>
-        <button type="submit" class="btn enviar">Enviar cotización por WhatsApp</button>
+        <button type="button" class="btn enviar" id="btnEnviar">Enviar cotización por WhatsApp</button>
         <p class="aviso">Se abrirá WhatsApp con tu solicitud lista</p>
       </form>
       </div>
@@ -357,6 +418,7 @@ footer{border-top:1px solid var(--linea);padding:56px 16px;text-align:center}
     <div class="fl">LEVEL AUDIO</div>
     <div class="fi">Guadalajara, Jalisco</div>
     <div class="fi">WhatsApp: 33 1780 0904</div>
+    <div class="fi" style="display:none"><a id="resenas-footer" href="#" target="_blank" rel="noopener">Dejar una reseña</a></div>
     <div class="redes">
       <a href="https://www.tiktok.com/@levelaudio" target="_blank" aria-label="TikTok"><svg viewBox="0 0 24 24"><use href="#i-tt"/></svg></a>
       <a href="https://www.instagram.com/level_audio_/" target="_blank" aria-label="Instagram"><svg viewBox="0 0 24 24"><use href="#i-ig"/></svg></a>
@@ -398,13 +460,20 @@ const EXTRAS = [
 
 /* ===== VARIABLES ===== */
 let paq = "", precio = 0, pista = "", extra = 0, vista = "catalogo";
+let premiumPend = false, listo = false, ultimo = "";
+const KEY = "levelaudio_cotizacion_v1";
+const DIAS_GUARDADO = 7;
 const extrasSel = new Set();
 const HORAS_BASE = 5;
 const $ = id => document.getElementById(id);
 const fmt = n => "$" + n.toLocaleString("es-MX");
 const pad = n => String(n).padStart(2, "0");
+const t12 = hhmm => { const [h, m] = hhmm.split(":").map(Number); return ((h % 12) || 12) + ":" + pad(m) + " " + (h < 12 ? "AM" : "PM"); };
 const precioTxt = x => x.precio == null ? "Cotizar" : fmt(x.precio);
 const carruseles = [];
+
+/* Fecha mínima = hoy (hora local, no UTC) */
+$("fecha").min = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
 
 /* ===== NAVEGACIÓN ENTRE VISTAS (catálogo → carrito → formulario) ===== */
 function ir(v) {
@@ -464,7 +533,7 @@ function calcFin(inicio, horas) {
 }
 
 function textoFin(f) {
-  return f.hora + " hrs" + (f.sig ? " (día siguiente)" : "");
+  return t12(f.hora) + (f.sig ? " (día siguiente)" : "");
 }
 
 function actualizarHorario() {
@@ -479,12 +548,12 @@ function actualizarHorario() {
   }
 
   if (!paq) {
-    box.innerHTML = `<strong>Inicio:</strong> ${inicio} hrs<br><span class="nota">La duración de tus servicios extra te la confirmamos por WhatsApp.</span>`;
+    box.innerHTML = `<strong>Inicio:</strong> ${t12(inicio)}<br><span class="nota">La duración de tus servicios extra te la confirmamos por WhatsApp.</span>`;
     return;
   }
 
   const base = calcFin(inicio, HORAS_BASE);
-  let html = `<strong>Inicio:</strong> ${inicio} hrs<br>
+  let html = `<strong>Inicio:</strong> ${t12(inicio)}<br>
 <strong>Fin del servicio:</strong> ${textoFin(base)}<br>
 <span class="nota">Duración incluida: ${HORAS_BASE} horas</span>`;
 
@@ -497,7 +566,7 @@ function actualizarHorario() {
   for (let i = 0; i <= 3; i++) {
     const f = calcFin(inicio, HORAS_BASE + i);
     const titulo = i === 0 ? "Sin extra" : `+${i} hora${i > 1 ? "s" : ""}`;
-    html += `<button type="button" class="extra-btn${extra === i ? " activa" : ""}" data-extra="${i}">${titulo}<small>Termina ${f.hora}${f.sig ? " +1 día" : ""}</small></button>`;
+    html += `<button type="button" class="extra-btn${extra === i ? " activa" : ""}" data-extra="${i}">${titulo}<small>Termina ${t12(f.hora)}${f.sig ? " +1 día" : ""}</small></button>`;
   }
   html += `</div><p class="nota" style="margin-top:12px">El costo de la hora extra te lo confirmamos por WhatsApp.</p>`;
 
@@ -534,6 +603,8 @@ function carrusel(track, dotsBox, intervalo) {
       c.removeAttribute("id");
       c.querySelectorAll("[id]").forEach(e => e.removeAttribute("id"));
       c.setAttribute("aria-hidden", "true");
+      c.removeAttribute("tabindex");
+      c.querySelectorAll("button").forEach(b => b.tabIndex = -1);
     });
     track.insertBefore(ultimo, track.firstChild);
     track.appendChild(primero);
@@ -757,6 +828,7 @@ $("recomendados").addEventListener("click", (e) => {
 });
 
 function renderResumen() {
+  guardar();
   const box = $("resumen");
   const elegidos = EXTRAS.filter(x => extrasSel.has(x.id));
   const cantidad = (paq ? 1 : 0) + elegidos.length;
@@ -852,15 +924,73 @@ function actualizarExtrasUI() {
 
 /* ===== SELECCIÓN DE PAQUETES ===== */
 function limpiar() {
-  document.querySelectorAll(".paquete[data-paq]").forEach(p => p.classList.remove("sel"));
+  premiumPend = false;
+  document.querySelectorAll(".paquete[data-paq]").forEach(p => p.classList.remove("sel", "pend"));
   document.querySelectorAll(".pista").forEach(b => b.classList.remove("activa"));
 }
 
-function mostrarSeleccion() {
+function mostrarSeleccion(sinScroll) {
   $("seccionExtras").style.display = "none";
   renderRecomendados();
   actualizarHorario();
-  $("recomendados").scrollIntoView({ behavior: "smooth", block: "start" });
+  if (!sinScroll) $("recomendados").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+/* Premium: se toca la tarjeta y se avisa que falta elegir la pista */
+function premiumSinPista() {
+  // Solo un paquete a la vez: si había otro elegido, se quita
+  if (paq) deseleccionar();
+  premiumPend = true;
+  document.querySelectorAll('.paquete[data-paq="Premium"]').forEach(c => c.classList.add("pend"));
+  // Subimos/bajamos la página hasta las pistas (solo vertical, sin mover el carrusel)
+  const pistas = $("paq-premium").querySelector(".pistas");
+  if (pistas) {
+    const r = pistas.getBoundingClientRect();
+    window.scrollTo({ top: Math.max(0, window.scrollY + r.top - (window.innerHeight - r.height) / 2), behavior: "smooth" });
+  }
+}
+
+function quitarPend() {
+  premiumPend = false;
+  document.querySelectorAll(".paquete[data-paq]").forEach(p => p.classList.remove("pend"));
+}
+
+/* ===== GUARDAR / RESTAURAR LA COTIZACIÓN (se pierde menos si recargan) ===== */
+const PAQS = { "Básico": 5000, "Pro": 7000 };
+const PISTAS = { "Madera": 12500, "Cristal LED": 14000 };
+
+function estadoActual() {
+  return JSON.stringify({ paq, precio, pista, extra, extras: [...extrasSel] });
+}
+
+/* Solo escribe cuando algo cambió, así la fecha de caducidad cuenta desde el último cambio */
+function guardar() {
+  if (!listo) return;
+  try {
+    const s = estadoActual();
+    if (s === ultimo) return;
+    ultimo = s;
+    if (!paq && !extrasSel.size) localStorage.removeItem(KEY);
+    else localStorage.setItem(KEY, JSON.stringify({ t: Date.now(), d: JSON.parse(s) }));
+  } catch (_) {}
+}
+
+function restaurar() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(KEY) || "null");
+    if (!raw) return;
+    if (typeof raw !== "object" || !raw.d || typeof raw.t !== "number" || Date.now() - raw.t > DIAS_GUARDADO * 86400000) {
+      localStorage.removeItem(KEY);   // formato viejo o cotización de hace más de 7 días
+      return;
+    }
+    const d = raw.d;
+    const validos = new Set(EXTRAS.map(x => x.id));
+    (Array.isArray(d.extras) ? d.extras : []).forEach(id => { if (validos.has(id)) extrasSel.add(id); });
+    if (typeof d.precio === "number" && d.paq && PAQS[d.paq] === d.precio) elegir(d.paq, d.precio, true);
+    else if (d.paq === "Premium" && typeof d.precio === "number" && PISTAS[d.pista] === d.precio) elegirPremium(d.pista, d.precio, true);
+    if (paq && Number.isInteger(d.extra) && d.extra >= 0 && d.extra <= 3) extra = d.extra;
+    ultimo = estadoActual();
+  } catch (_) {}
 }
 
 function deseleccionar() {
@@ -876,23 +1006,26 @@ function deseleccionar() {
   renderResumen();
 }
 
-function elegir(n, p) {
+function elegir(n, p, sinScroll) {
   paq = n;
   precio = p;
   pista = "";
   limpiar();
   document.querySelectorAll(`.paquete[data-paq="${n}"]`).forEach(c => c.classList.add("sel"));
-  mostrarSeleccion();
+  mostrarSeleccion(sinScroll);
 }
 
-function elegirPremium(pi, p) {
+function elegirPremium(pi, p, sinScroll) {
   paq = "Premium";
   precio = p;
   pista = pi;
+  // Premium ya incluye pista: quitamos las pistas extra para no duplicarlas
+  extrasSel.delete("pista-madera");
+  extrasSel.delete("pista-cristal");
   limpiar();
   document.querySelectorAll('.paquete[data-paq="Premium"]').forEach(c => c.classList.add("sel"));
   document.querySelectorAll(`.pista[data-pista="${pi}"]`).forEach(b => b.classList.add("activa"));
-  mostrarSeleccion();
+  mostrarSeleccion(sinScroll);
 }
 
 $("paquetes").addEventListener("click", (e) => {
@@ -907,16 +1040,74 @@ $("paquetes").addEventListener("click", (e) => {
   if (!c) return;
   if (c.dataset.paq === "Básico") { if (paq === "Básico") deseleccionar(); else elegir("Básico", 5000); }
   else if (c.dataset.paq === "Pro") { if (paq === "Pro") deseleccionar(); else elegir("Pro", 7000); }
+  else if (c.dataset.paq === "Premium") {
+    // Con pista ya elegida, se quita tocando la pista. Sin pista: avisamos o cancelamos el aviso.
+    if (paq === "Premium") return;
+    if (premiumPend) quitarPend(); else premiumSinPista();
+  }
 });
 
-/* ===== INICIAR CARRUSELES ===== */
-carruseles.push(carrusel($("paquetes"), $("paquetes-dots"), 14000));
-carruseles.push(carrusel($("extras"), $("extras-dots"), 12000));
+/* Teclado: Enter o Espacio en una tarjeta de paquete equivale a tocarla */
+document.querySelectorAll("#paquetes > .paquete").forEach(c => c.tabIndex = 0);
+$("paquetes").addEventListener("keydown", (e) => {
+  if ((e.key === "Enter" || e.key === " ") && e.target.classList && e.target.classList.contains("paquete")) {
+    e.preventDefault();
+    e.target.click();
+  }
+});
 
 /* ===== FORMULARIO ===== */
-$("formulario").addEventListener("submit", function (e) {
-  e.preventDefault();
+/* Validación propia: si falta algo, se resalta el campo y se lleva al cliente hasta él */
+const CAMPOS = ["nombre", "telefono", "tipo", "personas", "lugar", "fecha", "horaInicio"];
+
+function errorCampo(id) {
+  const c = $(id), v = c.value.trim();
+  if (!v) return "Falta completar este campo";
+  if (id === "telefono") {
+    let d = v.replace(/\D/g, "");
+    if (d.length === 12 && d.startsWith("52")) d = d.slice(2);
+    if (d.length !== 10) return "Escribe tu número a 10 dígitos";
+  }
+  if (id === "personas" && !(parseInt(v) >= 1)) return "Escribe cuántas personas serán";
+  if (id === "fecha" && c.min && v < c.min) return "Elige una fecha de hoy en adelante";
+  return "";
+}
+
+function marcarCampo(id, msg) {
+  const caja = $(id).parentNode;
+  let m = caja.querySelector(".falta-msg");
+  if (!msg) { caja.classList.remove("falta"); if (m) m.remove(); return; }
+  caja.classList.add("falta");
+  if (!m) { m = document.createElement("small"); m.className = "falta-msg"; caja.appendChild(m); }
+  m.textContent = msg;
+}
+
+CAMPOS.forEach(id => {
+  const limpiar = () => { if ($(id).parentNode.classList.contains("falta") && !errorCampo(id)) marcarCampo(id, ""); };
+  $(id).addEventListener("input", limpiar);
+  $(id).addEventListener("change", limpiar);
+});
+
+function enviarForm() {
   if (!paq && !extrasSel.size) { ir("catalogo"); return; }
+
+  let primero = null;
+  CAMPOS.forEach(id => {
+    const msg = errorCampo(id);
+    marcarCampo(id, msg);
+    if (msg && !primero) primero = $(id);
+  });
+  if (primero) {
+    const y = Math.max(0, window.pageYOffset + primero.parentNode.getBoundingClientRect().top - window.innerHeight / 3);
+    try { window.scrollTo({ top: y, behavior: "smooth" }); } catch (_) { window.scrollTo(0, y); }
+    setTimeout(() => { try { primero.focus({ preventScroll: true }); } catch (_) { primero.focus(); } }, 350);
+    return;
+  }
+
+  let d = $("telefono").value.replace(/\D/g, "");
+  if (d.length === 12 && d.startsWith("52")) d = d.slice(2);
+  const telTxt = d.slice(0, 2) + " " + d.slice(2, 6) + " " + d.slice(6);
+  const fechaTxt = $("fecha").value.split("-").reverse().join("/");
 
   const inicio = $("horaInicio").value;
   const base = calcFin(inicio, HORAS_BASE);
@@ -938,31 +1129,186 @@ ${pista ? `*Pista:* ${pista}\n` : ""}*Precio:* ${fmt(precio)} MXN
 `;
 
   const horarioTxt = paq
-    ? `*Hora de inicio:* ${inicio}
+    ? `*Hora de inicio:* ${t12(inicio)}
 *Fin del servicio (${HORAS_BASE} h):* ${textoFin(base)}
 ${extra > 0 ? `*Horas extra:* +${extra} (cotizar)\n*Fin con extra:* ${textoFin(finTotal)}\n` : ""}*Duración total:* ${total} horas`
-    : `*Hora de inicio:* ${inicio}`;
+    : `*Hora de inicio:* ${t12(inicio)}`;
 
   const mensaje = `*NUEVA COTIZACIÓN - LEVEL AUDIO*
 
 ${paqTxt}*Organizador:* ${$("nombre").value}
-*Teléfono:* ${$("telefono").value}
+*Teléfono:* ${telTxt}
 *Tipo de evento:* ${$("tipo").value}
 *Personas:* ${$("personas").value}
 *Lugar:* ${$("lugar").value}
-*Fecha:* ${$("fecha").value}
+*Fecha:* ${fechaTxt}
 ${horarioTxt}
 
 ${extrasTxt}*Detalles adicionales:*
 ${$("detalles").value || "Sin detalles adicionales"}`;
 
   window.open("https://wa.me/523317800904?text=" + encodeURIComponent(mensaje), "_blank");
+}
+
+/* El botón es de tipo "button" (no depende del evento submit, que algunos visores y navegadores bloquean) */
+$("btnEnviar").addEventListener("click", enviarForm);
+$("formulario").addEventListener("submit", (e) => { e.preventDefault(); enviarForm(); });
+$("formulario").addEventListener("keydown", (e) => {
+  if (e.key === "Enter" && e.target.tagName !== "TEXTAREA") { e.preventDefault(); enviarForm(); }
 });
 
 renderResumen();
 
-/* Fecha mínima = hoy */
-$("fecha").min = new Date().toISOString().split("T")[0];
+/* ===== INICIAR CARRUSELES (aislados: si uno falla, lo demás sigue; sin autoplay) ===== */
+try { carruseles.push(carrusel($("paquetes"), $("paquetes-dots"), 0)); } catch (err) { console.error(err); }
+try { carruseles.push(carrusel($("extras"), $("extras-dots"), 0)); } catch (err) { console.error(err); }
+
+/* ===== RESTAURAR LO QUE EL CLIENTE YA HABÍA ELEGIDO ===== */
+restaurar();
+listo = true;
+actualizarExtrasUI();
+actualizarHorario();
+guardar();
+</script>
+
+<!-- RESEÑAS: script aparte para que nunca afecte al resto de la página -->
+<script>
+(function () {
+  const R = id => document.getElementById(id);
+  const FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSeU3eBvKYObdRqoj1Cq1Q63niNKAaLeZfBSMMqQH-7WIx8Pug/viewform';
+  const SHEET_CSV = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSKBVycoTMh8Q56YIijIzwxnRseX-fduw5NKdmO2LNkyK4pp_EFTt3dFBJqlkFIvCpxkty0g1ACrs8d/pub?output=csv';
+
+  function csv(t) {
+    const r = []; let f = '', row = [], q = false;
+    for (let i = 0; i < t.length; i++) {
+      const c = t[i];
+      if (q) {
+        if (c === '"') { if (t[i + 1] === '"') { f += '"'; i++; } else q = false; }
+        else f += c;
+      } else if (c === '"') q = true;
+      else if (c === ',') { row.push(f); f = ''; }
+      else if (c === '\n') { row.push(f); r.push(row); row = []; f = ''; }
+      else if (c !== '\r') f += c;
+    }
+    if (f || row.length) { row.push(f); r.push(row); }
+    return r;
+  }
+
+  function cilindro(anillo) {
+    const box = anillo.parentNode;
+    const base = [...anillo.children];
+    if (base.length > 1) { let i = 0; while (anillo.children.length < 6) { anillo.append(base[i % base.length].cloneNode(true)); i++; } }
+    const cards = [...anillo.children];
+    const n = cards.length, th = 360 / n;
+    const CW = 250;                            // ancho de cada reseña
+    const S = n > 1 ? 8 : 1;                  // tiras verticales por reseña: así el texto se curva de verdad
+    const w = CW / S, W = w + 1;               // +1px de traslape para que no se vean costuras
+    const paso = th / S;                       // grados que gira cada tira
+    const r = n > 1 ? (w / 2) / Math.tan(paso * Math.PI / 360) : 0;
+    const trozos = [];                         // cada tira con su ángulo, para sombrearla según qué tan de frente está
+    if (n > 1) {
+      anillo.replaceChildren();
+      cards.forEach((c, i) => {
+        for (let s = 0; s < S; s++) {
+          const el = document.createElement('div');
+          el.className = 'rebanada';
+          el.style.width = W + 'px';
+          el.style.left = (CW / 2 - W / 2) + 'px';
+          const a = i * th + (s - (S - 1) / 2) * paso;
+          el.style.transform = 'rotateY(' + a + 'deg) translateZ(' + r + 'px)';
+          const copia = c.cloneNode(true);
+          copia.style.left = (0.5 - s * w) + 'px';
+          el.append(copia);
+          anillo.append(el);
+          trozos.push({ el: el, a: a });
+        }
+      });
+    }
+    const TIEMPO = 5000;   // ms que tarda en pasar de una reseña a la siguiente (movimiento continuo)
+    let ang = 0, pausa = false, moviendo = false, tm, x0 = null, ult = performance.now();
+    anillo.style.transition = 'none';
+    const pintar = () => {
+      anillo.style.transform = 'translateZ(' + (-r) + 'px) rotateY(' + (-ang) + 'deg)';
+      for (let k = 0; k < trozos.length; k++) {
+        const d = (((trozos[k].a - ang) % 360) + 540) % 360 - 180;
+        const c = Math.cos(d * Math.PI / 180);
+        const o = c > 0 ? (0.2 + 0.8 * c * c).toFixed(2) : '0';
+        if (trozos[k].o !== o) { trozos[k].o = o; trozos[k].el.style.opacity = o; }
+      }
+    };
+    pintar();
+    if (n < 2) return;
+    const parar = () => { pausa = true; clearTimeout(tm); };
+    const seguir = () => { clearTimeout(tm); tm = setTimeout(() => { pausa = false; }, 2000); };
+    // Al deslizar con el dedo: avanza o retrocede una reseña con animación suave
+    const deslizar = (destino) => {
+      const a0 = ang, dist = destino - a0, t0 = performance.now();
+      moviendo = true;
+      const paso2 = (ahora) => {
+        const p = Math.min(1, (ahora - t0) / 500);
+        ang = a0 + dist * (1 - Math.pow(1 - p, 3));
+        pintar();
+        if (p < 1) requestAnimationFrame(paso2); else moviendo = false;
+      };
+      requestAnimationFrame(paso2);
+    };
+    box.addEventListener('pointerdown', e => { x0 = e.clientX; parar(); });
+    box.addEventListener('pointerup', e => {
+      if (x0 !== null) {
+        const dx = e.clientX - x0;
+        if (Math.abs(dx) > 40) deslizar((Math.round(ang / th) + (dx < 0 ? 1 : -1)) * th);
+      }
+      x0 = null; seguir();
+    });
+    box.addEventListener('pointercancel', () => { x0 = null; seguir(); });
+    box.addEventListener('mouseenter', parar); box.addEventListener('mouseleave', seguir);
+    // Giro continuo: una reseña cada TIEMPO ms, sin pausas ni saltos
+    const girar = (t) => {
+      if (t - ult >= 32) {   // ~30 cuadros por segundo: igual de fluido a esta velocidad y mucho más ligero
+        const dt = Math.min(100, t - ult); ult = t;
+        if (!pausa && !moviendo && !document.hidden) { ang += th * dt / TIEMPO; pintar(); }
+      }
+      requestAnimationFrame(girar);
+    };
+    requestAnimationFrame(girar);
+  }
+
+  async function cargarResenas() {
+    if (FORM_URL) {
+      R('resenas-btn').href = FORM_URL;
+      R('resenas-footer').href = FORM_URL;
+      R('resenas-footer').parentNode.style.display = 'block';
+    }
+    if (!SHEET_CSV) return;
+    try {
+      const t = await (await fetch(SHEET_CSV)).text();
+      const todo = csv(t);
+      const h = todo[0].map(x => x.trim().toLowerCase());
+      const ix = n => h.findIndex(x => x.startsWith(n));
+      const iN = ix('nombre'), iT = ix('tipo'), iR = ix('rese'), iC = ix('calific'), iA = ix('aprobad');
+      const g = (r, i) => i < 0 ? '' : (r[i] || '').trim();
+      const filas = iA < 0 ? [] : todo.slice(1).filter(r => /^s[ií]$/i.test(g(r, iA)));
+      const box = R('resenas'); const anillo = document.createElement('div'); anillo.className = 'anillo'; box.append(anillo);
+      filas.reverse().slice(0, 8).forEach(r => {
+        const d = document.createElement('div'); d.className = 'resena';
+        const cal = g(r, iC); const k = Math.max(0, Math.min(5, (cal.match(/⭐/g) || []).length || parseInt(cal) || 0));
+        const s = document.createElement('div'); s.className = 'rest'; s.textContent = '★'.repeat(k) + '☆'.repeat(5 - k); if (!k) s.style.display = 'none';
+        const p = document.createElement('p'); p.className = 'rtxt'; p.textContent = '“' + g(r, iR) + '”';
+        const n = document.createElement('div'); n.className = 'rnom'; n.textContent = g(r, iN);
+        const e = document.createElement('div'); e.className = 'rev'; e.textContent = g(r, iT);
+        d.append(s, p, n, e); anillo.append(d);
+      });
+      if (filas.length) {
+        const total = filas.length;
+        R('resenas-cont').textContent = total === 1 ? '1 reseña de cliente' : total + ' reseñas de clientes';
+        R('resenas-sec').style.display = 'block';
+        cilindro(anillo);
+      }
+    } catch (err) { }
+  }
+
+  try { cargarResenas(); } catch (err) { }
+})();
 </script>
 </body>
 </html>
