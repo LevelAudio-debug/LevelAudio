@@ -17,7 +17,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-:root{--oro:#D4AF37;--bg:#0a0a0a;--txt:#ededed;--gris:#a8a8a8;--linea:#262626;color-scheme:dark}
+:root{--oro:#D4AF37;--bg:#0a0a0a;--txt:#ededed;--gris:#a8a8a8;--linea:#262626;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{background:var(--bg);color:var(--txt);font-family:'Inter',system-ui,sans-serif;font-weight:300;line-height:1.7;-webkit-font-smoothing:antialiased}
 .inicio{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:24px 16px 60px;overflow:hidden;background:radial-gradient(circle at 50% 22%,rgba(212,175,55,.12),transparent 50%),var(--bg)}
@@ -49,8 +49,9 @@ body{background:var(--bg);color:var(--txt);font-family:'Inter',system-ui,sans-se
 .paquete.sel{border-color:var(--oro)}
 .paquete.sel::after{content:"Seleccionado";position:absolute;top:16px;right:16px;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--oro);z-index:2}
 .paquetes-dots{display:flex;justify-content:center;align-items:center;gap:10px;margin:0 auto 120px;min-height:18px}
-.paquetes-dots button{width:7px;height:7px;padding:0;border:0;border-radius:50%;background:#555;cursor:pointer;transition:all .4s cubic-bezier(.4,0,.2,1)}
+.paquetes-dots button{width:7px;height:7px;padding:0;border:0;border-radius:50%;background:#555;cursor:pointer;transition:all .45s cubic-bezier(.25,.1,.25,1)}
 .paquetes-dots button.activo{width:22px;border-radius:10px;background:var(--oro)}
+.paquetes-dots button:focus-visible{outline:1px solid var(--oro);outline-offset:4px}
 .foto{height:190px;background:#111;overflow:hidden}
 .foto img{width:100%;height:100%;object-fit:cover;filter:saturate(.7) brightness(.85)}
 .info{padding:36px 28px 40px;text-align:center}
@@ -72,11 +73,22 @@ input,select,textarea{width:100%;background:none;border:none;border-bottom:1px s
 input:focus,select:focus,textarea:focus{border-color:var(--oro)}
 select option{background:#111}
 textarea{min-height:80px;resize:vertical}
-.horario-box{background:#111;border:1px solid var(--linea);border-radius:12px;padding:16px;margin-top:8px}
-.horario-box p{font-size:14px;color:#ccc;margin:0}
+.horario-box{background:#111;border:1px solid var(--linea);border-radius:12px;padding:16px;margin-top:8px;font-size:14px;color:#ccc}
 .horario-box strong{color:var(--oro)}
 .enviar{width:100%;margin-top:56px}
 .aviso{text-align:center;color:#8a8a8a;font-size:12px;margin-top:18px}
+.resenas-sec{display:none;margin-bottom:120px}
+.resenas{position:relative;height:300px;perspective:900px;overflow:hidden;margin-bottom:32px;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.anillo{position:absolute;left:50%;top:10px;width:250px;height:270px;margin-left:-125px;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.4,.1,.2,1)}
+.resena{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#0f0f0f;border:1px solid var(--linea);border-radius:20px;padding:28px 24px;text-align:center;display:flex;flex-direction:column;justify-content:center;opacity:.5;transition:opacity .7s,border-color .7s}
+.resena.activa{opacity:1;border-color:var(--oro)}
+.rest{color:var(--oro);letter-spacing:4px;font-size:16px;margin-bottom:14px}
+.rtxt{font-size:14px;color:#d0d0d0;margin-bottom:18px;display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}
+.rnom{font-size:13px;font-weight:400}
+.rev{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--oro);margin-top:4px}
+.resenas-btn{text-align:center}
+.resenas-btn .btn{display:inline-block;text-decoration:none}
+.popular{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--oro);margin:-4px 0 12px}
 .faq{max-width:680px;margin:0 auto 100px}
 .faq details{border-bottom:1px solid var(--linea);padding:20px 0}
 .faq summary{cursor:pointer;list-style:none;font-weight:400;font-size:15px;display:flex;justify-content:space-between;gap:16px}
@@ -90,6 +102,7 @@ textarea{min-height:80px;resize:vertical}
 footer{border-top:1px solid var(--linea);padding:56px 16px;text-align:center}
 .fl{font-size:12px;letter-spacing:6px;color:var(--oro);margin-bottom:16px}
 .fi{color:var(--gris);font-size:13px}
+.fi a{color:var(--oro);text-decoration:none}
 .redes{margin-top:24px;display:flex;justify-content:center;gap:16px}
 .redes a{width:46px;height:46px;border:1px solid var(--linea);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--gris);transition:.3s}
 .redes svg{width:20px;height:20px;fill:currentColor}
@@ -108,7 +121,7 @@ footer{border-top:1px solid var(--linea);padding:56px 16px;text-align:center}
 <section class="inicio" id="inicio">
 <div class="arte">
 <svg id="eq" viewBox="0 0 700 400" aria-hidden="true"></svg>
-<img src="logo-level-audio.png" alt="Level Audio">
+<img src="logo-level-audio.png" alt="Level Audio, llevamos tu evento al siguiente nivel">
 </div>
 <p class="frase">LA MÚSICA TAMBIÉN HACE HISTORIA</p>
 <button class="btn" onclick="mostrar()">COTIZAR MI EVENTO</button>
@@ -131,6 +144,12 @@ footer{border-top:1px solid var(--linea);padding:56px 16px;text-align:center}
 <section id="cotizacion">
 <div class="contenedor">
 <div class="volver" onclick="volver()">← Volver</div>
+
+<div class="resenas-sec" id="resenas-sec">
+<div class="titulo"><h2>Lo que dicen nuestros clientes</h2></div>
+<div class="resenas" id="resenas"></div>
+<div class="resenas-btn"><a class="btn" id="resenas-btn" href="#" target="_blank" rel="noopener">Dejar reseña</a></div>
+</div>
 
 <div class="titulo">
 <h2>Nuestros paquetes</h2>
@@ -157,6 +176,7 @@ footer{border-top:1px solid var(--linea);padding:56px 16px;text-align:center}
 <div class="foto"><img src="paquete-pro.jpg" alt="" onerror="this.remove()"></div>
 <div class="info">
 <h3>Pro</h3>
+<div class="popular">Más popular</div>
 <div class="precio">$7,000</div>
 <ul class="incluye">
 <li>DJ 5 horas</li>
@@ -190,7 +210,7 @@ footer{border-top:1px solid var(--linea);padding:56px 16px;text-align:center}
 </div>
 </div>
 
-<div class="paquetes-dots" id="paquetes-dots"></div>
+<div class="paquetes-dots" id="paquetes-dots" aria-label="Seleccionar paquete"></div>
 
 <div class="titulo">
 <h2>Solicita tu cotización</h2>
@@ -221,7 +241,7 @@ footer{border-top:1px solid var(--linea);padding:56px 16px;text-align:center}
 <div class="full"><label for="lugar">Lugar del evento *</label><input id="lugar" required placeholder="Salón, terraza, domicilio…"></div>
 <div><label for="fecha">Fecha *</label><input id="fecha" type="date" required></div>
 
-<!-- HORA DE INICIO + HORAS EXTRA -->
+<!-- NUEVO: HORA DE INICIO + HORAS EXTRA -->
 <div class="full">
 <label for="horaInicio">Hora de inicio *</label>
 <input id="horaInicio" type="time" required>
@@ -239,7 +259,7 @@ footer{border-top:1px solid var(--linea);padding:56px 16px;text-align:center}
 
 <div class="full">
 <div class="horario-box" id="horarioBox">
-<p>Selecciona la hora de inicio para ver el horario completo</p>
+Selecciona la hora de inicio para ver el horario completo
 </div>
 </div>
 
@@ -265,6 +285,7 @@ footer{border-top:1px solid var(--linea);padding:56px 16px;text-align:center}
 <div class="fl">LEVEL AUDIO</div>
 <div class="fi">Guadalajara, Jalisco</div>
 <div class="fi">WhatsApp: 33 1780 0904</div>
+<div class="fi" style="display:none"><a id="resenas-footer" href="#" target="_blank" rel="noopener">Dejar una reseña</a></div>
 <div class="redes">
 <a href="https://www.tiktok.com/@levelaudio" target="_blank" aria-label="TikTok"><svg viewBox="0 0 24 24"><use href="#i-tt"/></svg></a>
 <a href="https://www.instagram.com/level_audio_/" target="_blank" aria-label="Instagram"><svg viewBox="0 0 24 24"><use href="#i-ig"/></svg></a>
@@ -273,10 +294,10 @@ footer{border-top:1px solid var(--linea);padding:56px 16px;text-align:center}
 </footer>
 </section>
 
-<a class="wa-flotante" href="https://wa.me/523317800904" target="_blank" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><use href="#i-wa"/></svg></a>
+<a class="wa-flotante" href="https://wa.me/523317800904" target="_blank" aria-label="Escríbenos por WhatsApp"><svg viewBox="0 0 24 24"><use href="#i-wa"/></svg></a>
 
 <script>
-/* ECUALIZADOR */
+/* ===== ECUALIZADOR DE LA PORTADA ===== */
 (function(){var s=document.getElementById("eq"),p=[.55,.9,.4,1,.65,.85,.45,.95,.6,.8,.5,1,.7,.9,.6,1],h="";for(var c=0;c<55;c++){var e=1-Math.abs(c-27)/27,n=Math.max(2,Math.round(p[c%16]*(2+9*(.3+.7*e)))),o=.6+.4*e;for(var r=0;r<n;r++){h+='<rect x="'+(22+c*12)+'" y="'+(240-(r+1)*10)+'" width="8" height="8" rx="1" opacity="'+(o*(.12+.88*Math.min(1,r/6))).toFixed(2)+'"/>'}}s.innerHTML='<g fill="#D4AF37">'+h+'</g>'})();
 
 let paq="",precio=0,pista="";
@@ -284,165 +305,277 @@ const $=id=>document.getElementById(id);
 const fmt=n=>"$"+n.toLocaleString("es-MX");
 $("fecha").min=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
 
-/* HORARIO AUTOMÁTICO */
+/* ===== HORARIO AUTOMÁTICO ===== */
 function actualizarHorario(){
   const inicio = $("horaInicio").value;
   const extra = parseInt($("horasExtra").value) || 0;
   const box = $("horarioBox");
 
   if(!inicio){
-    box.innerHTML = "<p>Selecciona la hora de inicio para ver el horario completo</p>";
+    box.innerHTML = "Selecciona la hora de inicio para ver el horario completo";
     return;
   }
 
   const [h, m] = inicio.split(":").map(Number);
-  const totalHoras = 5 + extra;
-  let finH = h + totalHoras;
-  let finM = m;
+  const total = 5 + extra;
+  let finH = h + total;
   if(finH >= 24) finH -= 24;
+  const fin = String(finH).padStart(2,"0") + ":" + String(m).padStart(2,"0");
 
-  const finStr = String(finH).padStart(2,"0") + ":" + String(finM).padStart(2,"0");
-
-  box.innerHTML = `
-    <p>
-      <strong>Inicio:</strong> ${inicio} hrs<br>
-      <strong>Fin:</strong> ${finStr} hrs<br>
-      <strong>Duración:</strong> ${totalHoras} horas ${extra > 0 ? `(incluye \( {extra} hora \){extra>1?'s':''} extra)` : ''}
-    </p>
-  `;
+  box.innerHTML = `<strong>Inicio:</strong> ${inicio} hrs<br>
+<strong>Fin:</strong> ${fin} hrs<br>
+<strong>Duración:</strong> \( {total} horas \){extra > 0 ? ` (+${extra} extra)` : ""}`;
 }
 
 $("horaInicio").addEventListener("change", actualizarHorario);
 $("horasExtra").addEventListener("change", actualizarHorario);
 
-/* SELECCIÓN */
+/* ===== SELECCIÓN DE PAQUETES ===== */
 function tarjetaPremium(e){if(paq!=='Premium')elegirPremium('Madera',12500,'pista-madera',e)}
 function irForm(){$("elegido").scrollIntoView({behavior:"smooth",block:"center"})}
 function limpiar(){
-  document.querySelectorAll(".paquete").forEach(p=>p.classList.remove("sel"));
-  document.querySelectorAll(".pista").forEach(b=>b.classList.remove("activa"))
+document.querySelectorAll(".paquete").forEach(p=>p.classList.remove("sel"));
+document.querySelectorAll(".pista").forEach(b=>b.classList.remove("activa"))
 }
 function mostrar(){\( ("inicio").style.display="none"; \)("cotizacion").style.display="block";window.scrollTo(0,0)}
 function volver(){\( ("cotizacion").style.display="none"; \)("inicio").style.display="flex";window.scrollTo(0,0)}
 function elegir(n,p,id){
-  paq=n;precio=p;pista="";limpiar();
-  $(id).classList.add("sel");
-  $("elegido").innerHTML="Paquete "+n+" · "+fmt(p)+" MXN";
-  irForm()
+paq=n;precio=p;pista="";limpiar();
+$(id).classList.add("sel");
+$("elegido").innerHTML="Paquete "+n+" · "+fmt(p)+" MXN";
+irForm()
 }
 function elegirPremium(pi,p,id,e){
-  e.stopPropagation();
-  paq="Premium";precio=p;pista=pi;limpiar();
-  $("paq-premium").classList.add("sel");
-  $(id).classList.add("activa");
-  $("elegido").innerHTML="Premium, pista "+pi.toLowerCase()+" · "+fmt(p)+" MXN";
-  irForm()
+e.stopPropagation();
+paq="Premium";precio=p;pista=pi;limpiar();
+$("paq-premium").classList.add("sel");
+$(id).classList.add("activa");
+$("elegido").innerHTML="Premium, pista "+pi.toLowerCase()+" · "+fmt(p)+" MXN";
+irForm()
 }
 
-/* CARRUSEL MÁS SUAVE */
-(function(){
-  const track=$("paquetes");
-  const dotsBox=$("paquetes-dots");
-  if(!track||!dotsBox)return;
-  let tarjetas=[],puntos=[],indice=0,temporizador=null,reanudar=null;
-  const INTERVALO=14000;
+/* ===== CARRUSEL MÁS SUAVE ===== */
+(function iniciarCarrusel(){
+const track=$("paquetes");
+const dotsBox=$("paquetes-dots");
+if(!track||!dotsBox)return;
+let tarjetas=[],puntos=[],indice=0,temporizador=null,reanudar=null,desplazando=false;
+const INTERVALO=14000; // un poco más lento
+const ESPERA_REANUDAR=8000;
 
-  function obtenerIndiceVisible(){
-    if(!tarjetas.length)return 0;
-    const centro=track.getBoundingClientRect().left+track.clientWidth/2;
-    let cercano=0,dist=Infinity;
-    tarjetas.forEach((t,i)=>{
-      const r=t.getBoundingClientRect();
-      const d=Math.abs(centro-(r.left+r.width/2));
-      if(d<dist){dist=d;cercano=i}
-    });
-    return cercano
-  }
-
-  function actualizarPuntos(){
-    indice=obtenerIndiceVisible();
-    puntos.forEach((p,i)=>p.classList.toggle("activo",i===indice));
-  }
-
-  function irA(i){
-    if(!tarjetas.length)return;
-    indice=(i+tarjetas.length)%tarjetas.length;
-    const tarjeta=tarjetas[indice];
-    track.scrollTo({left:tarjeta.offsetLeft - track.offsetLeft, behavior:"smooth"});
-    actualizarPuntos();
-  }
-
-  function construirPuntos(){
-    tarjetas=[...track.querySelectorAll(":scope > .paquete")];
-    dotsBox.innerHTML="";
-    puntos=[];
-    tarjetas.forEach((_,i)=>{
-      const punto=document.createElement("button");
-      punto.type="button";
-      punto.addEventListener("click",()=>{pausar();irA(i)});
-      dotsBox.appendChild(punto);
-      puntos.push(punto);
-    });
-    actualizarPuntos();
-  }
-
-  function avanzar(){if(tarjetas.length>1)irA(indice+1)}
-  function iniciar(){
-    clearInterval(temporizador);
-    if(tarjetas.length>1) temporizador=setInterval(avanzar,INTERVALO);
-  }
-  function pausar(){
-    clearInterval(temporizador);
-    clearTimeout(reanudar);
-    reanudar=setTimeout(iniciar,8000);
-  }
-
-  track.addEventListener("scroll",()=>{requestAnimationFrame(actualizarPuntos)},{passive:true});
-  track.addEventListener("pointerdown",pausar,{passive:true});
-  track.addEventListener("touchstart",pausar,{passive:true});
-
-  construirPuntos();
-  iniciar();
+function obtenerIndiceVisible(){
+if(!tarjetas.length)return 0;
+const centro=track.getBoundingClientRect().left+track.clientWidth/2;
+let cercano=0,distanciaMinima=Infinity;
+tarjetas.forEach((tarjeta,i)=>{
+const rect=tarjeta.getBoundingClientRect();
+const distancia=Math.abs(centro-(rect.left+rect.width/2));
+if(distancia<distanciaMinima){distanciaMinima=distancia;cercano=i}
+});
+return cercano
+}
+function actualizarPuntos(){
+indice=obtenerIndiceVisible();
+puntos.forEach((p,i)=>{
+p.classList.toggle("activo",i===indice);
+p.setAttribute("aria-current",i===indice?"true":"false")
+})
+}
+function irA(i){
+if(!tarjetas.length)return;
+indice=(i+tarjetas.length)%tarjetas.length;
+const tarjeta=tarjetas[indice];
+track.scrollTo({left:tarjeta.offsetLeft-track.offsetLeft,behavior:"smooth"});
+actualizarPuntos()
+}
+function construirPuntos(){
+tarjetas=[...track.querySelectorAll(":scope > .paquete")];
+dotsBox.innerHTML="";
+puntos=[];
+tarjetas.forEach((tarjeta,i)=>{
+const punto=document.createElement("button");
+punto.type="button";
+punto.setAttribute("aria-label","Mostrar paquete "+(i+1));
+punto.setAttribute("aria-current","false");
+punto.addEventListener("click",()=>{pausarYReanudar();irA(i)});
+dotsBox.appendChild(punto);
+puntos.push(punto)
+});
+actualizarPuntos()
+}
+function avanzar(){if(tarjetas.length<2)return;irA(indice+1)}
+function iniciar(){
+clearInterval(temporizador);
+if(tarjetas.length<2)return;
+temporizador=setInterval(avanzar,INTERVALO)
+}
+function pausarYReanudar(){
+clearInterval(temporizador);
+clearTimeout(reanudar);
+reanudar=setTimeout(()=>{iniciar()},ESPERA_REANUDAR)
+}
+track.addEventListener("scroll",()=>{
+if(desplazando)return;
+desplazando=true;
+requestAnimationFrame(()=>{actualizarPuntos();desplazando=false})
+},{passive:true});
+track.addEventListener("pointerdown",pausarYReanudar,{passive:true});
+track.addEventListener("touchstart",pausarYReanudar,{passive:true});
+track.addEventListener("wheel",pausarYReanudar,{passive:true});
+document.addEventListener("visibilitychange",()=>{
+if(document.hidden){clearInterval(temporizador)}else{iniciar()}
+});
+const observador=new MutationObserver(()=>{
+const cantidad=track.querySelectorAll(":scope > .paquete").length;
+if(cantidad!==tarjetas.length){
+const anterior=indice;
+construirPuntos();
+irA(Math.min(anterior,tarjetas.length-1));
+iniciar()
+}
+});
+observador.observe(track,{childList:true});
+construirPuntos();
+iniciar()
 })();
 
-/* FORMULARIO */
+/* ===== FORMULARIO ===== */
 $("formulario").addEventListener("submit",function(e){
-  e.preventDefault();
-  if(!paq){
-    $("elegido").textContent="Primero selecciona un paquete ↑";
-    $("elegido").scrollIntoView({behavior:"smooth",block:"center"});
-    return;
-  }
+e.preventDefault();
+if(!paq){
+$("elegido").textContent="Primero selecciona un paquete ↑";
+$("elegido").scrollIntoView({behavior:"smooth",block:"center"});
+return
+}
 
-  const inicio = $("horaInicio").value;
-  const extra = parseInt($("horasExtra").value)||0;
-  const totalHoras = 5 + extra;
+const inicio = $("horaInicio").value;
+const extra = parseInt($("horasExtra").value) || 0;
+const total = 5 + extra;
+let finH = parseInt(inicio.split(":")[0]) + total;
+if(finH >= 24) finH -= 24;
+const fin = String(finH).padStart(2,"0") + ":" + inicio.split(":")[1];
 
-  let finH = parseInt(inicio.split(":")[0]) + totalHoras;
-  let finM = inicio.split(":")[1];
-  if(finH >= 24) finH -= 24;
-  const fin = String(finH).padStart(2,"0") + ":" + finM;
-
-  const m = `*NUEVA COTIZACIÓN - LEVEL AUDIO*
-
-*Paquete:* ${paq}
-${pista ? `*Pista:* ${pista}\n` : ""}*Precio:* ${fmt(precio)} MXN
-
-*Organizador:* \( { \)("nombre").value}
-*Teléfono:* \( { \)("telefono").value}
-*Tipo de evento:* \( { \)("tipo").value}
-*Personas:* \( { \)("personas").value}
-*Lugar:* \( { \)("lugar").value}
-*Fecha:* \( { \)("fecha").value}
-*Hora de inicio:* ${inicio}
-*Hora de fin:* ${fin}
-*Duración:* \( {totalHoras} horas \){extra > 0 ? ` (+${extra} extra)` : ""}
-
-*Detalles adicionales:*
-\( { \)("detalles").value || "Sin detalles adicionales"}`;
-
-  window.open("https://wa.me/523317800904?text="+encodeURIComponent(m),"_blank");
+const v=id=>$(id).value;
+const m="*NUEVA COTIZACIÓN - LEVEL AUDIO*\n\n*Paquete:* "+paq+"\n"+(pista?"*Pista:* "+pista+"\n":"")+"*Precio:* "+fmt(precio)+" MXN\n\n*Organizador:* "+v("nombre")+"\n*Teléfono:* "+v("telefono")+"\n*Tipo de evento:* "+v("tipo")+"\n*Personas:* "+v("personas")+"\n*Lugar:* "+v("lugar")+"\n*Fecha:* "+v("fecha")+"\n*Hora de inicio:* "+inicio+"\n*Hora de fin:* "+fin+"\n*Duración:* "+total+" horas"+(extra>0?" (+"+extra+" extra)":"")+"\n\n*Detalles adicionales:*\n"+(v("detalles")||"Sin detalles adicionales");
+window.open("https://wa.me/523317800904?text="+encodeURIComponent(m),"_blank")
 });
+
+/* ===== RESEÑAS ===== */
+const FORM_URL='https://docs.google.com/forms/d/e/1FAIpQLSeU3eBvKYObdRqoj1Cq1Q63niNKAaLeZfBSMMqQH-7WIx8Pug/viewform';
+const SHEET_CSV='https://docs.google.com/spreadsheets/d/e/2PACX-1vSKBVycoTMh8Q56YIijIzwxnRseX-fduw5NKdmO2LNkyK4pp_EFTt3dFBJqlkFIvCpxkty0g1ACrs8d/pub?output=csv';
+
+function csv(t){
+const r=[];
+let f='',row=[],q=false;
+for(let i=0;i<t.length;i++){
+const c=t[i];
+if(q){
+if(c==='"'){
+if(t[i+1]==='"'){f+='"';i++}
+else q=false
+}else f+=c
+}
+else if(c==='"')q=true;
+else if(c===','){row.push(f);f=''}
+else if(c==='\n'){row.push(f);r.push(row);row=[];f=''}
+else if(c!=='\r')f+=c
+}
+if(f||row.length){row.push(f);r.push(row)}
+return r
+}
+
+function cilindro(anillo){
+const box=anillo.parentNode;
+const base=[...anillo.children];
+if(base.length>1){
+let i=0;
+while(anillo.children.length<8){
+anillo.append(base[i%base.length].cloneNode(true));
+i++
+}
+}
+const cards=[...anillo.children];
+const n=cards.length;
+const th=360/n;
+const r=n>1?125/Math.tan(Math.PI/n):0;
+cards.forEach((c,i)=>{
+c.style.transform='rotateY('+(i*th)+'deg) translateZ('+r+'px)'
+});
+let idx=0,pausa=false,tm,x0=null;
+const ir=()=>{
+anillo.style.transform='translateZ('+(-r)+'px) rotateY('+(-idx*th)+'deg)';
+cards.forEach((c,i)=>c.classList.toggle('activa',((i-idx)%n+n)%n===0))
+};
+ir();
+if(n<2)return;
+const parar=()=>{pausa=true;clearTimeout(tm)};
+const seguir=()=>{clearTimeout(tm);tm=setTimeout(()=>{pausa=false},2000)};
+box.addEventListener('pointerdown',e=>{x0=e.clientX;parar()});
+box.addEventListener('pointerup',e=>{
+if(x0!==null){
+const dx=e.clientX-x0;
+if(Math.abs(dx)>40){idx+=dx<0?1:-1;ir()}
+}
+x0=null;
+seguir()
+});
+box.addEventListener('pointercancel',()=>{x0=null;seguir()});
+box.addEventListener('mouseenter',parar);
+box.addEventListener('mouseleave',seguir);
+setInterval(()=>{if(!pausa){idx++;ir()}},2000)
+}
+
+async function cargarResenas(){
+if(FORM_URL){
+$('resenas-btn').href=FORM_URL;
+$('resenas-footer').href=FORM_URL;
+$('resenas-footer').parentNode.style.display='block'
+}
+if(!SHEET_CSV)return;
+try{
+const t=await (await fetch(SHEET_CSV)).text();
+const todo=csv(t);
+const h=todo[0].map(x=>x.trim().toLowerCase());
+const ix=n=>h.findIndex(x=>x.startsWith(n));
+const iN=ix('nombre');
+const iT=ix('tipo');
+const iR=ix('rese');
+const iC=ix('calific');
+const iA=ix('aprobad');
+const g=(r,i)=>i<0?'':(r[i]||'').trim();
+const filas=iA<0?[]:todo.slice(1).filter(r=>/^s[ií]$/i.test(g(r,iA)));
+const box=$('resenas');
+const anillo=document.createElement('div');
+anillo.className='anillo';
+box.append(anillo);
+filas.reverse().slice(0,8).forEach(r=>{
+const d=document.createElement('div');
+d.className='resena';
+const cal=g(r,iC);
+const k=Math.max(0,Math.min(5,(cal.match(/⭐/g)||[]).length||parseInt(cal)||0));
+const s=document.createElement('div');
+s.className='rest';
+s.textContent='★'.repeat(k)+'☆'.repeat(5-k);
+if(!k)s.style.display='none';
+const p=document.createElement('p');
+p.className='rtxt';
+p.textContent='“'+g(r,iR)+'”';
+const n=document.createElement('div');
+n.className='rnom';
+n.textContent=g(r,iN);
+const e=document.createElement('div');
+e.className='rev';
+e.textContent=g(r,iT);
+d.append(s,p,n,e);
+anillo.append(d)
+});
+if(filas.length){
+$('resenas-sec').style.display='block';
+cilindro(anillo)
+}
+}catch(err){}
+}
+cargarResenas();
 </script>
 </body>
 </html>
