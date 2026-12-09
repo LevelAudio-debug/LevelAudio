@@ -1,618 +1,152 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Level Audio | Cotiza tu evento</title>
-
 <link rel="icon" type="image/jpeg" href="IMG-20260921-WA0002.jpg">
 <link rel="apple-touch-icon" href="IMG-20260921-WA0002.jpg">
-
 <meta name="description" content="Cotiza tu evento con Level Audio: DJ, audio, iluminación y pantallas en Guadalajara.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Level Audio | Cotiza tu evento">
 <meta property="og:description" content="Elige tu paquete y cotiza por WhatsApp. La música también hace historia.">
 <meta property="og:image" content="https://levelaudio-debug.github.io/LevelAudio/IMG-20260921-WA0002.jpg">
 <meta property="og:url" content="https://levelaudio-debug.github.io/LevelAudio/">
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
-
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-
-:root{
---oro:#c9a96a;
---bg:#0a0a0a;
---txt:#ededed;
---gris:#a8a8a8;
---linea:#262626;
-color-scheme:dark;
-box-sizing:border-box;
-padding-top:env(safe-area-inset-top,0px);
-padding-bottom:env(safe-area-inset-bottom,0px)
-}
-
+:root{--oro:#D4AF37;--bg:#0a0a0a;--txt:#ededed;--gris:#a8a8a8;--linea:#262626;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
-
-body{
-background:var(--bg);
-color:var(--txt);
-font-family:'Inter',system-ui,sans-serif;
-font-weight:300;
-line-height:1.7;
--webkit-font-smoothing:antialiased
-}
-
-.inicio{
-min-height:100vh;
-display:flex;
-flex-direction:column;
-justify-content:center;
-align-items:center;
-text-align:center;
-padding:40px 20px
-}
-
-.logo{
-width:200px;
-max-width:65%;
-aspect-ratio:1;
-border-radius:50%;
-object-fit:cover;
-margin-bottom:34px;
-box-shadow:0 0 0 1px var(--linea)
-}
-
-.marca{
-font-family:'Inter',sans-serif;
-font-size:13px;
-font-weight:400;
-letter-spacing:8px;
-text-transform:uppercase;
-color:#ededed;
-text-align:center;
-margin-top:0;
-margin-bottom:22px
-}
-
-.frase{
-font-size:12px;
-letter-spacing:4px;
-text-transform:uppercase;
-color:var(--gris);
-margin-bottom:56px
-}
-
-.btn{
-background:none;
-border:1px solid var(--oro);
-color:var(--oro);
-padding:15px 44px;
-font:400 12px 'Inter',sans-serif;
-letter-spacing:3px;
-text-transform:uppercase;
-cursor:pointer;
-transition:.4s
-}
-
+body{background:var(--bg);color:var(--txt);font-family:'Inter',system-ui,sans-serif;font-weight:300;line-height:1.7;-webkit-font-smoothing:antialiased}
+.inicio{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:24px 16px 60px;overflow:hidden;background:radial-gradient(circle at 50% 22%,rgba(212,175,55,.12),transparent 50%),var(--bg)}
+.arte{position:relative;width:100%;max-width:1000px;aspect-ratio:7/4}
+.arte svg{position:absolute;inset:0;width:100%;height:100%}
+.arte img{position:absolute;left:25.7%;top:21%;width:48.6%;height:auto;display:block}
+.frase{font-size:12px;letter-spacing:4px;text-transform:uppercase;color:var(--gris);margin:6px 0 40px}
+.btn{background:none;border:1px solid var(--oro);color:var(--oro);padding:15px 44px;font:400 12px 'Inter',sans-serif;letter-spacing:3px;text-transform:uppercase;cursor:pointer;transition:.4s}
 .btn:hover{background:var(--oro);color:#0a0a0a}
-
-#cotizacion{
-display:none;
-padding:56px 24px 40px;
-animation:fade .7s ease
-}
-
-@keyframes fade{
-from{opacity:0}
-to{opacity:1}
-}
-
+#cotizacion{display:none;padding:56px 24px 40px;animation:fade .7s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
 .contenedor{max-width:1040px;margin:0 auto}
-
-.volver{
-display:inline-block;
-color:var(--gris);
-font-size:12px;
-letter-spacing:2px;
-text-transform:uppercase;
-cursor:pointer;
-margin-bottom:90px;
-transition:.3s
-}
-
+.volver{display:inline-block;color:var(--gris);font-size:12px;letter-spacing:2px;text-transform:uppercase;cursor:pointer;margin-bottom:90px;transition:.3s}
 .volver:hover{color:var(--oro)}
-
-.titulo{
-text-align:center;
-margin-bottom:64px
-}
-
-.titulo h2{
-font-size:clamp(24px,4vw,32px);
-font-weight:300;
-letter-spacing:3px;
-text-transform:uppercase;
-margin-bottom:10px
-}
-
+.titulo{text-align:center;margin-bottom:64px}
+.titulo h2{font-size:clamp(24px,4vw,32px);font-weight:300;letter-spacing:3px;text-transform:uppercase;margin-bottom:10px}
 .titulo p{color:var(--gris);font-size:14px}
-
-.pasos{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-gap:48px;
-text-align:center;
-margin-bottom:140px
-}
-
-.num{
-font-size:13px;
-letter-spacing:4px;
-color:var(--oro);
-margin-bottom:14px
-}
-
-.paso h4{
-font-weight:400;
-font-size:15px;
-margin-bottom:8px
-}
-
+.pasos{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:48px;text-align:center;margin-bottom:140px}
+.inicio .titulo{margin-top:90px;margin-bottom:48px}
+.inicio .pasos{width:100%;max-width:1040px;margin-bottom:20px}
+.num{font-size:13px;letter-spacing:4px;color:var(--oro);margin-bottom:14px}
+.paso h4{font-weight:400;font-size:15px;margin-bottom:8px}
 .paso p{color:var(--gris);font-size:14px}
-
-/* ===== CARRUSEL DE PAQUETES ===== */
-
-.paquetes{
-display:flex;
-gap:20px;
-width:100%;
-max-width:680px;
-margin:0 auto 18px;
-overflow-x:auto;
-overflow-y:hidden;
-scroll-snap-type:x mandatory;
-scroll-behavior:smooth;
--webkit-overflow-scrolling:touch;
-scrollbar-width:none;
-overscroll-behavior-x:contain;
-touch-action:pan-x pan-y;
-cursor:grab
-}
-
+.paquetes{display:flex;gap:20px;width:100%;max-width:680px;margin:0 auto 18px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior-x:contain;touch-action:pan-x pan-y;cursor:grab}
 .paquetes::-webkit-scrollbar{display:none}
-
 .paquetes:active{cursor:grabbing}
-
-.paquete{
-flex:0 0 100%;
-min-width:0;
-border:1px solid var(--linea);
-border-radius:20px;
-overflow:hidden;
-cursor:pointer;
-transition:border-color .4s;
-position:relative;
-scroll-snap-align:center;
-scroll-snap-stop:always
-}
-
+.paquete{flex:0 0 100%;min-width:0;border:1px solid var(--linea);border-radius:20px;overflow:hidden;cursor:pointer;transition:border-color .4s;position:relative;scroll-snap-align:center;scroll-snap-stop:always}
 .paquete:hover{border-color:#4a4a4a}
 .paquete.sel{border-color:var(--oro)}
-
-.paquete.sel::after{
-content:"Seleccionado";
-position:absolute;
-top:16px;
-right:16px;
-font-size:10px;
-letter-spacing:2px;
-text-transform:uppercase;
-color:var(--oro);
-z-index:2
-}
-
-/* PUNTITOS DEL CARRUSEL */
-
-.paquetes-dots{
-display:flex;
-justify-content:center;
-align-items:center;
-gap:10px;
-margin:0 auto 120px;
-min-height:18px
-}
-
-.paquetes-dots button{
-width:7px;
-height:7px;
-padding:0;
-border:0;
-border-radius:50%;
-background:#555;
-cursor:pointer;
-transition:all .3s ease
-}
-
-.paquetes-dots button.activo{
-width:22px;
-border-radius:10px;
-background:var(--oro)
-}
-
-.paquetes-dots button:focus-visible{
-outline:1px solid var(--oro);
-outline-offset:4px
-}
-
+.paquete.sel::after{content:"Seleccionado";position:absolute;top:16px;right:16px;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--oro);z-index:2}
+.paquetes-dots{display:flex;justify-content:center;align-items:center;gap:10px;margin:0 auto 120px;min-height:18px}
+.paquetes-dots button{width:7px;height:7px;padding:0;border:0;border-radius:50%;background:#555;cursor:pointer;transition:all .3s ease}
+.paquetes-dots button.activo{width:22px;border-radius:10px;background:var(--oro)}
+.paquetes-dots button:focus-visible{outline:1px solid var(--oro);outline-offset:4px}
 .foto{height:190px;background:#111;overflow:hidden}
-
-.foto img{
-width:100%;
-height:100%;
-object-fit:cover;
-filter:saturate(.7) brightness(.85)
-}
-
+.foto img{width:100%;height:100%;object-fit:cover;filter:saturate(.7) brightness(.85)}
 .info{padding:36px 28px 40px;text-align:center}
-
-.info h3{
-font-weight:400;
-font-size:13px;
-letter-spacing:5px;
-text-transform:uppercase;
-margin-bottom:12px
-}
-
-.precio{
-font-size:28px;
-font-weight:300;
-color:var(--oro);
-margin-bottom:28px
-}
-
+.info h3{font-weight:400;font-size:13px;letter-spacing:5px;text-transform:uppercase;margin-bottom:12px}
+.precio{font-size:28px;font-weight:300;color:var(--oro);margin-bottom:28px}
 .incluye{list-style:none;font-size:13.5px;color:#b5b5b5}
 .incluye li{padding:5px 0}
-
-.pistas{
-margin-top:30px;
-padding-top:26px;
-border-top:1px solid var(--linea)
-}
-
-.pistas p{
-font-size:11px;
-letter-spacing:3px;
-text-transform:uppercase;
-color:var(--gris);
-margin-bottom:14px
-}
-
-.pista{
-display:flex;
-justify-content:space-between;
-width:100%;
-background:none;
-border-radius:12px;
-border:1px solid var(--linea);
-color:#cfcfcf;
-padding:12px 16px;
-margin-bottom:10px;
-font:300 13.5px 'Inter',sans-serif;
-cursor:pointer;
-transition:.3s
-}
-
+.pistas{margin-top:30px;padding-top:26px;border-top:1px solid var(--linea)}
+.pistas p{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--gris);margin-bottom:14px}
+.pista{display:flex;justify-content:space-between;width:100%;background:none;border-radius:12px;border:1px solid var(--linea);color:#cfcfcf;padding:12px 16px;margin-bottom:10px;font:300 13.5px 'Inter',sans-serif;cursor:pointer;transition:.3s}
 .pista span{color:var(--oro)}
 .pista:hover,.pista.activa{border-color:var(--oro)}
-
 .form{max-width:680px;margin:0 auto 100px}
-
-.elegido{
-text-align:center;
-color:var(--oro);
-font-size:14px;
-letter-spacing:1px;
-margin-bottom:48px
-}
-
-.grid{
-display:grid;
-grid-template-columns:1fr 1fr;
-gap:36px 32px
-}
-
+.elegido{text-align:center;color:var(--oro);font-size:14px;letter-spacing:1px;margin-bottom:48px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:36px 32px}
 .full{grid-column:1/-1}
-
-label{
-display:block;
-font-size:11px;
-letter-spacing:2px;
-text-transform:uppercase;
-color:var(--gris);
-margin-bottom:6px
-}
-
-input,select,textarea{
-width:100%;
-background:none;
-border:none;
-border-bottom:1px solid #333;
-color:#fff;
-padding:10px 0;
-font:300 15px 'Inter',sans-serif;
-outline:none;
-border-radius:0;
-transition:border-color .3s
-}
-
+label{display:block;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--gris);margin-bottom:6px}
+input,select,textarea{width:100%;background:none;border:none;border-bottom:1px solid #333;color:#fff;padding:10px 0;font:300 15px 'Inter',sans-serif;outline:none;border-radius:0;transition:border-color .3s}
 input:focus,select:focus,textarea:focus{border-color:var(--oro)}
 select option{background:#111}
-
 textarea{min-height:80px;resize:vertical}
-
 .enviar{width:100%;margin-top:56px}
-
-.aviso{
-text-align:center;
-color:#8a8a8a;
-font-size:12px;
-margin-top:18px
-}
-
+.aviso{text-align:center;color:#8a8a8a;font-size:12px;margin-top:18px}
 .resenas-sec{display:none;margin-bottom:120px}
-
-.resenas{
-position:relative;
-height:300px;
-perspective:900px;
-overflow:hidden;
-margin-bottom:32px;
-touch-action:pan-y;
-user-select:none;
--webkit-user-select:none
-}
-
-.anillo{
-position:absolute;
-left:50%;
-top:10px;
-width:250px;
-height:270px;
-margin-left:-125px;
-transform-style:preserve-3d;
-transition:transform .7s cubic-bezier(.4,.1,.2,1)
-}
-
-.resena{
-position:absolute;
-inset:0;
-backface-visibility:hidden;
--webkit-backface-visibility:hidden;
-background:#0f0f0f;
-border:1px solid var(--linea);
-border-radius:20px;
-padding:28px 24px;
-text-align:center;
-display:flex;
-flex-direction:column;
-justify-content:center;
-opacity:.5;
-transition:opacity .7s,border-color .7s
-}
-
+.resenas{position:relative;height:300px;perspective:900px;overflow:hidden;margin-bottom:32px;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.anillo{position:absolute;left:50%;top:10px;width:250px;height:270px;margin-left:-125px;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.4,.1,.2,1)}
+.resena{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#0f0f0f;border:1px solid var(--linea);border-radius:20px;padding:28px 24px;text-align:center;display:flex;flex-direction:column;justify-content:center;opacity:.5;transition:opacity .7s,border-color .7s}
 .resena.activa{opacity:1;border-color:var(--oro)}
-
-.rest{
-color:var(--oro);
-letter-spacing:4px;
-font-size:16px;
-margin-bottom:14px
-}
-
-.rtxt{
-font-size:14px;
-color:#d0d0d0;
-margin-bottom:18px;
-display:-webkit-box;
--webkit-line-clamp:6;
--webkit-box-orient:vertical;
-overflow:hidden
-}
-
+.rest{color:var(--oro);letter-spacing:4px;font-size:16px;margin-bottom:14px}
+.rtxt{font-size:14px;color:#d0d0d0;margin-bottom:18px;display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}
 .rnom{font-size:13px;font-weight:400}
-
-.rev{
-font-size:11px;
-letter-spacing:2px;
-text-transform:uppercase;
-color:var(--oro);
-margin-top:4px
-}
-
+.rev{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--oro);margin-top:4px}
 .resenas-btn{text-align:center}
 .resenas-btn .btn{display:inline-block;text-decoration:none}
-
-.popular{
-font-size:10px;
-letter-spacing:3px;
-text-transform:uppercase;
-color:var(--oro);
-margin:-4px 0 12px
-}
-
+.popular{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--oro);margin:-4px 0 12px}
 .faq{max-width:680px;margin:0 auto 100px}
-
-.faq details{
-border-bottom:1px solid var(--linea);
-padding:20px 0
-}
-
-.faq summary{
-cursor:pointer;
-list-style:none;
-font-weight:400;
-font-size:15px;
-display:flex;
-justify-content:space-between;
-gap:16px
-}
-
+.faq details{border-bottom:1px solid var(--linea);padding:20px 0}
+.faq summary{cursor:pointer;list-style:none;font-weight:400;font-size:15px;display:flex;justify-content:space-between;gap:16px}
 .faq summary::-webkit-details-marker{display:none}
 .faq summary::after{content:"+";color:var(--oro)}
 .faq details[open] summary::after{content:"–"}
-
-.faq details p{
-color:var(--gris);
-font-size:14px;
-margin-top:12px
-}
-
-.wa-flotante{
-position:fixed;
-right:20px;
-bottom:calc(20px + env(safe-area-inset-bottom,0px));
-width:54px;
-height:54px;
-border-radius:50%;
-background:var(--oro);
-color:#0a0a0a;
-display:flex;
-align-items:center;
-justify-content:center;
-box-shadow:0 6px 20px rgba(0,0,0,.5);
-z-index:20;
-transition:transform .3s
-}
-
+.faq details p{color:var(--gris);font-size:14px;margin-top:12px}
+.wa-flotante{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom,0px));width:54px;height:54px;border-radius:50%;background:var(--oro);color:#0a0a0a;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(0,0,0,.5);z-index:20;transition:transform .3s}
 .wa-flotante:hover{transform:scale(1.08)}
 .wa-flotante svg{width:26px;height:26px;fill:currentColor}
-
-footer{
-border-top:1px solid var(--linea);
-padding:56px 16px;
-text-align:center
-}
-
-.fl{
-font-size:12px;
-letter-spacing:6px;
-color:var(--oro);
-margin-bottom:16px
-}
-
+footer{border-top:1px solid var(--linea);padding:56px 16px;text-align:center}
+.fl{font-size:12px;letter-spacing:6px;color:var(--oro);margin-bottom:16px}
 .fi{color:var(--gris);font-size:13px}
 .fi a{color:var(--oro);text-decoration:none}
-
-.redes{
-margin-top:24px;
-display:flex;
-justify-content:center;
-gap:16px
-}
-
-.redes a{
-width:46px;
-height:46px;
-border:1px solid var(--linea);
-border-radius:50%;
-display:flex;
-align-items:center;
-justify-content:center;
-color:var(--gris);
-transition:.3s
-}
-
+.redes{margin-top:24px;display:flex;justify-content:center;gap:16px}
+.redes a{width:46px;height:46px;border:1px solid var(--linea);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--gris);transition:.3s}
 .redes svg{width:20px;height:20px;fill:currentColor}
 .redes a:hover{color:var(--oro)}
 .inicio .redes{margin-top:44px}
-
-@media(max-width:700px){
-.grid{grid-template-columns:1fr}
-.full{grid-column:auto}
-.pasos{margin-bottom:90px}
-.paquetes-dots{margin-bottom:90px}
-}
+@media(max-width:700px){.grid{grid-template-columns:1fr}.full{grid-column:auto}.pasos{margin-bottom:90px}.paquetes-dots{margin-bottom:90px}}
 </style>
 </head>
-
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-tt" viewBox="0 0 24 24"><path d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.7a5.8 5.8 0 1 0 5 5.7V9a7.4 7.4 0 0 0 4.3 1.4V7.3a4.3 4.3 0 0 1-3.3-1.5z"/></symbol>
+<symbol id="i-ig" viewBox="0 0 24 24"><path d="M7.8 2h8.4A5.8 5.8 0 0 1 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8A5.8 5.8 0 0 1 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm0 1.8A4 4 0 0 0 3.8 7.8v8.4a4 4 0 0 0 4 4h8.4a4 4 0 0 0 4-4V7.8a4 4 0 0 0-4-4H7.8zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 1.8a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 0 0 0-6.4zM17.3 5.5a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z"/></symbol>
+<symbol id="i-wa" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 1.8a8.2 8.2 0 1 1-4.3 15.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 0 1 12 3.8zm-3.2 4.1c-.2 0-.4.1-.6.3-.6.6-.9 1.3-.9 2 0 .9.4 1.8 1 2.6 1.2 1.7 2.8 3 4.6 3.6.8.3 1.6.3 2.2-.1.5-.3.9-.9 1-1.4 0-.1 0-.3-.2-.3l-1.6-.8c-.2-.1-.4 0-.5.1l-.6.7c-.1.2-.3.2-.5.1-1.2-.5-2.2-1.4-2.8-2.5-.1-.2-.1-.3 0-.5l.5-.6c.1-.2.1-.3 0-.5l-.7-1.6c-.1-.2-.3-.3-.4-.3z"/></symbol>
+</svg>
 
 <section class="inicio" id="inicio">
-
-<img class="logo"
-src="IMG-20260921-WA0002.jpg"
-alt="Level Audio"
-onerror="this.remove()">
-
-<div class="marca">LEVEL AUDIO</div>
-
+<div class="arte">
+<svg id="eq" viewBox="0 0 700 400" aria-hidden="true"></svg>
+<img src="logo-level-audio.png" alt="Level Audio, llevamos tu evento al siguiente nivel">
+</div>
 <p class="frase">LA MÚSICA TAMBIÉN HACE HISTORIA</p>
-
 <button class="btn" onclick="mostrar()">COTIZAR MI EVENTO</button>
-
 <div class="redes">
-
-<a href="https://www.tiktok.com/@levelaudio" target="_blank" aria-label="TikTok">
-<svg viewBox="0 0 24 24">
-<path d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.7a5.8 5.8 0 1 0 5 5.7V9a7.4 7.4 0 0 0 4.3 1.4V7.3a4.300 4.3 0 0 1-3.300-1.500z"/>
-</svg>
-</a>
-
-<a href="https://www.instagram.com/level_audio_/" target="_blank" aria-label="Instagram">
-<svg viewBox="0 0 24 24">
-<path d="M7.800 2h8.400A5.800 5.800 0 0 1 22 7.800v8.400a5.800 5.800 0 0 1-5.800 5.800H7.800A5.800 5.800 0 0 1 2 16.200V7.800A5.800 5.800 0 0 1 7.800 2zm0 1.800A4 4 0 0 0 3.800 7.800v8.400a4 4 0 0 0 4 4h8.400a4 4 0 0 0 4-4V7.800a4 4 0 0 0-4-4H7.800zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 1.800a3.200 3.200 0 1 0 0 6.400 3.200 3.200 0 0 0 0-6.400zM17.300 5.500a1.200 1.200 0 1 1 0 2.400 1.200 1.200 0 0 1 0-2.400z"/>
-</svg>
-</a>
-
-<a href="https://wa.me/523317800904" target="_blank" aria-label="WhatsApp">
-<svg viewBox="0 0 24 24">
-<path d="M12 2a10 10 0 0 0-8.600 15.100L2 22l5-1.300A10 10 0 1 0 12 2zm0 1.800a8.200 8.200 0 1 1-4.300 15.200l-.3-.2-3 .8.8-2.900-.2-.3A8.200 8.200 0 0 1 12 3.800zm-3.200 4.100c-.2 0-.4.100-.6.300-.6.600-.9 1.300-.9 2 0 .9.400 1.800 1 2.600 1.200 1.700 2.800 3 4.600 3.600.8.300 1.600.3 2.200-.1.500-.3.900-.9 1-1.400 0-.1 0-.3-.2-.3l-1.600-.8c-.2-.1-.4 0-.5.100l-.6.700c-.1.200-.3.200-.5.100-1.200-.5-2.200-1.400-2.800-2.500-.1-.2-.1-.3 0-.5l.5-.6c.1-.2.100-.3 0-.5l-.7-1.600c-.1-.2-.3-.3-.4-.3z"/>
-</svg>
-</a>
-
+<a href="https://www.tiktok.com/@levelaudio" target="_blank" aria-label="TikTok"><svg viewBox="0 0 24 24"><use href="#i-tt"/></svg></a>
+<a href="https://www.instagram.com/level_audio_/" target="_blank" aria-label="Instagram"><svg viewBox="0 0 24 24"><use href="#i-ig"/></svg></a>
+<a href="https://wa.me/523317800904" target="_blank" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><use href="#i-wa"/></svg></a>
+</div>
+<div class="titulo">
+<h2>¿Cómo funciona?</h2>
+<p>Así de fácil es cotizar con nosotros</p>
+</div>
+<div class="pasos">
+<div class="paso"><div class="num">01</div><h4>Elige tu paquete</h4><p>Básico, Pro o Premium, según lo que necesites.</p></div>
+<div class="paso"><div class="num">02</div><h4>Llena el formulario</h4><p>Los datos de tu evento en menos de un minuto.</p></div>
+<div class="paso"><div class="num">03</div><h4>Te contactamos</h4><p>Te respondemos por WhatsApp para confirmar todo.</p></div>
 </div>
 </section>
 
 <section id="cotizacion">
 <div class="contenedor">
-
 <div class="volver" onclick="volver()">← Volver</div>
 
 <div class="resenas-sec" id="resenas-sec">
 <div class="titulo"><h2>Lo que dicen nuestros clientes</h2></div>
 <div class="resenas" id="resenas"></div>
-<div class="resenas-btn">
-<a class="btn" id="resenas-btn" href="#" target="_blank" rel="noopener">Dejar reseña</a>
-</div>
-</div>
-
-<div class="titulo">
-<h2>¿Cómo funciona?</h2>
-<p>Así de fácil es cotizar con nosotros</p>
-</div>
-
-<div class="pasos">
-<div class="paso">
-<div class="num">01</div>
-<h4>Elige tu paquete</h4>
-<p>Básico, Pro o Premium, según lo que necesites.</p>
-</div>
-
-<div class="paso">
-<div class="num">02</div>
-<h4>Llena el formulario</h4>
-<p>Los datos de tu evento en menos de un minuto.</p>
-</div>
-
-<div class="paso">
-<div class="num">03</div>
-<h4>Te contactamos</h4>
-<p>Te respondemos por WhatsApp para confirmar todo.</p>
-</div>
+<div class="resenas-btn"><a class="btn" id="resenas-btn" href="#" target="_blank" rel="noopener">Dejar reseña</a></div>
 </div>
 
 <div class="titulo">
@@ -621,9 +155,7 @@ onerror="this.remove()">
 </div>
 
 <!-- CARRUSEL: AGREGA NUEVOS PAQUETES DENTRO DE ESTE CONTENEDOR -->
-
 <div class="paquetes" id="paquetes">
-
 <div class="paquete" id="paq-basico" onclick="elegir('Básico',5000,'paq-basico')">
 <div class="foto"><img src="paquete-basico.jpg" alt="" onerror="this.remove()"></div>
 <div class="info">
@@ -639,7 +171,6 @@ onerror="this.remove()">
 </ul>
 </div>
 </div>
-
 <div class="paquete" id="paq-pro" onclick="elegir('Pro',7000,'paq-pro')">
 <div class="foto"><img src="paquete-pro.jpg" alt="" onerror="this.remove()"></div>
 <div class="info">
@@ -656,7 +187,6 @@ onerror="this.remove()">
 </ul>
 </div>
 </div>
-
 <div class="paquete" id="paq-premium" onclick="tarjetaPremium(event)">
 <div class="foto"><img src="paquete-premium.jpg" alt="" onerror="this.remove()"></div>
 <div class="info">
@@ -670,7 +200,6 @@ onerror="this.remove()">
 <li>8 disparos de pirotecnia fría</li>
 <li>Souvenirs + cámara de humo</li>
 </ul>
-
 <div class="pistas">
 <p>Elige tu pista</p>
 <button type="button" class="pista" id="pista-madera" onclick="elegirPremium('Madera',12500,'pista-madera',event)">Pista madera 5x5 <span>$12,500</span></button>
@@ -678,7 +207,6 @@ onerror="this.remove()">
 </div>
 </div>
 </div>
-
 </div>
 
 <!-- LOS PUNTITOS SE GENERAN AUTOMÁTICAMENTE -->
@@ -691,20 +219,10 @@ onerror="this.remove()">
 
 <div class="form">
 <div class="elegido" id="elegido">Selecciona un paquete para continuar</div>
-
 <form id="formulario">
 <div class="grid">
-
-<div>
-<label for="nombre">Nombre del organizador *</label>
-<input id="nombre" required placeholder="Ej. Hugo Angeles">
-</div>
-
-<div>
-<label for="telefono">Teléfono *</label>
-<input id="telefono" type="tel" required placeholder="33 1780 0904">
-</div>
-
+<div><label for="nombre">Nombre del organizador *</label><input id="nombre" required placeholder="Ej. Hugo Angeles"></div>
+<div><label for="telefono">Teléfono *</label><input id="telefono" type="tel" required placeholder="33 1780 0904"></div>
 <div>
 <label for="tipo">Tipo de evento *</label>
 <select id="tipo" required>
@@ -719,148 +237,67 @@ onerror="this.remove()">
 <option>Otro</option>
 </select>
 </div>
-
-<div>
-<label for="personas">Número de personas *</label>
-<input id="personas" type="number" min="1" required placeholder="150">
+<div><label for="personas">Número de personas *</label><input id="personas" type="number" min="1" required placeholder="150"></div>
+<div class="full"><label for="lugar">Lugar del evento *</label><input id="lugar" required placeholder="Salón, terraza, domicilio…"></div>
+<div><label for="fecha">Fecha *</label><input id="fecha" type="date" required></div>
+<div><label for="hora">Hora *</label><input id="hora" type="time" required></div>
+<div class="full"><label for="detalles">Detalles adicionales</label><textarea id="detalles" placeholder="Cuéntanos más sobre tu evento…"></textarea></div>
 </div>
-
-<div class="full">
-<label for="lugar">Lugar del evento *</label>
-<input id="lugar" required placeholder="Salón, terraza, domicilio…">
-</div>
-
-<div>
-<label for="fecha">Fecha *</label>
-<input id="fecha" type="date" required>
-</div>
-
-<div>
-<label for="hora">Hora *</label>
-<input id="hora" type="time" required>
-</div>
-
-<div class="full">
-<label for="detalles">Detalles adicionales</label>
-<textarea id="detalles" placeholder="Cuéntanos más sobre tu evento…"></textarea>
-</div>
-
-</div>
-
 <button type="submit" class="btn enviar">Enviar cotización por WhatsApp</button>
 <p class="aviso">Se abrirá WhatsApp con tu solicitud lista</p>
 </form>
 </div>
 
 <div class="titulo"><h2>Preguntas frecuentes</h2></div>
-
 <div class="faq">
-<details>
-<summary>¿Cómo aparto mi fecha?</summary>
-<p>Te confirmamos disponibilidad por WhatsApp y ahí te explicamos cómo apartarla.</p>
-</details>
-
-<details>
-<summary>¿Puedo personalizar mi paquete?</summary>
-<p>Claro. Cuéntanos lo que necesitas en “Detalles adicionales” y lo ajustamos a tu evento.</p>
-</details>
-
-<details>
-<summary>¿Cuánto tardan en responder?</summary>
-<p>Te respondemos lo más pronto posible por WhatsApp con tu cotización lista.</p>
-</details>
+<details><summary>¿Cómo aparto mi fecha?</summary><p>Te confirmamos disponibilidad por WhatsApp y ahí te explicamos cómo apartarla.</p></details>
+<details><summary>¿Puedo personalizar mi paquete?</summary><p>Claro. Cuéntanos lo que necesitas en “Detalles adicionales” y lo ajustamos a tu evento.</p></details>
+<details><summary>¿Cuánto tardan en responder?</summary><p>Te respondemos lo más pronto posible por WhatsApp con tu cotización lista.</p></details>
 </div>
-
 </div>
 
 <footer>
 <div class="fl">LEVEL AUDIO</div>
 <div class="fi">Guadalajara, Jalisco</div>
 <div class="fi">WhatsApp: 33 1780 0904</div>
-
-<div class="fi" style="display:none">
-<a id="resenas-footer" href="#" target="_blank" rel="noopener">Dejar una reseña</a>
-</div>
-
+<div class="fi" style="display:none"><a id="resenas-footer" href="#" target="_blank" rel="noopener">Dejar una reseña</a></div>
 <div class="redes">
-<a href="https://www.tiktok.com/@levelaudio" target="_blank" aria-label="TikTok">
-<svg viewBox="0 0 24 24">
-<path d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.7a5.8 5.8 0 1 0 5 5.7V9a7.4 7.4 0 0 0 4.3 1.4V7.3a4.3 4.3 0 0 1-3.3-1.5z"/>
-</svg>
-</a>
-
-<a href="https://www.instagram.com/level_audio_/" target="_blank" aria-label="Instagram">
-<svg viewBox="0 0 24 24">
-<path d="M7.800 2h8.400A5.800 5.800 0 0 1 22 7.800v8.400a5.800 5.800 0 0 1-5.800 5.800H7.800A5.800 5.800 0 0 1 2 16.200V7.800A5.800 5.800 0 0 1 7.800 2zm0 1.800A4 4 0 0 0 3.800 7.800v8.400a4 4 0 0 0 4 4h8.400a4 4 0 0 0 4-4V7.800a4 4 0 0 0-4-4H7.800zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 1.800a3.200 3.200 0 1 0 0 6.400 3.200 3.200 0 0 0 0-6.400zM17.300 5.500a1.200 1.200 0 1 1 0 2.400 1.200 1.200 0 0 1 0-2.400z"/>
-</svg>
-</a>
-
-<a href="https://wa.me/523317800904" target="_blank" aria-label="WhatsApp">
-<svg viewBox="0 0 24 24">
-<path d="M12 2a10 10 0 0 0-8.600 15.100L2 22l5-1.300A10 10 0 1 0 12 2zm0 1.800a8.200 8.200 0 1 1-4.300 15.200l-.3-.2-3 .8.8-2.900-.2-.3A8.200 8.200 0 0 1 12 3.800zm-3.200 4.100c-.2 0-.4.100-.6.300-.6.600-.9 1.300-.9 2 0 .9.400 1.800 1 2.600 1.200 1.700 2.800 3 4.600 3.600.8.300 1.600.3 2.200-.1.500-.3.900-.9 1-1.400 0-.1 0-.3-.2-.3l-1.600-.8c-.2-.1-.4 0-.5.100l-.6.700c-.1.200-.3.200-.5.100-1.200-.5-2.200-1.400-2.800-2.500-.1-.2-.1-.3 0-.5l.5-.6c.1-.2.100-.3 0-.5l-.7-1.600c-.1-.2-.3-.3-.4-.3z"/>
-</svg>
-</a>
+<a href="https://www.tiktok.com/@levelaudio" target="_blank" aria-label="TikTok"><svg viewBox="0 0 24 24"><use href="#i-tt"/></svg></a>
+<a href="https://www.instagram.com/level_audio_/" target="_blank" aria-label="Instagram"><svg viewBox="0 0 24 24"><use href="#i-ig"/></svg></a>
+<a href="https://wa.me/523317800904" target="_blank" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><use href="#i-wa"/></svg></a>
 </div>
 </footer>
 </section>
 
-<a class="wa-flotante" href="https://wa.me/523317800904" target="_blank" aria-label="Escríbenos por WhatsApp">
-<svg viewBox="0 0 24 24">
-<path d="M12 2a10 10 0 0 0-8.600 15.100L2 22l5-1.300A10 10 0 1 0 12 2zm0 1.800a8.200 8.200 0 1 1-4.300 15.200l-.3-.2-3 .8.8-2.900-.2-.3A8.200 8.200 0 0 1 12 3.800zm-3.200 4.100c-.2 0-.4.100-.6.300-.6.600-.9 1.300-.9 2 0 .9.400 1.800 1 2.600 1.200 1.700 2.800 3 4.600 3.600.8.300 1.600.3 2.200-.1.500-.3.900-.9 1-1.400 0-.1 0-.3-.2-.3l-1.600-.8c-.2-.1-.4 0-.5.100l-.6.700c-.1.200-.3.200-.5.100-1.200-.5-2.200-1.400-2.800-2.500-.1-.2-.1-.3 0-.5l.5-.6c.1-.2.100-.3 0-.5l-.7-1.600c-.1-.2-.3-.3-.4-.3z"/>
-</svg>
-</a>
+<a class="wa-flotante" href="https://wa.me/523317800904" target="_blank" aria-label="Escríbenos por WhatsApp"><svg viewBox="0 0 24 24"><use href="#i-wa"/></svg></a>
 
 <script>
-let paq="",precio=0,pista="";
+/* ===== ECUALIZADOR DE LA PORTADA ===== */
+(function(){var s=document.getElementById("eq"),p=[.55,.9,.4,1,.65,.85,.45,.95,.6,.8,.5,1,.7,.9,.6,1],h="";for(var c=0;c<55;c++){var e=1-Math.abs(c-27)/27,n=Math.max(2,Math.round(p[c%16]*(2+9*(.3+.7*e)))),o=.6+.4*e;for(var r=0;r<n;r++){h+='<rect x="'+(22+c*12)+'" y="'+(240-(r+1)*10)+'" width="8" height="8" rx="1" opacity="'+(o*(.12+.88*Math.min(1,r/6))).toFixed(2)+'"/>'}}s.innerHTML='<g fill="#D4AF37">'+h+'</g>'})();
 
+let paq="",precio=0,pista="";
 const $=id=>document.getElementById(id);
 const fmt=n=>"$"+n.toLocaleString("es-MX");
-
 $("fecha").min=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
 
 /* ===== SELECCIÓN DE PAQUETES ===== */
-
-function tarjetaPremium(e){
-if(paq!=='Premium')elegirPremium('Madera',12500,'pista-madera',e)
-}
-
-function irForm(){
-$("elegido").scrollIntoView({behavior:"smooth",block:"center"})
-}
-
+function tarjetaPremium(e){if(paq!=='Premium')elegirPremium('Madera',12500,'pista-madera',e)}
+function irForm(){$("elegido").scrollIntoView({behavior:"smooth",block:"center"})}
 function limpiar(){
 document.querySelectorAll(".paquete").forEach(p=>p.classList.remove("sel"));
 document.querySelectorAll(".pista").forEach(b=>b.classList.remove("activa"))
 }
-
-function mostrar(){
-$("inicio").style.display="none";
-$("cotizacion").style.display="block";
-window.scrollTo(0,0)
-}
-
-function volver(){
-$("cotizacion").style.display="none";
-$("inicio").style.display="flex";
-window.scrollTo(0,0)
-}
-
+function mostrar(){$("inicio").style.display="none";$("cotizacion").style.display="block";window.scrollTo(0,0)}
+function volver(){$("cotizacion").style.display="none";$("inicio").style.display="flex";window.scrollTo(0,0)}
 function elegir(n,p,id){
-paq=n;
-precio=p;
-pista="";
-limpiar();
+paq=n;precio=p;pista="";limpiar();
 $(id).classList.add("sel");
 $("elegido").innerHTML="Paquete "+n+" · "+fmt(p)+" MXN";
 irForm()
 }
-
 function elegirPremium(pi,p,id,e){
 e.stopPropagation();
-paq="Premium";
-precio=p;
-pista=pi;
-limpiar();
+paq="Premium";precio=p;pista=pi;limpiar();
 $("paq-premium").classList.add("sel");
 $(id).classList.add("activa");
 $("elegido").innerHTML="Premium, pista "+pi.toLowerCase()+" · "+fmt(p)+" MXN";
@@ -868,204 +305,112 @@ irForm()
 }
 
 /* ===== CARRUSEL AUTOMÁTICO DE PAQUETES ===== */
-
 (function iniciarCarrusel(){
-
 const track=$("paquetes");
 const dotsBox=$("paquetes-dots");
-
 if(!track||!dotsBox)return;
-
-let tarjetas=[];
-let puntos=[];
-let indice=0;
-let temporizador=null;
-let reanudar=null;
-let desplazando=false;
-
+let tarjetas=[],puntos=[],indice=0,temporizador=null,reanudar=null,desplazando=false;
 const INTERVALO=12000;
 const ESPERA_REANUDAR=7000;
-
 function obtenerIndiceVisible(){
-
 if(!tarjetas.length)return 0;
-
 const centro=track.getBoundingClientRect().left+track.clientWidth/2;
-
-let cercano=0;
-let distanciaMinima=Infinity;
-
+let cercano=0,distanciaMinima=Infinity;
 tarjetas.forEach((tarjeta,i)=>{
 const rect=tarjeta.getBoundingClientRect();
-const centroTarjeta=rect.left+rect.width/2;
-const distancia=Math.abs(centro-centroTarjeta);
-
-if(distancia<distanciaMinima){
-distanciaMinima=distancia;
-cercano=i;
-}
+const distancia=Math.abs(centro-(rect.left+rect.width/2));
+if(distancia<distanciaMinima){distanciaMinima=distancia;cercano=i}
 });
-
-return cercano;
+return cercano
 }
-
 function actualizarPuntos(){
-
 indice=obtenerIndiceVisible();
-
 puntos.forEach((p,i)=>{
 p.classList.toggle("activo",i===indice);
-p.setAttribute("aria-current",i===indice?"true":"false");
-});
+p.setAttribute("aria-current",i===indice?"true":"false")
+})
 }
-
 function irA(i){
-
 if(!tarjetas.length)return;
-
 indice=(i+tarjetas.length)%tarjetas.length;
-
 const tarjeta=tarjetas[indice];
-
-track.scrollTo({
-left:tarjeta.offsetLeft-track.offsetLeft,
-behavior:"smooth"
-});
-
-actualizarPuntos();
+track.scrollTo({left:tarjeta.offsetLeft-track.offsetLeft,behavior:"smooth"});
+actualizarPuntos()
 }
-
 function construirPuntos(){
-
 tarjetas=[...track.querySelectorAll(":scope > .paquete")];
-
 dotsBox.innerHTML="";
 puntos=[];
-
 tarjetas.forEach((tarjeta,i)=>{
-
 const punto=document.createElement("button");
-
 punto.type="button";
 punto.setAttribute("aria-label","Mostrar paquete "+(i+1));
 punto.setAttribute("aria-current","false");
-
-punto.addEventListener("click",()=>{
-pausarYReanudar();
-irA(i);
-});
-
+punto.addEventListener("click",()=>{pausarYReanudar();irA(i)});
 dotsBox.appendChild(punto);
-puntos.push(punto);
-
+puntos.push(punto)
 });
-
-actualizarPuntos();
+actualizarPuntos()
 }
-
-function avanzar(){
-
-if(tarjetas.length<2)return;
-
-irA(indice+1);
-}
-
+function avanzar(){if(tarjetas.length<2)return;irA(indice+1)}
 function iniciar(){
-
 clearInterval(temporizador);
-
 if(tarjetas.length<2)return;
-
-temporizador=setInterval(avanzar,INTERVALO);
+temporizador=setInterval(avanzar,INTERVALO)
 }
-
 function pausarYReanudar(){
-
 clearInterval(temporizador);
 clearTimeout(reanudar);
-
-reanudar=setTimeout(()=>{
-iniciar();
-},ESPERA_REANUDAR);
-
+reanudar=setTimeout(()=>{iniciar()},ESPERA_REANUDAR)
 }
-
 track.addEventListener("scroll",()=>{
 if(desplazando)return;
-
 desplazando=true;
-
-requestAnimationFrame(()=>{
-actualizarPuntos();
-desplazando=false;
-});
+requestAnimationFrame(()=>{actualizarPuntos();desplazando=false})
 },{passive:true});
-
 track.addEventListener("pointerdown",pausarYReanudar,{passive:true});
 track.addEventListener("touchstart",pausarYReanudar,{passive:true});
 track.addEventListener("wheel",pausarYReanudar,{passive:true});
-
 document.addEventListener("visibilitychange",()=>{
-if(document.hidden){
-clearInterval(temporizador);
-}else{
-iniciar();
-}
+if(document.hidden){clearInterval(temporizador)}else{iniciar()}
 });
-
 /* Permite agregar tarjetas nuevas y crear sus puntitos automáticamente. */
-
 const observador=new MutationObserver(()=>{
 const cantidad=track.querySelectorAll(":scope > .paquete").length;
-
 if(cantidad!==tarjetas.length){
 const anterior=indice;
 construirPuntos();
 irA(Math.min(anterior,tarjetas.length-1));
-iniciar();
+iniciar()
 }
 });
-
 observador.observe(track,{childList:true});
-
 construirPuntos();
-iniciar();
-
+iniciar()
 })();
 
 /* ===== FORMULARIO DE COTIZACIÓN ===== */
-
 $("formulario").addEventListener("submit",function(e){
-
 e.preventDefault();
-
 if(!paq){
 $("elegido").textContent="Primero selecciona un paquete ↑";
 $("elegido").scrollIntoView({behavior:"smooth",block:"center"});
 return
 }
-
 const v=id=>$(id).value;
-
 const m="*NUEVA COTIZACIÓN - LEVEL AUDIO*\n\n*Paquete:* "+paq+"\n"+(pista?"*Pista:* "+pista+"\n":"")+"*Precio:* "+fmt(precio)+" MXN\n\n*Organizador:* "+v("nombre")+"\n*Teléfono:* "+v("telefono")+"\n*Tipo de evento:* "+v("tipo")+"\n*Personas:* "+v("personas")+"\n*Lugar:* "+v("lugar")+"\n*Fecha:* "+v("fecha")+"\n*Hora:* "+v("hora")+"\n\n*Detalles adicionales:*\n"+(v("detalles")||"Sin detalles adicionales");
-
-window.open("https://wa.me/523317800904?text="+encodeURIComponent(m),"_blank");
-
+window.open("https://wa.me/523317800904?text="+encodeURIComponent(m),"_blank")
 });
 
 /* ===== RESEÑAS ===== */
-
 const FORM_URL='https://docs.google.com/forms/d/e/1FAIpQLSeU3eBvKYObdRqoj1Cq1Q63niNKAaLeZfBSMMqQH-7WIx8Pug/viewform';
-
 const SHEET_CSV='https://docs.google.com/spreadsheets/d/e/2PACX-1vSKBVycoTMh8Q56YIijIzwxnRseX-fduw5NKdmO2LNkyK4pp_EFTt3dFBJqlkFIvCpxkty0g1ACrs8d/pub?output=csv';
 
 function csv(t){
 const r=[];
 let f='',row=[],q=false;
-
 for(let i=0;i<t.length;i++){
 const c=t[i];
-
 if(q){
 if(c==='"'){
 if(t[i+1]==='"'){f+='"';i++}
@@ -1077,16 +422,13 @@ else if(c===','){row.push(f);f=''}
 else if(c==='\n'){row.push(f);r.push(row);row=[];f=''}
 else if(c!=='\r')f+=c
 }
-
 if(f||row.length){row.push(f);r.push(row)}
 return r
 }
 
 function cilindro(anillo){
-
 const box=anillo.parentNode;
 const base=[...anillo.children];
-
 if(base.length>1){
 let i=0;
 while(anillo.children.length<8){
@@ -1094,143 +436,88 @@ anillo.append(base[i%base.length].cloneNode(true));
 i++
 }
 }
-
 const cards=[...anillo.children];
 const n=cards.length;
 const th=360/n;
 const r=n>1?125/Math.tan(Math.PI/n):0;
-
 cards.forEach((c,i)=>{
 c.style.transform='rotateY('+(i*th)+'deg) translateZ('+r+'px)'
 });
-
 let idx=0,pausa=false,tm,x0=null;
-
 const ir=()=>{
 anillo.style.transform='translateZ('+(-r)+'px) rotateY('+(-idx*th)+'deg)';
 cards.forEach((c,i)=>c.classList.toggle('activa',((i-idx)%n+n)%n===0))
 };
-
 ir();
-
 if(n<2)return;
-
-const parar=()=>{
-pausa=true;
-clearTimeout(tm)
-};
-
-const seguir=()=>{
-clearTimeout(tm);
-tm=setTimeout(()=>{pausa=false},2000)
-};
-
-box.addEventListener('pointerdown',e=>{
-x0=e.clientX;
-parar()
-});
-
+const parar=()=>{pausa=true;clearTimeout(tm)};
+const seguir=()=>{clearTimeout(tm);tm=setTimeout(()=>{pausa=false},2000)};
+box.addEventListener('pointerdown',e=>{x0=e.clientX;parar()});
 box.addEventListener('pointerup',e=>{
 if(x0!==null){
 const dx=e.clientX-x0;
-if(Math.abs(dx)>40){
-idx+=dx<0?1:-1;
-ir()
-}
+if(Math.abs(dx)>40){idx+=dx<0?1:-1;ir()}
 }
 x0=null;
 seguir()
 });
-
-box.addEventListener('pointercancel',()=>{
-x0=null;
-seguir()
-});
-
+box.addEventListener('pointercancel',()=>{x0=null;seguir()});
 box.addEventListener('mouseenter',parar);
 box.addEventListener('mouseleave',seguir);
-
-setInterval(()=>{
-if(!pausa){idx++;ir()}
-},2000);
-
+setInterval(()=>{if(!pausa){idx++;ir()}},2000)
 }
 
 async function cargarResenas(){
-
 if(FORM_URL){
 $('resenas-btn').href=FORM_URL;
 $('resenas-footer').href=FORM_URL;
 $('resenas-footer').parentNode.style.display='block'
 }
-
 if(!SHEET_CSV)return;
-
 try{
-
 const t=await (await fetch(SHEET_CSV)).text();
 const todo=csv(t);
 const h=todo[0].map(x=>x.trim().toLowerCase());
-
 const ix=n=>h.findIndex(x=>x.startsWith(n));
-
 const iN=ix('nombre');
 const iT=ix('tipo');
 const iR=ix('rese');
 const iC=ix('calific');
 const iA=ix('aprobad');
-
 const g=(r,i)=>i<0?'':(r[i]||'').trim();
-
 const filas=iA<0?[]:todo.slice(1).filter(r=>/^s[ií]$/i.test(g(r,iA)));
-
 const box=$('resenas');
 const anillo=document.createElement('div');
 anillo.className='anillo';
 box.append(anillo);
-
 filas.reverse().slice(0,8).forEach(r=>{
-
 const d=document.createElement('div');
 d.className='resena';
-
 const cal=g(r,iC);
 const k=Math.max(0,Math.min(5,(cal.match(/⭐/g)||[]).length||parseInt(cal)||0));
-
 const s=document.createElement('div');
 s.className='rest';
 s.textContent='★'.repeat(k)+'☆'.repeat(5-k);
-
 if(!k)s.style.display='none';
-
 const p=document.createElement('p');
 p.className='rtxt';
 p.textContent='“'+g(r,iR)+'”';
-
 const n=document.createElement('div');
 n.className='rnom';
 n.textContent=g(r,iN);
-
 const e=document.createElement('div');
 e.className='rev';
 e.textContent=g(r,iT);
-
 d.append(s,p,n,e);
-anillo.append(d);
-
+anillo.append(d)
 });
-
 if(filas.length){
 $('resenas-sec').style.display='block';
 cilindro(anillo)
 }
-
 }catch(err){}
-
 }
-
 cargarResenas();
-
 </script>
 </body>
 </html>
