@@ -7,17 +7,12 @@
 <link rel="icon" type="image/jpeg" href="IMG-20260921-WA0002.jpg">
 <link rel="apple-touch-icon" href="IMG-20260921-WA0002.jpg">
 <meta name="description" content="Cotiza tu evento con Level Audio: DJ, audio, iluminación y pantallas en Guadalajara.">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Level Audio | Cotiza tu evento">
-<meta property="og:description" content="Elige tu paquete y cotiza por WhatsApp. La música también hace historia.">
-<meta property="og:image" content="https://levelaudio-debug.github.io/LevelAudio/IMG-20260921-WA0002.jpg">
-<meta property="og:url" content="https://levelaudio-debug.github.io/LevelAudio/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-:root{--oro:#D4AF37;--bg:#0a0a0a;--txt:#ededed;--gris:#a8a8a8;--linea:#262626;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root{--oro:#D4AF37;--bg:#0a0a0a;--txt:#ededed;--gris:#a8a8a8;--linea:#262626;color-scheme:dark}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{background:var(--bg);color:var(--txt);font-family:'Inter',system-ui,sans-serif;font-weight:300;line-height:1.7;-webkit-font-smoothing:antialiased}
 .inicio{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:24px 16px 60px;overflow:hidden;background:radial-gradient(circle at 50% 22%,rgba(212,175,55,.12),transparent 50%),var(--bg)}
@@ -41,19 +36,26 @@ body{background:var(--bg);color:var(--txt);font-family:'Inter',system-ui,sans-se
 .num{font-size:13px;letter-spacing:4px;color:var(--oro);margin-bottom:14px}
 .paso h4{font-weight:400;font-size:15px;margin-bottom:8px}
 .paso p{color:var(--gris);font-size:14px}
-.paquetes{display:flex;gap:20px;width:100%;max-width:680px;margin:0 auto 18px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior-x:contain;touch-action:pan-x pan-y;cursor:grab}
-.paquetes::-webkit-scrollbar{display:none}
+
+/* Carruseles */
+.cwrap{position:relative;width:100%;max-width:680px;margin:0 auto 18px}
+.paquetes{display:flex;gap:20px;width:100%;max-width:680px;margin:0 auto;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior-x:contain;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
 .paquetes:active{cursor:grabbing}
-.paquete{flex:0 0 100%;min-width:0;border:1px solid var(--linea);border-radius:20px;overflow:hidden;cursor:pointer;transition:border-color .45s ease;position:relative;scroll-snap-align:center;scroll-snap-stop:always}
+.paquetes img{-webkit-user-drag:none;pointer-events:none}
+.cwrap .paquetes{max-width:none}
+.paquetes::-webkit-scrollbar{display:none}
+.paquete{flex:0 0 100%;min-width:0;border:1px solid var(--linea);border-radius:20px;overflow:hidden;cursor:pointer;transition:border-color .45s ease;position:relative}
 .paquete:hover{border-color:#4a4a4a}
-.paquete.sel{border-color:var(--oro)}
-.paquete.sel::after{content:"Seleccionado";position:absolute;top:16px;right:16px;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--oro);z-index:2}
+.paquete.sel,.paquete.agregado{border-color:var(--oro)}
+.paquete.sel::after,.paquete.agregado::after{content:"Seleccionado";position:absolute;top:16px;right:16px;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--oro);z-index:2}
+.paquete.agregado::after{content:"Agregado"}
 .paquetes-dots{display:flex;justify-content:center;align-items:center;gap:10px;margin:0 auto 120px;min-height:18px}
 .paquetes-dots button{width:7px;height:7px;padding:0;border:0;border-radius:50%;background:#555;cursor:pointer;transition:all .45s cubic-bezier(.25,.1,.25,1)}
 .paquetes-dots button.activo{width:22px;border-radius:10px;background:var(--oro)}
-.paquetes-dots button:focus-visible{outline:1px solid var(--oro);outline-offset:4px}
 .foto{height:190px;background:#111;overflow:hidden}
 .foto img{width:100%;height:100%;object-fit:cover;filter:saturate(.7) brightness(.85)}
+.foto.vacia{display:flex;align-items:center;justify-content:center}
+.foto.vacia::after{content:"Foto próximamente";color:#555;font-size:11px;letter-spacing:3px;text-transform:uppercase}
 .info{padding:36px 28px 40px;text-align:center}
 .info h3{font-weight:400;font-size:13px;letter-spacing:5px;text-transform:uppercase;margin-bottom:12px}
 .precio{font-size:28px;font-weight:300;color:var(--oro);margin-bottom:28px}
@@ -64,8 +66,49 @@ body{background:var(--bg);color:var(--txt);font-family:'Inter',system-ui,sans-se
 .pista{display:flex;justify-content:space-between;width:100%;background:none;border-radius:12px;border:1px solid var(--linea);color:#cfcfcf;padding:12px 16px;margin-bottom:10px;font:300 13.5px 'Inter',sans-serif;cursor:pointer;transition:.3s}
 .pista span{color:var(--oro)}
 .pista:hover,.pista.activa{border-color:var(--oro)}
+
+/* Servicios extra (tarjetas del carrusel) */
+.extra-card .precio{font-size:20px;margin-bottom:16px}
+.extra-desc{color:var(--gris);font-size:14px;margin-bottom:26px}
+.extra-add{padding:12px 28px}
+.extra-add.on{background:var(--oro);color:#0a0a0a}
+
+/* Recomendaciones al elegir paquete */
+.rec-box{scroll-margin-top:24px;display:none;margin:0 0 56px;padding:28px 22px;border:1px solid var(--linea);border-radius:20px;background:linear-gradient(180deg,rgba(212,175,55,.07),transparent)}
+.rec-t{text-align:center;font-size:13px;letter-spacing:4px;text-transform:uppercase;color:var(--oro);margin-bottom:8px}
+.rec-s{text-align:center;color:var(--gris);font-size:13.5px;margin-bottom:22px}
+.rec-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.rec-item{display:flex;align-items:center;gap:12px;text-align:left;background:none;border:1px solid var(--linea);border-radius:14px;padding:10px;color:#cfcfcf;font:300 13.5px 'Inter',sans-serif;cursor:pointer;transition:.3s}
+.rec-item:hover,.rec-item.activa{border-color:var(--oro)}
+.rec-th{flex:0 0 56px;width:56px;height:56px;border-radius:10px;background:#111;overflow:hidden;display:flex;align-items:center;justify-content:center;color:#555;font-size:18px}
+.rec-th img{width:100%;height:100%;object-fit:cover;filter:saturate(.7) brightness(.85)}
+.rec-tx{flex:1;min-width:0;line-height:1.35}
+.rec-tx small{display:block;color:var(--gris);font-size:11.5px}
+.rec-mk{color:var(--oro);font-size:20px;flex:0 0 auto;padding-right:4px}
+.rec-n{text-align:center;color:var(--gris);font-size:12px;margin-top:16px}
+
+.resumen{max-width:680px;margin:0 auto 40px;padding:26px 22px;border:1px solid var(--oro);border-radius:20px;background:rgba(212,175,55,.04)}
+.res-fila{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--linea);font-size:14px;color:#d6d6d6}
+.res-fila .n{flex:1;min-width:0}
+.res-fila .p{color:var(--oro);white-space:nowrap}
+.res-fila.pend .p{color:var(--gris);font-size:12.5px}
+.res-x{background:none;border:1px solid var(--linea);border-radius:50%;width:28px;height:28px;color:var(--gris);font-size:12px;cursor:pointer;flex:0 0 auto;transition:.3s}
+.res-x:hover{border-color:var(--oro);color:var(--oro)}
+.res-total{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding-top:16px;font-size:15px;color:#fff}
+.res-total span:last-child{color:var(--oro);font-size:20px;text-align:right}
+.res-nota{text-align:center;color:var(--gris);font-size:12px;margin-top:14px}
+.res-vacio{text-align:center;color:var(--gris);font-size:14px;padding:12px 0}
+.carrito-acc{max-width:680px;margin:0 auto 100px;display:flex;flex-direction:column;gap:14px;align-items:stretch}
+.carrito-acc .btn{width:100%}
+.btn-sec{background:none;border:none;color:var(--gris);font:400 12px 'Inter',sans-serif;letter-spacing:3px;text-transform:uppercase;cursor:pointer;padding:12px;transition:.3s}
+.btn-sec:hover{color:var(--oro)}
+.carrito-pill{display:none;position:fixed;left:16px;right:86px;max-width:340px;bottom:calc(20px + env(safe-area-inset-bottom,0px));height:54px;border-radius:27px;background:#111;border:1px solid var(--oro);color:var(--oro);font:400 12px 'Inter',sans-serif;letter-spacing:2px;text-transform:uppercase;cursor:pointer;z-index:20;align-items:center;justify-content:center;gap:10px;box-shadow:0 6px 20px rgba(0,0,0,.5)}
+.carrito-pill.on{display:flex}
+.carrito-pill b{background:var(--oro);color:#0a0a0a;border-radius:50%;min-width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;font-size:12px;letter-spacing:0;font-weight:500}
+.form-res{margin:0 0 40px;padding:16px 18px;border:1px solid var(--linea);border-radius:14px;font-size:13.5px;color:#cfcfcf;text-align:center}
+.form-res strong{color:var(--oro);font-weight:400;letter-spacing:2px;text-transform:uppercase;font-size:11px;display:block;margin-bottom:6px}
 .form{max-width:680px;margin:0 auto 100px}
-.elegido{text-align:center;color:var(--oro);font-size:14px;letter-spacing:1px;margin-bottom:48px}
+.elegido{text-align:center;color:var(--oro);font-size:14px;letter-spacing:1px;margin-bottom:32px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:36px 32px}
 .full{grid-column:1/-1}
 label{display:block;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--gris);margin-bottom:6px}
@@ -73,22 +116,17 @@ input,select,textarea{width:100%;background:none;border:none;border-bottom:1px s
 input:focus,select:focus,textarea:focus{border-color:var(--oro)}
 select option{background:#111}
 textarea{min-height:80px;resize:vertical}
-.horario-box{background:#111;border:1px solid var(--linea);border-radius:12px;padding:16px;margin-top:8px;font-size:14px;color:#ccc}
-.horario-box strong{color:var(--oro)}
+.horario-box{background:#111;border:1px solid var(--linea);border-radius:12px;padding:18px 16px;font-size:14px;color:#ccc}
+.horario-box strong{color:var(--oro);font-weight:400}
+.horario-box .nota{color:var(--gris);font-size:12.5px}
+.extras-t{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--gris);margin:18px 0 10px;padding-top:16px;border-top:1px solid var(--linea)}
+.extras{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
+.extra-btn{background:none;border:1px solid var(--linea);border-radius:12px;color:#cfcfcf;padding:10px 8px;font:300 13px 'Inter',sans-serif;cursor:pointer;transition:.3s;line-height:1.4}
+.extra-btn small{display:block;color:var(--gris);font-size:11.5px}
+.extra-btn:hover,.extra-btn.activa{border-color:var(--oro)}
+.extra-btn.activa small{color:var(--oro)}
 .enviar{width:100%;margin-top:56px}
 .aviso{text-align:center;color:#8a8a8a;font-size:12px;margin-top:18px}
-.resenas-sec{display:none;margin-bottom:120px}
-.resenas{position:relative;height:300px;perspective:900px;overflow:hidden;margin-bottom:32px;touch-action:pan-y;user-select:none;-webkit-user-select:none}
-.anillo{position:absolute;left:50%;top:10px;width:250px;height:270px;margin-left:-125px;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.4,.1,.2,1)}
-.resena{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#0f0f0f;border:1px solid var(--linea);border-radius:20px;padding:28px 24px;text-align:center;display:flex;flex-direction:column;justify-content:center;opacity:.5;transition:opacity .7s,border-color .7s}
-.resena.activa{opacity:1;border-color:var(--oro)}
-.rest{color:var(--oro);letter-spacing:4px;font-size:16px;margin-bottom:14px}
-.rtxt{font-size:14px;color:#d0d0d0;margin-bottom:18px;display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}
-.rnom{font-size:13px;font-weight:400}
-.rev{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--oro);margin-top:4px}
-.resenas-btn{text-align:center}
-.resenas-btn .btn{display:inline-block;text-decoration:none}
-.popular{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--oro);margin:-4px 0 12px}
 .faq{max-width:680px;margin:0 auto 100px}
 .faq details{border-bottom:1px solid var(--linea);padding:20px 0}
 .faq summary{cursor:pointer;list-style:none;font-weight:400;font-size:15px;display:flex;justify-content:space-between;gap:16px}
@@ -102,480 +140,829 @@ textarea{min-height:80px;resize:vertical}
 footer{border-top:1px solid var(--linea);padding:56px 16px;text-align:center}
 .fl{font-size:12px;letter-spacing:6px;color:var(--oro);margin-bottom:16px}
 .fi{color:var(--gris);font-size:13px}
-.fi a{color:var(--oro);text-decoration:none}
 .redes{margin-top:24px;display:flex;justify-content:center;gap:16px}
 .redes a{width:46px;height:46px;border:1px solid var(--linea);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--gris);transition:.3s}
 .redes svg{width:20px;height:20px;fill:currentColor}
 .redes a:hover{color:var(--oro)}
 .inicio .redes{margin-top:44px}
-@media(max-width:700px){.grid{grid-template-columns:1fr}.full{grid-column:auto}.pasos{margin-bottom:90px}.paquetes-dots{margin-bottom:90px}}
+@media(max-width:700px){.grid{grid-template-columns:1fr}.full{grid-column:auto}.pasos{margin-bottom:90px}.paquetes-dots{margin-bottom:90px}.rec-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
+
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-<symbol id="i-tt" viewBox="0 0 24 24"><path d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.7a5.8 5.8 0 1 0 5 5.7V9a7.4 7.4 0 0 0 4.3 1.4V7.3a4.3 4.3 0 0 1-3.3-1.5z"/></symbol>
-<symbol id="i-ig" viewBox="0 0 24 24"><path d="M7.8 2h8.4A5.8 5.8 0 0 1 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8A5.8 5.8 0 0 1 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm0 1.8A4 4 0 0 0 3.8 7.8v8.4a4 4 0 0 0 4 4h8.4a4 4 0 0 0 4-4V7.8a4 4 0 0 0-4-4H7.8zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 1.8a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 0 0 0-6.4zM17.3 5.5a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z"/></symbol>
-<symbol id="i-wa" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 1.8a8.2 8.2 0 1 1-4.3 15.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 0 1 12 3.8zm-3.2 4.1c-.2 0-.4.1-.6.3-.6.6-.9 1.3-.9 2 0 .9.4 1.8 1 2.6 1.2 1.7 2.8 3 4.6 3.6.8.3 1.6.3 2.2-.1.5-.3.9-.9 1-1.4 0-.1 0-.3-.2-.3l-1.6-.8c-.2-.1-.4 0-.5.1l-.6.7c-.1.2-.3.2-.5.1-1.2-.5-2.2-1.4-2.8-2.5-.1-.2-.1-.3 0-.5l.5-.6c.1-.2.1-.3 0-.5l-.7-1.6c-.1-.2-.3-.3-.4-.3z"/></symbol>
+  <symbol id="i-tt" viewBox="0 0 24 24"><path d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.7a5.8 5.8 0 1 0 5 5.7V9a7.4 7.4 0 0 0 4.3 1.4V7.3a4.3 4.3 0 0 1-3.3-1.5z"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24"><path d="M7.8 2h8.4A5.8 5.8 0 0 1 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8A5.8 5.8 0 0 1 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm0 1.8A4 4 0 0 0 3.8 7.8v8.4a4 4 0 0 0 4 4h8.4a4 4 0 0 0 4-4V7.8a4 4 0 0 0-4-4H7.8zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 1.8a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 0 0 0-6.4zM17.3 5.5a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 1.8a8.2 8.2 0 1 1-4.3 15.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 0 1 12 3.8zm-3.2 4.1c-.2 0-.4.1-.6.3-.6.6-.9 1.3-.9 2 0 .9.4 1.8 1 2.6 1.2 1.7 2.8 3 4.6 3.6.8.3 1.6.3 2.2-.1.5-.3.9-.9 1-1.4 0-.1 0-.3-.2-.3l-1.6-.8c-.2-.1-.4 0-.5.1l-.6.7c-.1.2-.3.2-.5.1-1.2-.5-2.2-1.4-2.8-2.5-.1-.2-.1-.3 0-.5l.5-.6c.1-.2.1-.3 0-.5l-.7-1.6c-.1-.2-.3-.3-.4-.3z"/></symbol>
 </svg>
 
+<!-- PORTADA -->
 <section class="inicio" id="inicio">
-<div class="arte">
-<svg id="eq" viewBox="0 0 700 400" aria-hidden="true"></svg>
-<img src="logo-level-audio.png" alt="Level Audio, llevamos tu evento al siguiente nivel">
-</div>
-<p class="frase">LA MÚSICA TAMBIÉN HACE HISTORIA</p>
-<button class="btn" onclick="mostrar()">COTIZAR MI EVENTO</button>
-<div class="redes">
-<a href="https://www.tiktok.com/@levelaudio" target="_blank" aria-label="TikTok"><svg viewBox="0 0 24 24"><use href="#i-tt"/></svg></a>
-<a href="https://www.instagram.com/level_audio_/" target="_blank" aria-label="Instagram"><svg viewBox="0 0 24 24"><use href="#i-ig"/></svg></a>
-<a href="https://wa.me/523317800904" target="_blank" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><use href="#i-wa"/></svg></a>
-</div>
-<div class="titulo">
-<h2>¿Cómo funciona?</h2>
-<p>Así de fácil es cotizar con nosotros</p>
-</div>
-<div class="pasos">
-<div class="paso"><div class="num">01</div><h4>Elige tu paquete</h4><p>Básico, Pro o Premium, según lo que necesites.</p></div>
-<div class="paso"><div class="num">02</div><h4>Llena el formulario</h4><p>Los datos de tu evento en menos de un minuto.</p></div>
-<div class="paso"><div class="num">03</div><h4>Te contactamos</h4><p>Te respondemos por WhatsApp para confirmar todo.</p></div>
-</div>
+  <div class="arte">
+    <svg id="eq" viewBox="0 0 700 400" aria-hidden="true"></svg>
+    <img src="logo-level-audio.png" alt="Level Audio">
+  </div>
+  <p class="frase">LA MÚSICA TAMBIÉN HACE HISTORIA</p>
+  <button type="button" class="btn" id="btnCotizar">COTIZAR MI EVENTO</button>
+
+  <div class="redes">
+    <a href="https://www.tiktok.com/@levelaudio" target="_blank" aria-label="TikTok"><svg viewBox="0 0 24 24"><use href="#i-tt"/></svg></a>
+    <a href="https://www.instagram.com/level_audio_/" target="_blank" aria-label="Instagram"><svg viewBox="0 0 24 24"><use href="#i-ig"/></svg></a>
+    <a href="https://wa.me/523317800904" target="_blank" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><use href="#i-wa"/></svg></a>
+  </div>
+
+  <div class="titulo">
+    <h2>¿Cómo funciona?</h2>
+    <p>Así de fácil es cotizar con nosotros</p>
+  </div>
+  <div class="pasos">
+    <div class="paso"><div class="num">01</div><h4>Elige tu paquete</h4><p>Básico, Pro o Premium, según lo que necesites.</p></div>
+    <div class="paso"><div class="num">02</div><h4>Llena el formulario</h4><p>Los datos de tu evento en menos de un minuto.</p></div>
+    <div class="paso"><div class="num">03</div><h4>Te contactamos</h4><p>Te respondemos por WhatsApp para confirmar todo.</p></div>
+  </div>
 </section>
 
+<!-- COTIZACIÓN -->
 <section id="cotizacion">
-<div class="contenedor">
-<div class="volver" onclick="volver()">← Volver</div>
+  <div class="contenedor">
+    <div class="volver" id="btnVolver">← Volver</div>
 
-<div class="resenas-sec" id="resenas-sec">
-<div class="titulo"><h2>Lo que dicen nuestros clientes</h2></div>
-<div class="resenas" id="resenas"></div>
-<div class="resenas-btn"><a class="btn" id="resenas-btn" href="#" target="_blank" rel="noopener">Dejar reseña</a></div>
-</div>
+    <div id="vistaCatalogo">
+    <div class="titulo">
+      <h2>Nuestros paquetes</h2>
+      <p>Elige el que mejor se adapte a tu evento</p>
+    </div>
 
-<div class="titulo">
-<h2>Nuestros paquetes</h2>
-<p>Elige el que mejor se adapte a tu evento</p>
-</div>
+    <div class="paquetes" id="paquetes">
+      <!-- BÁSICO -->
+      <div class="paquete" data-paq="Básico" id="paq-basico">
+        <div class="foto"><img src="paquete-basico.jpg" alt="" onerror="this.remove()"></div>
+        <div class="info">
+          <h3>Básico</h3>
+          <div class="precio">$5,000</div>
+          <ul class="incluye">
+            <li>DJ 5 horas</li>
+            <li>Cabina DJ estilo lambrín</li>
+            <li>2 subwoofers 15" + 2 bocinas 12"</li>
+            <li>4 Beam 7R + 6 Par-LED</li>
+            <li>Cámara de humo + 2 micrófonos</li>
+            <li>Encuesta musical previa</li>
+          </ul>
+        </div>
+      </div>
 
-<div class="paquetes" id="paquetes">
-<div class="paquete" id="paq-basico" onclick="elegir('Básico',5000,'paq-basico')">
-<div class="foto"><img src="paquete-basico.jpg" alt="" onerror="this.remove()"></div>
-<div class="info">
-<h3>Básico</h3>
-<div class="precio">$5,000</div>
-<ul class="incluye">
-<li>DJ 5 horas</li>
-<li>Cabina DJ estilo lambrín</li>
-<li>2 subwoofers 15" + 2 bocinas 12"</li>
-<li>4 Beam 7R + 6 Par-LED</li>
-<li>Cámara de humo + 2 micrófonos</li>
-<li>Encuesta musical previa</li>
-</ul>
-</div>
-</div>
-<div class="paquete" id="paq-pro" onclick="elegir('Pro',7000,'paq-pro')">
-<div class="foto"><img src="paquete-pro.jpg" alt="" onerror="this.remove()"></div>
-<div class="info">
-<h3>Pro</h3>
-<div class="popular">Más popular</div>
-<div class="precio">$7,000</div>
-<ul class="incluye">
-<li>DJ 5 horas</li>
-<li>Audio Cerwin Vega profesional</li>
-<li>2 pantallas 55"</li>
-<li>4 Beam + 4 Wash + 8 Par-LED</li>
-<li>4 disparos de pirotecnia fría</li>
-<li>Souvenirs + cámara de humo</li>
-</ul>
-</div>
-</div>
-<div class="paquete" id="paq-premium" onclick="tarjetaPremium(event)">
-<div class="foto"><img src="paquete-premium.jpg" alt="" onerror="this.remove()"></div>
-<div class="info">
-<h3>Premium</h3>
-<div class="precio">Desde $12,500</div>
-<ul class="incluye">
-<li>DJ en vivo + 5 horas</li>
-<li>Sistema Cerwin Vega completo</li>
-<li>2 pantallas 55" + 8 Beam 7R</li>
-<li>Wash, estrobos y 10 Par-LED</li>
-<li>8 disparos de pirotecnia fría</li>
-<li>Souvenirs + cámara de humo</li>
-</ul>
-<div class="pistas">
-<p>Elige tu pista</p>
-<button type="button" class="pista" id="pista-madera" onclick="elegirPremium('Madera',12500,'pista-madera',event)">Pista madera 5x5 <span>$12,500</span></button>
-<button type="button" class="pista" id="pista-cristal" onclick="elegirPremium('Cristal LED',14000,'pista-cristal',event)">Pista cristal LED 5x5 <span>$14,000</span></button>
-</div>
-</div>
-</div>
-</div>
+      <!-- PRO -->
+      <div class="paquete" data-paq="Pro" id="paq-pro">
+        <div class="foto"><img src="paquete-pro.jpg" alt="" onerror="this.remove()"></div>
+        <div class="info">
+          <h3>Pro</h3>
+          <div class="precio">$7,000</div>
+          <ul class="incluye">
+            <li>DJ 5 horas</li>
+            <li>Audio Cerwin Vega profesional</li>
+            <li>2 pantallas 55"</li>
+            <li>4 Beam + 4 Wash + 8 Par-LED</li>
+            <li>4 disparos de pirotecnia fría</li>
+            <li>Souvenirs + cámara de humo</li>
+          </ul>
+        </div>
+      </div>
 
-<div class="paquetes-dots" id="paquetes-dots" aria-label="Seleccionar paquete"></div>
+      <!-- PREMIUM -->
+      <div class="paquete" data-paq="Premium" id="paq-premium">
+        <div class="foto"><img src="paquete-premium.jpg" alt="" onerror="this.remove()"></div>
+        <div class="info">
+          <h3>Premium</h3>
+          <div class="precio">Desde $12,500</div>
+          <ul class="incluye">
+            <li>DJ en vivo + 5 horas</li>
+            <li>Sistema Cerwin Vega completo</li>
+            <li>2 pantallas 55" + 8 Beam 7R</li>
+            <li>Wash, estrobos y 10 Par-LED</li>
+            <li>8 disparos de pirotecnia fría</li>
+            <li>Souvenirs + cámara de humo</li>
+          </ul>
+          <div class="pistas">
+            <p>Elige tu pista</p>
+            <button type="button" class="pista" data-pista="Madera" data-precio="12500">Pista madera 5x5 <span>$12,500</span></button>
+            <button type="button" class="pista" data-pista="Cristal LED" data-precio="14000">Pista cristal LED 5x5 <span>$14,000</span></button>
+          </div>
+        </div>
+      </div>
+    </div>
 
-<div class="titulo">
-<h2>Solicita tu cotización</h2>
-<p>Completa el formulario y te respondemos rápido</p>
-</div>
+    <div class="paquetes-dots" id="paquetes-dots"></div>
 
-<div class="form">
-<div class="elegido" id="elegido">Selecciona un paquete para continuar</div>
-<form id="formulario">
-<div class="grid">
-<div><label for="nombre">Nombre del organizador *</label><input id="nombre" required placeholder="Ej. Hugo Angeles"></div>
-<div><label for="telefono">Teléfono *</label><input id="telefono" type="tel" required placeholder="33 1780 0904"></div>
-<div>
-<label for="tipo">Tipo de evento *</label>
-<select id="tipo" required>
-<option value="">Selecciona</option>
-<option>Fiesta privada</option>
-<option>Boda</option>
-<option>XV años</option>
-<option>Cumpleaños</option>
-<option>Evento empresarial</option>
-<option>Graduación</option>
-<option>Concierto</option>
-<option>Otro</option>
-</select>
-</div>
-<div><label for="personas">Número de personas *</label><input id="personas" type="number" min="1" required placeholder="150"></div>
-<div class="full"><label for="lugar">Lugar del evento *</label><input id="lugar" required placeholder="Salón, terraza, domicilio…"></div>
-<div><label for="fecha">Fecha *</label><input id="fecha" type="date" required></div>
+    <div id="seccionExtras">
+    <!-- SERVICIOS EXTRA -->
+    <div class="titulo">
+      <h2>Servicios extra</h2>
+      <p>Súmale más espectáculo a tu evento</p>
+    </div>
 
-<!-- NUEVO: HORA DE INICIO + HORAS EXTRA -->
-<div class="full">
-<label for="horaInicio">Hora de inicio *</label>
-<input id="horaInicio" type="time" required>
-</div>
+    <div class="paquetes" id="extras"></div>
+    <div class="paquetes-dots" id="extras-dots"></div>
 
-<div class="full">
-<label for="horasExtra">¿Necesitas horas extra?</label>
-<select id="horasExtra">
-<option value="0">No, solo las 5 horas incluidas</option>
-<option value="1">+1 hora extra</option>
-<option value="2">+2 horas extra</option>
-<option value="3">+3 horas extra</option>
-</select>
-</div>
+    </div>
 
-<div class="full">
-<div class="horario-box" id="horarioBox">
-Selecciona la hora de inicio para ver el horario completo
-</div>
-</div>
+      <div class="rec-box" id="recomendados"></div>
 
-<div class="full"><label for="detalles">Detalles adicionales</label><textarea id="detalles" placeholder="Cuéntanos más sobre tu evento…"></textarea></div>
-</div>
-<button type="submit" class="btn enviar">Enviar cotización por WhatsApp</button>
-<p class="aviso">Se abrirá WhatsApp con tu solicitud lista</p>
-</form>
-</div>
+    <div class="titulo"><h2>Preguntas frecuentes</h2></div>
+    <div class="faq">
+      <details><summary>¿Cómo aparto mi fecha?</summary><p>Te confirmamos disponibilidad por WhatsApp y ahí te explicamos cómo apartarla.</p></details>
+      <details><summary>¿Puedo personalizar mi paquete?</summary><p>Claro. Cuéntanos lo que necesitas en “Detalles adicionales” y lo ajustamos a tu evento.</p></details>
+      <details><summary>¿Cuánto tardan en responder?</summary><p>Te respondemos lo más pronto posible por WhatsApp con tu cotización lista.</p></details>
+    </div>
+    </div>
 
-<div class="titulo"><h2>Preguntas frecuentes</h2></div>
-<div class="faq">
-**Summary:**
-¿Cómo aparto mi fecha?<p>Te confirmamos disponibilidad por WhatsApp y ahí te explicamos cómo apartarla.</p>
-**Summary:**
-¿Puedo personalizar mi paquete?<p>Claro. Cuéntanos lo que necesitas en “Detalles adicionales” y lo ajustamos a tu evento.</p>
-**Summary:**
-¿Cuánto tardan en responder?<p>Te respondemos lo más pronto posible por WhatsApp con tu cotización lista.</p>
-</div>
-</div>
+    <div id="vistaCarrito" style="display:none">
+      <div class="titulo">
+        <h2>Tu cotización</h2>
+        <p>Revisa lo que elegiste</p>
+      </div>
+      <div class="resumen" id="resumen"></div>
+      <div class="carrito-acc">
+        <button type="button" class="btn" id="btnSolicitar">Solicitar mi cotización</button>
+        <button type="button" class="btn-sec" id="btnSeguir">Seguir agregando</button>
+      </div>
+    </div>
 
-<footer>
-<div class="fl">LEVEL AUDIO</div>
-<div class="fi">Guadalajara, Jalisco</div>
-<div class="fi">WhatsApp: 33 1780 0904</div>
-<div class="fi" style="display:none"><a id="resenas-footer" href="#" target="_blank" rel="noopener">Dejar una reseña</a></div>
-<div class="redes">
-<a href="https://www.tiktok.com/@levelaudio" target="_blank" aria-label="TikTok"><svg viewBox="0 0 24 24"><use href="#i-tt"/></svg></a>
-<a href="https://www.instagram.com/level_audio_/" target="_blank" aria-label="Instagram"><svg viewBox="0 0 24 24"><use href="#i-ig"/></svg></a>
-<a href="https://wa.me/523317800904" target="_blank" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><use href="#i-wa"/></svg></a>
-</div>
-</footer>
+    <div id="vistaForm" style="display:none">
+      <div class="titulo">
+        <h2>Solicita tu cotización</h2>
+        <p>Completa el formulario y te respondemos rápido</p>
+      </div>
+      <div class="form">
+        <div class="form-res" id="formRes"></div>
+      <form id="formulario">
+        <div class="grid">
+          <div>
+            <label for="nombre">Nombre del organizador *</label>
+            <input id="nombre" required placeholder="Ej. Hugo Angeles">
+          </div>
+          <div>
+            <label for="telefono">Teléfono *</label>
+            <input id="telefono" type="tel" required placeholder="33 1780 0904">
+          </div>
+          <div>
+            <label for="tipo">Tipo de evento *</label>
+            <select id="tipo" required>
+              <option value="">Selecciona</option>
+              <option>Fiesta privada</option>
+              <option>Boda</option>
+              <option>XV años</option>
+              <option>Cumpleaños</option>
+              <option>Evento empresarial</option>
+              <option>Graduación</option>
+              <option>Concierto</option>
+              <option>Otro</option>
+            </select>
+          </div>
+          <div>
+            <label for="personas">Número de personas *</label>
+            <input id="personas" type="number" min="1" required placeholder="150">
+          </div>
+          <div class="full">
+            <label for="lugar">Lugar del evento *</label>
+            <input id="lugar" required placeholder="Salón, terraza, domicilio…">
+          </div>
+          <div>
+            <label for="fecha">Fecha *</label>
+            <input id="fecha" type="date" required>
+          </div>
+          <div>
+            <label for="horaInicio">Hora de inicio *</label>
+            <input id="horaInicio" type="time" required>
+          </div>
+
+          <div class="full">
+            <div class="horario-box" id="horarioBox">
+              Selecciona la hora de inicio para ver a qué hora termina el servicio
+            </div>
+          </div>
+
+          <div class="full">
+            <label for="detalles">Detalles adicionales</label>
+            <textarea id="detalles" placeholder="Cuéntanos más sobre tu evento…"></textarea>
+          </div>
+        </div>
+        <button type="submit" class="btn enviar">Enviar cotización por WhatsApp</button>
+        <p class="aviso">Se abrirá WhatsApp con tu solicitud lista</p>
+      </form>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="fl">LEVEL AUDIO</div>
+    <div class="fi">Guadalajara, Jalisco</div>
+    <div class="fi">WhatsApp: 33 1780 0904</div>
+    <div class="redes">
+      <a href="https://www.tiktok.com/@levelaudio" target="_blank" aria-label="TikTok"><svg viewBox="0 0 24 24"><use href="#i-tt"/></svg></a>
+      <a href="https://www.instagram.com/level_audio_/" target="_blank" aria-label="Instagram"><svg viewBox="0 0 24 24"><use href="#i-ig"/></svg></a>
+      <a href="https://wa.me/523317800904" target="_blank" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><use href="#i-wa"/></svg></a>
+    </div>
+  </footer>
 </section>
 
-<a class="wa-flotante" href="https://wa.me/523317800904" target="_blank" aria-label="Escríbenos por WhatsApp"><svg viewBox="0 0 24 24"><use href="#i-wa"/></svg></a>
+<button type="button" class="carrito-pill" id="btnCarrito">Ver mi cotización <b id="carritoN">0</b></button>
+
+<a class="wa-flotante" href="https://wa.me/523317800904" target="_blank" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24"><use href="#i-wa"/></svg>
+</a>
 
 <script>
-/* ===== ECUALIZADOR DE LA PORTADA ===== */
-(function(){var s=document.getElementById("eq"),p=[.55,.9,.4,1,.65,.85,.45,.95,.6,.8,.5,1,.7,.9,.6,1],h="";for(var c=0;c<55;c++){var e=1-Math.abs(c-27)/27,n=Math.max(2,Math.round(p[c%16]*(2+9*(.3+.7*e)))),o=.6+.4*e;for(var r=0;r<n;r++){h+='<rect x="'+(22+c*12)+'" y="'+(240-(r+1)*10)+'" width="8" height="8" rx="1" opacity="'+(o*(.12+.88*Math.min(1,r/6))).toFixed(2)+'"/>'}}s.innerHTML='<g fill="#D4AF37">'+h+'</g>'})();
+/* =====================================================
+   SERVICIOS EXTRA
+   Para poner la foto: sube la imagen con el nombre de "foto".
+   Para poner el precio: cambia precio:null por el número, ej. precio:4500
+   ===================================================== */
+const EXTRAS = [
+  { id:"pantallas",   nombre:"Pantallas LED gigantes",   foto:"extra-pantallas-led.jpg",  precio:null,
+    desc:"Imagen espectacular para tus visuales, videos y fotos del festejado. Que nadie se pierda nada." },
+  { id:"pista-madera",  nombre:"Pista de baile en madera",  foto:"extra-pista-madera.jpg",  precio:null,
+    desc:"Pista elegante que da el toque perfecto y mantiene a todos bailando." },
+  { id:"pista-cristal", nombre:"Pista de baile en cristal", foto:"extra-pista-cristal.jpg", precio:null,
+    desc:"Pista de cristal con efecto luminoso. La pieza que hace que tu evento se vea de otro nivel." },
+  { id:"pista-pintada", nombre:"Pista pintada a mano",      foto:"extra-pista-pintada.jpg", precio:null,
+    desc:"Pista personalizada y pintada a mano con el diseño de tu evento. Única, como tu fiesta." },
+  { id:"robot",       nombre:"Robot",                     foto:"extra-robot.jpg",         precio:null,
+    desc:"Un show que roba todas las miradas y se vuelve el momento favorito de las fotos." },
+  { id:"zanqueros",   nombre:"Zanqueros",                 foto:"extra-zanqueros.jpg",     precio:null,
+    desc:"Personajes en zancos que dan ambiente, show y mucho de qué hablar entre tus invitados." },
+  { id:"camara360",   nombre:"Cámara 360",                foto:"extra-camara-360.jpg",    precio:null,
+    desc:"Videos en cámara lenta que tus invitados van a querer subir a sus redes. Recuerdos que se comparten." },
+  { id:"mariposas",   nombre:"Detonación de mariposas",   foto:"extra-mariposas.jpg",     precio:null,
+    desc:"Una lluvia de mariposas en el momento clave de la noche. Sorpresa y emoción garantizadas." }
+];
 
-let paq="",precio=0,pista="";
-const $=id=>document.getElementById(id);
-const fmt=n=>"$"+n.toLocaleString("es-MX");
-$("fecha").min=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
+/* ===== VARIABLES ===== */
+let paq = "", precio = 0, pista = "", extra = 0, vista = "catalogo";
+const extrasSel = new Set();
+const HORAS_BASE = 5;
+const $ = id => document.getElementById(id);
+const fmt = n => "$" + n.toLocaleString("es-MX");
+const pad = n => String(n).padStart(2, "0");
+const precioTxt = x => x.precio == null ? "Cotizar" : fmt(x.precio);
+const carruseles = [];
 
-/* ===== HORARIO AUTOMÁTICO ===== */
-function actualizarHorario(){
+/* ===== NAVEGACIÓN ENTRE VISTAS (catálogo → carrito → formulario) ===== */
+function ir(v) {
+  vista = v;
+  $("vistaCatalogo").style.display = v === "catalogo" ? "" : "none";
+  $("vistaCarrito").style.display = v === "carrito" ? "" : "none";
+  $("vistaForm").style.display = v === "form" ? "" : "none";
+  if (v === "form") actualizarHorario();
+  renderResumen();
+  window.scrollTo(0, 0);
+  if (v === "catalogo") requestAnimationFrame(() => carruseles.forEach(c => c.ajustar()));
+}
+
+$("btnCotizar").addEventListener("click", () => {
+  $("inicio").style.display = "none";
+  $("cotizacion").style.display = "block";
+  ir("catalogo");
+});
+
+$("btnVolver").addEventListener("click", () => {
+  if (vista === "form") ir("carrito");
+  else if (vista === "carrito") ir("catalogo");
+  else {
+    $("cotizacion").style.display = "none";
+    $("inicio").style.display = "flex";
+    window.scrollTo(0, 0);
+  }
+});
+
+$("btnCarrito").addEventListener("click", () => ir("carrito"));
+$("btnSolicitar").addEventListener("click", () => ir("form"));
+$("btnSeguir").addEventListener("click", () => ir("catalogo"));
+
+/* ===== ECUALIZADOR (si falla, no rompe lo demás) ===== */
+try {
+  const s = $("eq");
+  const p = [.55,.9,.4,1,.65,.85,.45,.95,.6,.8,.5,1,.7,.9,.6,1];
+  let h = "";
+  for (let c = 0; c < 55; c++) {
+    const e = 1 - Math.abs(c - 27) / 27;
+    const n = Math.max(2, Math.round(p[c % 16] * (2 + 9 * (.3 + .7 * e))));
+    const o = .6 + .4 * e;
+    for (let r = 0; r < n; r++) {
+      h += `<rect x="${22 + c * 12}" y="${240 - (r + 1) * 10}" width="8" height="8" rx="1" opacity="${(o * (.12 + .88 * Math.min(1, r / 6))).toFixed(2)}"/>`;
+    }
+  }
+  s.innerHTML = `<g fill="#D4AF37">${h}</g>`;
+} catch (err) { console.error(err); }
+
+/* ===== HORARIO ===== */
+function calcFin(inicio, horas) {
+  const [h, m] = inicio.split(":").map(Number);
+  const t = h * 60 + m + horas * 60;
+  const sig = t >= 1440;
+  const hh = Math.floor((t % 1440) / 60);
+  return { hora: pad(hh) + ":" + pad(m), sig: sig };
+}
+
+function textoFin(f) {
+  return f.hora + " hrs" + (f.sig ? " (día siguiente)" : "");
+}
+
+function actualizarHorario() {
   const inicio = $("horaInicio").value;
-  const extra = parseInt($("horasExtra").value) || 0;
   const box = $("horarioBox");
 
-  if(!inicio){
-    box.innerHTML = "Selecciona la hora de inicio para ver el horario completo";
+  if (!inicio) {
+    box.innerHTML = paq
+      ? "Selecciona la hora de inicio para ver a qué hora termina el servicio"
+      : "Selecciona la hora de inicio de tu evento";
     return;
   }
 
-  const [h, m] = inicio.split(":").map(Number);
-  const total = 5 + extra;
-  let finH = h + total;
-  if(finH >= 24) finH -= 24;
-  const fin = String(finH).padStart(2,"0") + ":" + String(m).padStart(2,"0");
+  if (!paq) {
+    box.innerHTML = `<strong>Inicio:</strong> ${inicio} hrs<br><span class="nota">La duración de tus servicios extra te la confirmamos por WhatsApp.</span>`;
+    return;
+  }
 
-  box.innerHTML = `<strong>Inicio:</strong> ${inicio} hrs<br>
-<strong>Fin:</strong> ${fin} hrs<br>
-<strong>Duración:</strong> \( {total} horas \){extra > 0 ? ` (+${extra} extra)` : ""}`;
+  const base = calcFin(inicio, HORAS_BASE);
+  let html = `<strong>Inicio:</strong> ${inicio} hrs<br>
+<strong>Fin del servicio:</strong> ${textoFin(base)}<br>
+<span class="nota">Duración incluida: ${HORAS_BASE} horas</span>`;
+
+  if (extra > 0) {
+    const conExtra = calcFin(inicio, HORAS_BASE + extra);
+    html += `<br><strong>Fin con ${extra} hora${extra > 1 ? "s" : ""} extra:</strong> ${textoFin(conExtra)}`;
+  }
+
+  html += `<div class="extras-t">¿Quieres más tiempo? Cotiza horas extra</div><div class="extras">`;
+  for (let i = 0; i <= 3; i++) {
+    const f = calcFin(inicio, HORAS_BASE + i);
+    const titulo = i === 0 ? "Sin extra" : `+${i} hora${i > 1 ? "s" : ""}`;
+    html += `<button type="button" class="extra-btn${extra === i ? " activa" : ""}" data-extra="${i}">${titulo}<small>Termina ${f.hora}${f.sig ? " +1 día" : ""}</small></button>`;
+  }
+  html += `</div><p class="nota" style="margin-top:12px">El costo de la hora extra te lo confirmamos por WhatsApp.</p>`;
+
+  box.innerHTML = html;
 }
 
+$("horaInicio").addEventListener("input", actualizarHorario);
 $("horaInicio").addEventListener("change", actualizarHorario);
-$("horasExtra").addEventListener("change", actualizarHorario);
+$("horarioBox").addEventListener("click", (e) => {
+  const b = e.target.closest(".extra-btn");
+  if (!b) return;
+  extra = parseInt(b.dataset.extra) || 0;
+  actualizarHorario();
+  renderResumen();
+});
+
+/* ===== CARRUSEL INFINITO (vuelve al primero al llegar al final) ===== */
+function carrusel(track, dotsBox, intervalo) {
+  const orig = [...track.children];
+  const n = orig.length;
+  if (!n) return { ajustar: () => {} };
+
+  // Contenedor del carrusel
+  const wrap = document.createElement("div");
+  wrap.className = "cwrap";
+  track.parentNode.insertBefore(wrap, track);
+  wrap.appendChild(track);
+
+  // Clones al inicio y al final para el efecto infinito
+  if (n > 1) {
+    const primero = orig[0].cloneNode(true);
+    const ultimo = orig[n - 1].cloneNode(true);
+    [primero, ultimo].forEach(c => {
+      c.removeAttribute("id");
+      c.querySelectorAll("[id]").forEach(e => e.removeAttribute("id"));
+      c.setAttribute("aria-hidden", "true");
+    });
+    track.insertBefore(ultimo, track.firstChild);
+    track.appendChild(primero);
+  }
+
+  const cards = [...track.children];
+  const off = n > 1 ? 1 : 0;
+  let real = 0, timer = null, idle = null, dragging = false;
+  const puntos = [];
+
+  const pos = i => cards[i].getBoundingClientRect().left - track.getBoundingClientRect().left + track.scrollLeft;
+
+  let anim = null;
+  function animar(destino, dur) {
+    cancelAnimationFrame(anim);
+    const ini = track.scrollLeft, dist = destino - ini;
+    if (Math.abs(dist) < 1) return;
+    const d = dur || 480;
+    const t0 = performance.now();
+    track.style.scrollBehavior = "auto";
+    const paso = (ahora) => {
+      const p = Math.min(1, (ahora - t0) / d);
+      const e = 1 - Math.pow(1 - p, 3);
+      track.scrollLeft = ini + dist * e;
+      if (p < 1) anim = requestAnimationFrame(paso);
+      else { track.style.scrollBehavior = ""; anim = null; }
+    };
+    anim = requestAnimationFrame(paso);
+  }
+
+  function salto(i, delta) {
+    track.style.scrollBehavior = "auto";
+    track.scrollLeft = pos(i) + (delta || 0);
+    void track.offsetWidth;
+    track.style.scrollBehavior = "";
+  }
+
+  function actual() {
+    const centro = track.getBoundingClientRect().left + track.clientWidth / 2;
+    let cercano = 0, min = Infinity;
+    cards.forEach((t, i) => {
+      const r = t.getBoundingClientRect();
+      const d = Math.abs(centro - (r.left + r.width / 2));
+      if (d < min) { min = d; cercano = i; }
+    });
+    return cercano;
+  }
+
+  function pintar() {
+    if (track.clientWidth === 0) return;
+    real = n > 1 ? ((actual() - 1) % n + n) % n : 0;
+    puntos.forEach((p, i) => p.classList.toggle("activo", i === real));
+  }
+
+  function normalizar() {
+    if (n < 2 || track.clientWidth === 0) return;
+    const i = actual();
+    const delta = track.scrollLeft - pos(i);
+    if (i === 0) salto(n, delta);
+    else if (i === n + 1) salto(1, delta);
+    pintar();
+  }
+
+  function mover(d) {
+    if (track.clientWidth === 0) return;
+    let i = actual() + d;
+    i = Math.max(0, Math.min(cards.length - 1, i));
+    animar(pos(i));
+  }
+
+  function ajustar() {
+    if (track.clientWidth === 0) return;
+    salto(off + real);
+    pintar();
+  }
+
+  // Puntos
+  for (let i = 0; i < n; i++) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.setAttribute("aria-label", "Ir a la tarjeta " + (i + 1));
+    b.addEventListener("click", () => {
+      clearInterval(timer);
+      if (track.clientWidth === 0) return;
+      animar(pos(off + i));
+    });
+    dotsBox.appendChild(b);
+    puntos.push(b);
+  }
+  if (puntos[0]) puntos[0].classList.add("activo");
+
+  track.addEventListener("scroll", () => {
+    requestAnimationFrame(pintar);
+    clearTimeout(idle);
+    idle = setTimeout(() => {
+      if (dragging) return;
+      normalizar();
+      const i = actual();
+      if (Math.abs(track.scrollLeft - pos(i)) > 2) {
+        animar(pos(i));
+      }
+    }, 140);
+  }, { passive: true });
+
+  /* Deslizar con dedo o mouse: máximo UNA tarjeta por deslizamiento */
+  let startX = 0, startScroll = 0, startIdx = 0, lastX = 0, lastT = 0, vel = 0, moved = false, evitarClick = false;
+
+  track.addEventListener("pointerdown", (e) => {
+    if (e.pointerType === "mouse" && e.button !== 0) return;
+    if (track.clientWidth === 0) return;
+    clearInterval(timer);
+    // detener cualquier animación en curso y salir de las tarjetas clonadas
+    cancelAnimationFrame(anim);
+    anim = null;
+    track.style.scrollBehavior = "auto";
+    if (n > 1) {
+      const i = actual();
+      const delta = track.scrollLeft - pos(i);
+      if (i === 0) salto(n, delta);
+      else if (i === n + 1) salto(1, delta);
+    }
+    dragging = true;
+    moved = false;
+    startX = lastX = e.clientX;
+    lastT = e.timeStamp;
+    startScroll = track.scrollLeft;
+    startIdx = actual();
+    vel = 0;
+  });
+
+  track.addEventListener("pointermove", (e) => {
+    if (!dragging) return;
+    const dx = e.clientX - startX;
+    if (!moved && Math.abs(dx) > 6) {
+      moved = true;
+      startX = lastX = e.clientX;
+      startScroll = track.scrollLeft;
+      try { track.setPointerCapture(e.pointerId); } catch (_) {}
+      return;
+    }
+    if (!moved) return;
+    track.scrollLeft = startScroll - dx;
+    const dt = e.timeStamp - lastT || 1;
+    vel = 0.6 * vel + 0.4 * ((e.clientX - lastX) / dt);
+    lastX = e.clientX;
+    lastT = e.timeStamp;
+  });
+
+  function terminar(e, cancelado) {
+    if (!dragging) return;
+    dragging = false;
+    track.style.scrollBehavior = "";
+    if (!moved) return;
+    evitarClick = true;
+    setTimeout(() => { evitarClick = false; }, 0);
+    const dx = e.clientX - startX;
+    const umbral = track.clientWidth * 0.08;
+    let d = 0;
+    if (!cancelado) {
+      if (dx < -umbral || vel < -0.2) d = 1;
+      else if (dx > umbral || vel > 0.2) d = -1;
+    }
+    const destino = Math.max(0, Math.min(cards.length - 1, startIdx + d));
+    animar(pos(destino));
+  }
+  track.addEventListener("pointerup", (e) => terminar(e, false));
+  track.addEventListener("pointercancel", (e) => terminar(e, true));
+
+  // Si fue un arrastre, no contar como clic en botones o tarjetas
+  track.addEventListener("click", (e) => {
+    if (evitarClick) { e.stopPropagation(); e.preventDefault(); }
+  }, true);
+
+  window.addEventListener("resize", ajustar);
+
+  if (n > 1 && intervalo) {
+    timer = setInterval(() => { if (!document.hidden) mover(1); }, intervalo);
+  }
+
+  return { ajustar };
+}
+
+/* ===== SERVICIOS EXTRA: tarjetas del carrusel ===== */
+$("extras").innerHTML = EXTRAS.map(x => `<div class="paquete extra-card" data-id="${x.id}">
+  <div class="foto"><img src="${x.foto}" alt="${x.nombre}" onerror="this.parentNode.classList.add('vacia');this.remove()"></div>
+  <div class="info">
+    <h3>${x.nombre}</h3>
+    <div class="precio">${precioTxt(x)}</div>
+    <p class="extra-desc">${x.desc}</p>
+    <button type="button" class="btn extra-add" data-id="${x.id}">Agregar a mi cotización</button>
+  </div>
+</div>`).join("");
+
+$("extras").addEventListener("click", (e) => {
+  const b = e.target.closest(".extra-add");
+  if (!b) return;
+  toggleExtra(b.dataset.id);
+});
+
+/* ===== SERVICIOS EXTRA: recomendaciones al elegir paquete ===== */
+function renderRecomendados() {
+  const box = $("recomendados");
+  // Si ya incluye pista (Premium), no recomendamos pistas básicas de madera/cristal
+  const lista = EXTRAS.filter(x => !(paq === "Premium" && (x.id === "pista-madera" || x.id === "pista-cristal")));
+  box.innerHTML = `<p class="rec-t">Haz tu evento inolvidable</p>
+<p class="rec-s">Tus invitados van a hablar de esto por mucho tiempo. Agrega los servicios extra que más te gusten.</p>
+<div class="rec-grid">${lista.map(x => `<button type="button" class="rec-item" data-id="${x.id}">
+  <span class="rec-th"><img src="${x.foto}" alt="" onerror="this.parentNode.textContent='✦'"></span>
+  <span class="rec-tx">${x.nombre}<small>${precioTxt(x)}</small></span>
+  <span class="rec-mk">+</span>
+</button>`).join("")}</div>
+<p class="rec-n" id="recN"></p>`;
+  box.style.display = "block";
+  actualizarExtrasUI();
+}
+
+$("recomendados").addEventListener("click", (e) => {
+  const b = e.target.closest(".rec-item");
+  if (!b) return;
+  toggleExtra(b.dataset.id);
+});
+
+function renderResumen() {
+  const box = $("resumen");
+  const elegidos = EXTRAS.filter(x => extrasSel.has(x.id));
+  const cantidad = (paq ? 1 : 0) + elegidos.length;
+
+  // botón flotante del carrito
+  $("carritoN").textContent = cantidad;
+  $("btnCarrito").classList.toggle("on", cantidad > 0 && vista === "catalogo");
+
+  if (!cantidad) {
+    box.innerHTML = `<p class="res-vacio">Tu cotización está vacía. Agrega un paquete o servicios extra.</p>`;
+    $("btnSolicitar").style.display = "none";
+    $("formRes").innerHTML = "";
+    return;
+  }
+  $("btnSolicitar").style.display = "";
+
+  let filas = "";
+  let suma = precio || 0;
+  let pendientes = 0;
+  const nombres = [];
+  const quitar = (t, id) => `<button type="button" class="res-x" data-quitar="${t}" ${id ? `data-id="${id}"` : ""} aria-label="Quitar">✕</button>`;
+
+  if (paq) {
+    const nombre = paq === "Premium" && pista ? `Premium · pista ${pista.toLowerCase()}` : `Paquete ${paq}`;
+    nombres.push(nombre);
+    filas += `<div class="res-fila"><span class="n">${nombre}</span><span class="p">${fmt(precio)}</span>${quitar("paquete")}</div>`;
+  }
+
+  elegidos.forEach(x => {
+    nombres.push(x.nombre);
+    if (x.precio != null) {
+      suma += x.precio;
+      filas += `<div class="res-fila"><span class="n">${x.nombre}</span><span class="p">${fmt(x.precio)}</span>${quitar("extra", x.id)}</div>`;
+    } else {
+      pendientes++;
+      filas += `<div class="res-fila pend"><span class="n">${x.nombre}</span><span class="p">Por cotizar</span>${quitar("extra", x.id)}</div>`;
+    }
+  });
+
+  if (paq && extra > 0) {
+    pendientes++;
+    nombres.push(`+${extra} hora${extra > 1 ? "s" : ""} extra`);
+    filas += `<div class="res-fila pend"><span class="n">Hora${extra > 1 ? "s" : ""} extra (+${extra})</span><span class="p">Por cotizar</span>${quitar("horas")}</div>`;
+  }
+
+  const totalTxt = pendientes
+    ? (suma > 0 ? fmt(suma) + " + extras por cotizar" : "Por cotizar")
+    : fmt(suma) + " MXN";
+  const total = `<div class="res-total"><span>${pendientes ? "Total" : "Total estimado"}</span><span>${totalTxt}</span></div>`;
+
+  box.innerHTML = `${filas}${total}<p class="res-nota">Los servicios extra se confirman por WhatsApp.</p>`;
+  $("formRes").innerHTML = `<strong>Tu cotización</strong>${nombres.join(" · ")}<br>${totalTxt}`;
+}
+
+$("resumen").addEventListener("click", (e) => {
+  const b = e.target.closest(".res-x");
+  if (!b) return;
+  if (b.dataset.quitar === "paquete") deseleccionar();
+  else if (b.dataset.quitar === "extra") toggleExtra(b.dataset.id);
+  else if (b.dataset.quitar === "horas") { extra = 0; actualizarHorario(); renderResumen(); }
+});
+
+function toggleExtra(id) {
+  if (extrasSel.has(id)) extrasSel.delete(id); else extrasSel.add(id);
+  actualizarExtrasUI();
+}
+
+function actualizarExtrasUI() {
+  document.querySelectorAll(".extra-card").forEach(c => {
+    const on = extrasSel.has(c.dataset.id);
+    c.classList.toggle("agregado", on);
+    const b = c.querySelector(".extra-add");
+    if (b) {
+      b.classList.toggle("on", on);
+      b.textContent = on ? "Agregado ✓" : "Agregar a mi cotización";
+    }
+  });
+  document.querySelectorAll(".rec-item").forEach(r => {
+    const on = extrasSel.has(r.dataset.id);
+    r.classList.toggle("activa", on);
+    const mk = r.querySelector(".rec-mk");
+    if (mk) mk.textContent = on ? "✓" : "+";
+  });
+  const rn = $("recN");
+  if (rn) {
+    const k = extrasSel.size;
+    rn.textContent = k
+      ? `${k} servicio${k > 1 ? "s" : ""} extra agregado${k > 1 ? "s" : ""} a tu cotización`
+      : "Toca para agregarlos a tu cotización";
+  }
+  renderResumen();
+}
 
 /* ===== SELECCIÓN DE PAQUETES ===== */
-function tarjetaPremium(e){if(paq!=='Premium')elegirPremium('Madera',12500,'pista-madera',e)}
-function irForm(){$("elegido").scrollIntoView({behavior:"smooth",block:"center"})}
-function limpiar(){
-document.querySelectorAll(".paquete").forEach(p=>p.classList.remove("sel"));
-document.querySelectorAll(".pista").forEach(b=>b.classList.remove("activa"))
-}
-function mostrar(){\( ("inicio").style.display="none"; \)("cotizacion").style.display="block";window.scrollTo(0,0)}
-function volver(){\( ("cotizacion").style.display="none"; \)("inicio").style.display="flex";window.scrollTo(0,0)}
-function elegir(n,p,id){
-paq=n;precio=p;pista="";limpiar();
-$(id).classList.add("sel");
-$("elegido").innerHTML="Paquete "+n+" · "+fmt(p)+" MXN";
-irForm()
-}
-function elegirPremium(pi,p,id,e){
-e.stopPropagation();
-paq="Premium";precio=p;pista=pi;limpiar();
-$("paq-premium").classList.add("sel");
-$(id).classList.add("activa");
-$("elegido").innerHTML="Premium, pista "+pi.toLowerCase()+" · "+fmt(p)+" MXN";
-irForm()
+function limpiar() {
+  document.querySelectorAll(".paquete[data-paq]").forEach(p => p.classList.remove("sel"));
+  document.querySelectorAll(".pista").forEach(b => b.classList.remove("activa"));
 }
 
-/* ===== CARRUSEL MÁS SUAVE ===== */
-(function iniciarCarrusel(){
-const track=$("paquetes");
-const dotsBox=$("paquetes-dots");
-if(!track||!dotsBox)return;
-let tarjetas=[],puntos=[],indice=0,temporizador=null,reanudar=null,desplazando=false;
-const INTERVALO=14000; // un poco más lento
-const ESPERA_REANUDAR=8000;
+function mostrarSeleccion() {
+  $("seccionExtras").style.display = "none";
+  renderRecomendados();
+  actualizarHorario();
+  $("recomendados").scrollIntoView({ behavior: "smooth", block: "start" });
+}
 
-function obtenerIndiceVisible(){
-if(!tarjetas.length)return 0;
-const centro=track.getBoundingClientRect().left+track.clientWidth/2;
-let cercano=0,distanciaMinima=Infinity;
-tarjetas.forEach((tarjeta,i)=>{
-const rect=tarjeta.getBoundingClientRect();
-const distancia=Math.abs(centro-(rect.left+rect.width/2));
-if(distancia<distanciaMinima){distanciaMinima=distancia;cercano=i}
+function deseleccionar() {
+  paq = "";
+  precio = 0;
+  pista = "";
+  extra = 0;
+  limpiar();
+  actualizarHorario();
+  $("seccionExtras").style.display = "";
+  $("recomendados").style.display = "none";
+  carruseles.forEach(c => c.ajustar());
+  renderResumen();
+}
+
+function elegir(n, p) {
+  paq = n;
+  precio = p;
+  pista = "";
+  limpiar();
+  document.querySelectorAll(`.paquete[data-paq="${n}"]`).forEach(c => c.classList.add("sel"));
+  mostrarSeleccion();
+}
+
+function elegirPremium(pi, p) {
+  paq = "Premium";
+  precio = p;
+  pista = pi;
+  limpiar();
+  document.querySelectorAll('.paquete[data-paq="Premium"]').forEach(c => c.classList.add("sel"));
+  document.querySelectorAll(`.pista[data-pista="${pi}"]`).forEach(b => b.classList.add("activa"));
+  mostrarSeleccion();
+}
+
+$("paquetes").addEventListener("click", (e) => {
+  const pi = e.target.closest(".pista");
+  if (pi) {
+    e.stopPropagation();
+    if (paq === "Premium" && pista === pi.dataset.pista) deseleccionar();
+    else elegirPremium(pi.dataset.pista, parseInt(pi.dataset.precio));
+    return;
+  }
+  const c = e.target.closest(".paquete");
+  if (!c) return;
+  if (c.dataset.paq === "Básico") { if (paq === "Básico") deseleccionar(); else elegir("Básico", 5000); }
+  else if (c.dataset.paq === "Pro") { if (paq === "Pro") deseleccionar(); else elegir("Pro", 7000); }
 });
-return cercano
-}
-function actualizarPuntos(){
-indice=obtenerIndiceVisible();
-puntos.forEach((p,i)=>{
-p.classList.toggle("activo",i===indice);
-p.setAttribute("aria-current",i===indice?"true":"false")
-})
-}
-function irA(i){
-if(!tarjetas.length)return;
-indice=(i+tarjetas.length)%tarjetas.length;
-const tarjeta=tarjetas[indice];
-track.scrollTo({left:tarjeta.offsetLeft-track.offsetLeft,behavior:"smooth"});
-actualizarPuntos()
-}
-function construirPuntos(){
-tarjetas=[...track.querySelectorAll(":scope > .paquete")];
-dotsBox.innerHTML="";
-puntos=[];
-tarjetas.forEach((tarjeta,i)=>{
-const punto=document.createElement("button");
-punto.type="button";
-punto.setAttribute("aria-label","Mostrar paquete "+(i+1));
-punto.setAttribute("aria-current","false");
-punto.addEventListener("click",()=>{pausarYReanudar();irA(i)});
-dotsBox.appendChild(punto);
-puntos.push(punto)
-});
-actualizarPuntos()
-}
-function avanzar(){if(tarjetas.length<2)return;irA(indice+1)}
-function iniciar(){
-clearInterval(temporizador);
-if(tarjetas.length<2)return;
-temporizador=setInterval(avanzar,INTERVALO)
-}
-function pausarYReanudar(){
-clearInterval(temporizador);
-clearTimeout(reanudar);
-reanudar=setTimeout(()=>{iniciar()},ESPERA_REANUDAR)
-}
-track.addEventListener("scroll",()=>{
-if(desplazando)return;
-desplazando=true;
-requestAnimationFrame(()=>{actualizarPuntos();desplazando=false})
-},{passive:true});
-track.addEventListener("pointerdown",pausarYReanudar,{passive:true});
-track.addEventListener("touchstart",pausarYReanudar,{passive:true});
-track.addEventListener("wheel",pausarYReanudar,{passive:true});
-document.addEventListener("visibilitychange",()=>{
-if(document.hidden){clearInterval(temporizador)}else{iniciar()}
-});
-const observador=new MutationObserver(()=>{
-const cantidad=track.querySelectorAll(":scope > .paquete").length;
-if(cantidad!==tarjetas.length){
-const anterior=indice;
-construirPuntos();
-irA(Math.min(anterior,tarjetas.length-1));
-iniciar()
-}
-});
-observador.observe(track,{childList:true});
-construirPuntos();
-iniciar()
-})();
+
+/* ===== INICIAR CARRUSELES ===== */
+carruseles.push(carrusel($("paquetes"), $("paquetes-dots"), 14000));
+carruseles.push(carrusel($("extras"), $("extras-dots"), 12000));
 
 /* ===== FORMULARIO ===== */
-$("formulario").addEventListener("submit",function(e){
-e.preventDefault();
-if(!paq){
-$("elegido").textContent="Primero selecciona un paquete ↑";
-$("elegido").scrollIntoView({behavior:"smooth",block:"center"});
-return
-}
+$("formulario").addEventListener("submit", function (e) {
+  e.preventDefault();
+  if (!paq && !extrasSel.size) { ir("catalogo"); return; }
 
-const inicio = $("horaInicio").value;
-const extra = parseInt($("horasExtra").value) || 0;
-const total = 5 + extra;
-let finH = parseInt(inicio.split(":")[0]) + total;
-if(finH >= 24) finH -= 24;
-const fin = String(finH).padStart(2,"0") + ":" + inicio.split(":")[1];
+  const inicio = $("horaInicio").value;
+  const base = calcFin(inicio, HORAS_BASE);
+  const total = HORAS_BASE + extra;
+  const finTotal = calcFin(inicio, total);
 
-const v=id=>$(id).value;
-const m="*NUEVA COTIZACIÓN - LEVEL AUDIO*\n\n*Paquete:* "+paq+"\n"+(pista?"*Pista:* "+pista+"\n":"")+"*Precio:* "+fmt(precio)+" MXN\n\n*Organizador:* "+v("nombre")+"\n*Teléfono:* "+v("telefono")+"\n*Tipo de evento:* "+v("tipo")+"\n*Personas:* "+v("personas")+"\n*Lugar:* "+v("lugar")+"\n*Fecha:* "+v("fecha")+"\n*Hora de inicio:* "+inicio+"\n*Hora de fin:* "+fin+"\n*Duración:* "+total+" horas"+(extra>0?" (+"+extra+" extra)":"")+"\n\n*Detalles adicionales:*\n"+(v("detalles")||"Sin detalles adicionales");
-window.open("https://wa.me/523317800904?text="+encodeURIComponent(m),"_blank")
+  const elegidos = EXTRAS.filter(x => extrasSel.has(x.id));
+  const extrasTxt = elegidos.length
+    ? "*Servicios extra:*\n" + elegidos.map(x => `- ${x.nombre}${x.precio != null ? " (" + fmt(x.precio) + ")" : " (por cotizar)"}`).join("\n") + "\n\n"
+    : "";
+
+  const paqTxt = paq
+    ? `*Paquete:* ${paq}
+${pista ? `*Pista:* ${pista}\n` : ""}*Precio:* ${fmt(precio)} MXN
+
+`
+    : `*Solo servicios extra (sin paquete de luz y sonido)*
+
+`;
+
+  const horarioTxt = paq
+    ? `*Hora de inicio:* ${inicio}
+*Fin del servicio (${HORAS_BASE} h):* ${textoFin(base)}
+${extra > 0 ? `*Horas extra:* +${extra} (cotizar)\n*Fin con extra:* ${textoFin(finTotal)}\n` : ""}*Duración total:* ${total} horas`
+    : `*Hora de inicio:* ${inicio}`;
+
+  const mensaje = `*NUEVA COTIZACIÓN - LEVEL AUDIO*
+
+${paqTxt}*Organizador:* ${$("nombre").value}
+*Teléfono:* ${$("telefono").value}
+*Tipo de evento:* ${$("tipo").value}
+*Personas:* ${$("personas").value}
+*Lugar:* ${$("lugar").value}
+*Fecha:* ${$("fecha").value}
+${horarioTxt}
+
+${extrasTxt}*Detalles adicionales:*
+${$("detalles").value || "Sin detalles adicionales"}`;
+
+  window.open("https://wa.me/523317800904?text=" + encodeURIComponent(mensaje), "_blank");
 });
 
-/* ===== RESEÑAS ===== */
-const FORM_URL='https://docs.google.com/forms/d/e/1FAIpQLSeU3eBvKYObdRqoj1Cq1Q63niNKAaLeZfBSMMqQH-7WIx8Pug/viewform';
-const SHEET_CSV='https://docs.google.com/spreadsheets/d/e/2PACX-1vSKBVycoTMh8Q56YIijIzwxnRseX-fduw5NKdmO2LNkyK4pp_EFTt3dFBJqlkFIvCpxkty0g1ACrs8d/pub?output=csv';
+renderResumen();
 
-function csv(t){
-const r=[];
-let f='',row=[],q=false;
-for(let i=0;i<t.length;i++){
-const c=t[i];
-if(q){
-if(c==='"'){
-if(t[i+1]==='"'){f+='"';i++}
-else q=false
-}else f+=c
-}
-else if(c==='"')q=true;
-else if(c===','){row.push(f);f=''}
-else if(c==='\n'){row.push(f);r.push(row);row=[];f=''}
-else if(c!=='\r')f+=c
-}
-if(f||row.length){row.push(f);r.push(row)}
-return r
-}
-
-function cilindro(anillo){
-const box=anillo.parentNode;
-const base=[...anillo.children];
-if(base.length>1){
-let i=0;
-while(anillo.children.length<8){
-anillo.append(base[i%base.length].cloneNode(true));
-i++
-}
-}
-const cards=[...anillo.children];
-const n=cards.length;
-const th=360/n;
-const r=n>1?125/Math.tan(Math.PI/n):0;
-cards.forEach((c,i)=>{
-c.style.transform='rotateY('+(i*th)+'deg) translateZ('+r+'px)'
-});
-let idx=0,pausa=false,tm,x0=null;
-const ir=()=>{
-anillo.style.transform='translateZ('+(-r)+'px) rotateY('+(-idx*th)+'deg)';
-cards.forEach((c,i)=>c.classList.toggle('activa',((i-idx)%n+n)%n===0))
-};
-ir();
-if(n<2)return;
-const parar=()=>{pausa=true;clearTimeout(tm)};
-const seguir=()=>{clearTimeout(tm);tm=setTimeout(()=>{pausa=false},2000)};
-box.addEventListener('pointerdown',e=>{x0=e.clientX;parar()});
-box.addEventListener('pointerup',e=>{
-if(x0!==null){
-const dx=e.clientX-x0;
-if(Math.abs(dx)>40){idx+=dx<0?1:-1;ir()}
-}
-x0=null;
-seguir()
-});
-box.addEventListener('pointercancel',()=>{x0=null;seguir()});
-box.addEventListener('mouseenter',parar);
-box.addEventListener('mouseleave',seguir);
-setInterval(()=>{if(!pausa){idx++;ir()}},2000)
-}
-
-async function cargarResenas(){
-if(FORM_URL){
-$('resenas-btn').href=FORM_URL;
-$('resenas-footer').href=FORM_URL;
-$('resenas-footer').parentNode.style.display='block'
-}
-if(!SHEET_CSV)return;
-try{
-const t=await (await fetch(SHEET_CSV)).text();
-const todo=csv(t);
-const h=todo[0].map(x=>x.trim().toLowerCase());
-const ix=n=>h.findIndex(x=>x.startsWith(n));
-const iN=ix('nombre');
-const iT=ix('tipo');
-const iR=ix('rese');
-const iC=ix('calific');
-const iA=ix('aprobad');
-const g=(r,i)=>i<0?'':(r[i]||'').trim();
-const filas=iA<0?[]:todo.slice(1).filter(r=>/^s[ií]$/i.test(g(r,iA)));
-const box=$('resenas');
-const anillo=document.createElement('div');
-anillo.className='anillo';
-box.append(anillo);
-filas.reverse().slice(0,8).forEach(r=>{
-const d=document.createElement('div');
-d.className='resena';
-const cal=g(r,iC);
-const k=Math.max(0,Math.min(5,(cal.match(/⭐/g)||[]).length||parseInt(cal)||0));
-const s=document.createElement('div');
-s.className='rest';
-s.textContent='★'.repeat(k)+'☆'.repeat(5-k);
-if(!k)s.style.display='none';
-const p=document.createElement('p');
-p.className='rtxt';
-p.textContent='“'+g(r,iR)+'”';
-const n=document.createElement('div');
-n.className='rnom';
-n.textContent=g(r,iN);
-const e=document.createElement('div');
-e.className='rev';
-e.textContent=g(r,iT);
-d.append(s,p,n,e);
-anillo.append(d)
-});
-if(filas.length){
-$('resenas-sec').style.display='block';
-cilindro(anillo)
-}
-}catch(err){}
-}
-cargarResenas();
+/* Fecha mínima = hoy */
+$("fecha").min = new Date().toISOString().split("T")[0];
 </script>
 </body>
 </html>
